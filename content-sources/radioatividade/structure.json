@@ -22,5 +22,41 @@
     }
   ],
   "reorder": [],
-  "tags": []
+  "tags": [
+    {
+      "slug": "radioatividade",
+      "names": {
+        "pt-BR": "Radioatividade",
+        "en-US": "Radioactivity",
+        "es": "Radiactividad"
+      }
+    },
+    {
+      "slug": "rad-descoberta-emissoes",
+      "parent": "radioatividade",
+      "names": {
+        "pt-BR": "Descoberta, emissões e aplicações",
+        "en-US": "Discovery, emissions and applications",
+        "es": "Descubrimiento, emisiones y aplicaciones"
+      }
+    },
+    {
+      "slug": "rad-decaimento-meia-vida",
+      "parent": "radioatividade",
+      "names": {
+        "pt-BR": "Decaimento radioativo e meia-vida",
+        "en-US": "Radioactive decay and half-life",
+        "es": "Desintegración radiactiva y semivida"
+      }
+    },
+    {
+      "slug": "rad-leis-reacoes",
+      "parent": "radioatividade",
+      "names": {
+        "pt-BR": "Leis da radioatividade e reações nucleares",
+        "en-US": "Laws of radioactivity and nuclear reactions",
+        "es": "Leyes de la radiactividad y reacciones nucleares"
+      }
+    }
+  ]
 }

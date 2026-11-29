@@ -11,7 +11,12 @@
         "en-US": "Inorganic functions",
         "es": "Funciones inorgánicas"
       },
-      "lessons": ["acidos", "bases", "sais", "oxidos"]
+      "lessons": [
+        "acidos",
+        "bases",
+        "sais",
+        "oxidos"
+      ]
     },
     {
       "slug": "reacoes-inorganicas",
@@ -30,5 +35,85 @@
     }
   ],
   "reorder": [],
-  "tags": []
+  "tags": [
+    {
+      "slug": "funcoes-inorganicas",
+      "names": {
+        "pt-BR": "Funções inorgânicas",
+        "en-US": "Inorganic functions",
+        "es": "Funciones inorgánicas"
+      }
+    },
+    {
+      "slug": "inorg-acidos",
+      "parent": "funcoes-inorganicas",
+      "names": {
+        "pt-BR": "Ácidos",
+        "en-US": "Acids",
+        "es": "Ácidos"
+      }
+    },
+    {
+      "slug": "inorg-bases",
+      "parent": "funcoes-inorganicas",
+      "names": {
+        "pt-BR": "Bases",
+        "en-US": "Bases",
+        "es": "Bases"
+      }
+    },
+    {
+      "slug": "inorg-sais",
+      "parent": "funcoes-inorganicas",
+      "names": {
+        "pt-BR": "Sais",
+        "en-US": "Salts",
+        "es": "Sales"
+      }
+    },
+    {
+      "slug": "inorg-oxidos",
+      "parent": "funcoes-inorganicas",
+      "names": {
+        "pt-BR": "Óxidos",
+        "en-US": "Oxides",
+        "es": "Óxidos"
+      }
+    },
+    {
+      "slug": "reacoes-inorganicas",
+      "names": {
+        "pt-BR": "Reações inorgânicas",
+        "en-US": "Inorganic reactions",
+        "es": "Reacciones inorgánicas"
+      }
+    },
+    {
+      "slug": "inorg-balanceamento",
+      "parent": "reacoes-inorganicas",
+      "names": {
+        "pt-BR": "Balanceamento de equações",
+        "en-US": "Balancing equations",
+        "es": "Balanceo de ecuaciones"
+      }
+    },
+    {
+      "slug": "inorg-sintese-decomposicao",
+      "parent": "reacoes-inorganicas",
+      "names": {
+        "pt-BR": "Síntese e decomposição",
+        "en-US": "Synthesis and decomposition",
+        "es": "Síntesis y descomposición"
+      }
+    },
+    {
+      "slug": "inorg-deslocamento-dupla-troca",
+      "parent": "reacoes-inorganicas",
+      "names": {
+        "pt-BR": "Deslocamento e dupla troca",
+        "en-US": "Displacement and double replacement",
+        "es": "Desplazamiento y doble sustitución"
+      }
+    }
+  ]
 }
