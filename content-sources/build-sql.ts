@@ -77,6 +77,8 @@ interface QuestionText {
   pairs: [string, string][];
   answers: string[];
   hints: string[];
+  /** A JavaScript expression giving the numeric answer; used only by the validator, never stored. */
+  check: string | null;
 }
 
 interface Question {
@@ -235,7 +237,7 @@ function parseQuestions(file: string): Map<string, { header: string[]; text: Que
     if (tokens[0] !== 'question' || !tokens[1]) fail(file, `line ${line}: expected ":::question <id> …"`);
     const id = tokens[1];
     if (result.has(id)) fail(file, `line ${line}: duplicate question id ${id}`);
-    const parts = splitSections(file, body, ['options', 'pairs', 'answers', 'hints', 'resolution']);
+    const parts = splitSections(file, body, ['options', 'pairs', 'answers', 'hints', 'resolution', 'check']);
     if (!parts.resolution) fail(file, `line ${line}: question ${id} needs ---resolution---`);
     const listItems = (lines: string[] | undefined) =>
       (lines ?? [])
@@ -258,7 +260,15 @@ function parseQuestions(file: string): Map<string, { header: string[]; text: Que
     result.set(id, {
       header: tokens.slice(2),
       line,
-      text: { prompt: trimBlock(parts['']), resolution: trimBlock(parts.resolution), options, pairs, answers, hints },
+      text: {
+        prompt: trimBlock(parts['']),
+        resolution: trimBlock(parts.resolution),
+        options,
+        pairs,
+        answers,
+        hints,
+        check: parts.check ? trimBlock(parts.check) : null,
+      },
     });
     if (!result.get(id)!.text.prompt) fail(file, `line ${line}: question ${id} has an empty prompt`);
   }
@@ -612,9 +622,12 @@ export interface BuildOptions {
 
 export interface QuestionSummary {
   id: string;
+  type: string;
   tags: string[];
+  correctAnswer: string | null;
   hintCount: number;
   lessons: string[];
+  check: string | null;
 }
 
 export interface BuiltPack {
@@ -644,9 +657,12 @@ export function buildPackSql(dir: string, options: BuildOptions = {}): BuiltPack
     questionCount = questions.length;
     summaries = questions.map((question) => ({
       id: question.id,
+      type: question.type,
       tags: question.tags,
+      correctAnswer: question.correctAnswer,
       hintCount: question.text['pt-BR']!.hints.length,
       lessons: question.lessons,
+      check: question.text['pt-BR']!.check,
     }));
   }
   // Question rows reference lessons, so they are removed first.

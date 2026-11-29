@@ -69,7 +69,7 @@ describe('validateContentSources', () => {
   });
 
   it('flags every question without hints when everything is required', () => {
-    writePack([question('q1', 'numeric easy a answer=4 lessons=l1', 3), question('q2', 'numeric easy a answer=4', 0)]);
+    writePack([question('q1', 'true_false easy a answer=true lessons=l1', 3), question('q2', 'true_false easy a answer=true', 0)]);
 
     const report = validateContentSources(dir, { requireAll: true });
 
@@ -82,5 +82,41 @@ describe('validateContentSources', () => {
     const report = validateContentSources(dir);
 
     expect(report.errors[0]).toMatch(/numeric needs a canonical answer/);
+  });
+
+  it('accepts a numeric question whose check expression gives the stated answer', () => {
+    writePack([
+      ':::question q1 numeric easy a answer=10 lessons=l1\nQuanto?\n---hints---\n- a\n- b\n- c\n---resolution---\n10\n---check---\nMath.sqrt(6 ** 2 + 8 ** 2)\n:::\n',
+    ]);
+
+    expect(validateContentSources(dir, { requireAll: true }).errors).toEqual([]);
+  });
+
+  it('reports a numeric question whose check expression disagrees with the stated answer', () => {
+    writePack([
+      ':::question q1 numeric easy a answer=12 lessons=l1\nQuanto?\n---hints---\n- a\n- b\n- c\n---resolution---\n12\n---check---\nMath.sqrt(6 ** 2 + 8 ** 2)\n:::\n',
+    ]);
+
+    const report = validateContentSources(dir);
+
+    expect(report.errors).toHaveLength(1);
+    expect(report.errors[0]).toMatch(/q1.*10.*12/s);
+  });
+
+  it('requires a check expression on every numeric question when everything is required', () => {
+    writePack([question('q1', 'numeric easy a answer=4 lessons=l1', 3)]);
+
+    expect(validateContentSources(dir, { requireAll: true }).errors).toEqual([
+      'question q1 is numeric and has no ---check--- expression',
+    ]);
+    expect(validateContentSources(dir).errors).toEqual([]);
+  });
+
+  it('reports a check expression that cannot be evaluated', () => {
+    writePack([
+      ':::question q1 numeric easy a answer=4 lessons=l1\nQuanto?\n---hints---\n- a\n- b\n- c\n---resolution---\n4\n---check---\n2 +* 2\n:::\n',
+    ]);
+
+    expect(validateContentSources(dir).errors[0]).toMatch(/q1.*check/s);
   });
 });
