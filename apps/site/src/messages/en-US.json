@@ -436,6 +436,31 @@
       "kindPerfectlyInelastic": "Perfectly inelastic collision: the bodies move together and the dissipation is maximum.",
       "before": "before",
       "after": "after"
+    },
+    "chemistry": {
+      "decayLabel": "Radioactive decay curve",
+      "initialMass": "Initial mass",
+      "halfLife": "Half-life",
+      "elapsedTime": "Elapsed time",
+      "unitDays": "days",
+      "halfLivesElapsed": "Half-lives elapsed",
+      "remainingMass": "Remaining mass",
+      "decayedMass": "Mass already decayed",
+      "remainingFraction": "Remaining fraction",
+      "decayNote": "Every half-life, the remaining mass drops by half.",
+      "nucleusLabel": "Current nucleus and the sequence of emissions",
+      "massNumber": "Mass number",
+      "atomicNumber": "Atomic number",
+      "emitAlpha": "Emit an alpha particle",
+      "emitBeta": "Emit a beta particle",
+      "emitGamma": "Emit gamma radiation",
+      "resetNucleus": "Back to the initial nucleus",
+      "chainTitle": "Sequence of emissions",
+      "chainEmpty": "No emission yet.",
+      "emissionAlpha": "alpha (A decreases by 4, Z decreases by 2)",
+      "emissionBeta": "beta (A unchanged, Z increases by 1)",
+      "emissionGamma": "gamma (A and Z unchanged)",
+      "invalidNucleus": "Invalid nucleus: the atomic number cannot be less than 1."
     }
   },
   "code": {

@@ -436,6 +436,31 @@
       "kindPerfectlyInelastic": "Colisão perfeitamente inelástica: os corpos seguem juntos e a dissipação é máxima.",
       "before": "antes",
       "after": "depois"
+    },
+    "chemistry": {
+      "decayLabel": "Curva de decaimento radioativo",
+      "initialMass": "Massa inicial",
+      "halfLife": "Meia-vida",
+      "elapsedTime": "Tempo decorrido",
+      "unitDays": "dias",
+      "halfLivesElapsed": "Meias-vidas decorridas",
+      "remainingMass": "Massa restante",
+      "decayedMass": "Massa que já decaiu",
+      "remainingFraction": "Fração restante",
+      "decayNote": "A cada meia-vida, a massa restante cai pela metade.",
+      "nucleusLabel": "Núcleo atual e a sequência de emissões",
+      "massNumber": "Número de massa",
+      "atomicNumber": "Número atômico",
+      "emitAlpha": "Emitir partícula alfa",
+      "emitBeta": "Emitir partícula beta",
+      "emitGamma": "Emitir radiação gama",
+      "resetNucleus": "Voltar ao núcleo inicial",
+      "chainTitle": "Sequência de emissões",
+      "chainEmpty": "Nenhuma emissão ainda.",
+      "emissionAlpha": "alfa (A diminui 4, Z diminui 2)",
+      "emissionBeta": "beta (A não muda, Z aumenta 1)",
+      "emissionGamma": "gama (A e Z não mudam)",
+      "invalidNucleus": "Núcleo inválido: o número atômico não pode ser menor que 1."
     }
   },
   "code": {

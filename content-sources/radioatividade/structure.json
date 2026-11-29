@@ -1,0 +1,26 @@
+{
+  "subject": "quimica-nuclear",
+  "topic": "radioatividade",
+  "sections": [
+    {
+      "slug": "radioatividade",
+      "order": 1,
+      "topic": "radioatividade",
+      "names": {
+        "pt-BR": "Radioatividade",
+        "en-US": "Radioactivity",
+        "es": "Radiactividad"
+      },
+      "lessons": [
+        "descoberta-da-radioatividade",
+        "emissoes-alfa-beta-gama",
+        "aplicacoes-da-radioatividade",
+        "decaimento-radioativo-e-meia-vida",
+        "leis-da-radioatividade",
+        "reacoes-nucleares"
+      ]
+    }
+  ],
+  "reorder": [],
+  "tags": []
+}

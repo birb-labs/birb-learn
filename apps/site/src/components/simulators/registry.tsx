@@ -1,3 +1,5 @@
+import { DecaySeriesBalancer } from './chemistry/decay-series-balancer';
+import { RadioactiveDecay } from './chemistry/radioactive-decay';
 import { FunctionApproachGrapher, type FunctionApproachGrapherParams } from './function-approach-grapher';
 import { Buoyancy } from './physics/buoyancy';
 import { Collision1D } from './physics/collision-1d';
@@ -31,6 +33,8 @@ export const SIMULATORS = {
   buoyancy: Buoyancy,
   'hydrostatic-pressure': HydrostaticPressure,
   'collision-1d': Collision1D,
+  'radioactive-decay': RadioactiveDecay,
+  'decay-series-balancer': DecaySeriesBalancer,
 } as const;
 
 export type SimulatorKey = keyof typeof SIMULATORS;
