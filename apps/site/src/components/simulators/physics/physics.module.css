@@ -331,3 +331,27 @@
   border-color: var(--color-warning, var(--color-danger));
   color: var(--color-warning, var(--color-danger));
 }
+
+.liquid {
+  fill: var(--color-accent);
+  opacity: 0.25;
+}
+
+.container {
+  fill: none;
+  stroke: var(--color-foreground);
+  stroke-width: 3;
+}
+
+.fluidBody {
+  fill: var(--color-warning, var(--color-accent));
+  stroke: var(--color-foreground);
+  stroke-width: 1.5;
+}
+
+.pistonSmall,
+.pistonLarge {
+  fill: var(--color-surface);
+  stroke: var(--color-foreground);
+  stroke-width: 2;
+}

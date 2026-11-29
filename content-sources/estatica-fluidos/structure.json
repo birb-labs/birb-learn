@@ -11,7 +11,10 @@
         "en-US": "Statics of a particle",
         "es": "Estática del punto material"
       },
-      "lessons": ["forcas-concorrentes-e-decomposicao", "equilibrio-do-ponto-material"]
+      "lessons": [
+        "forcas-concorrentes-e-decomposicao",
+        "equilibrio-do-ponto-material"
+      ]
     },
     {
       "slug": "estatica-do-corpo-extenso",
@@ -27,6 +30,26 @@
         "condicoes-de-equilibrio-do-corpo-extenso",
         "alavancas",
         "centro-de-massa-e-estabilidade"
+      ]
+    },
+    {
+      "slug": "estatica-dos-fluidos",
+      "order": 1,
+      "topic": "hidrostatica",
+      "names": {
+        "pt-BR": "Estática dos fluidos",
+        "en-US": "Fluid statics",
+        "es": "Estática de los fluidos"
+      },
+      "lessons": [
+        "conceitos-iniciais-de-hidrostatica",
+        "pressao-hidrostatica",
+        "lei-de-stevin",
+        "aplicacoes-da-lei-de-stevin",
+        "pressao-atmosferica",
+        "vasos-comunicantes",
+        "principio-de-pascal",
+        "principio-de-arquimedes"
       ]
     }
   ],

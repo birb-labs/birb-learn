@@ -1,6 +1,9 @@
 import { FunctionApproachGrapher, type FunctionApproachGrapherParams } from './function-approach-grapher';
+import { Buoyancy } from './physics/buoyancy';
 import { EnergyTrack } from './physics/energy-track';
 import { EquilibriumPoint } from './physics/equilibrium-point';
+import { HydraulicPress } from './physics/hydraulic-press';
+import { HydrostaticPressure } from './physics/hydrostatic-pressure';
 import { KeplerOrbit } from './physics/kepler-orbit';
 import { KineticEnergyExplorer } from './physics/kinetic-energy-explorer';
 import { SpringEnergy } from './physics/spring-energy';
@@ -23,6 +26,9 @@ export const SIMULATORS = {
   'surface-gravity': SurfaceGravity,
   'torque-lever': TorqueLever,
   'equilibrium-point': EquilibriumPoint,
+  'hydraulic-press': HydraulicPress,
+  buoyancy: Buoyancy,
+  'hydrostatic-pressure': HydrostaticPressure,
 } as const;
 
 export type SimulatorKey = keyof typeof SIMULATORS;
