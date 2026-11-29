@@ -12,6 +12,7 @@ describe('QuestionEditorPage', () => {
     const fetchSpy = vi
       .spyOn(globalThis, 'fetch')
       .mockResolvedValueOnce(new Response(JSON.stringify([]), { status: 200 })) // GET /api/tags
+      .mockResolvedValueOnce(new Response(JSON.stringify([]), { status: 200 })) // GET /api/lessons/tree
       .mockResolvedValueOnce(new Response(JSON.stringify({ html: '<p></p>' }), { status: 200 })) // preview (prompt)
       .mockResolvedValueOnce(new Response(JSON.stringify({ html: '<p></p>' }), { status: 200 })) // preview (resolution)
       .mockResolvedValueOnce(new Response(JSON.stringify({ id: 9 }), { status: 201 })); // POST /api/questions
@@ -44,6 +45,7 @@ describe('QuestionEditorPage', () => {
     const fetchSpy = vi
       .spyOn(globalThis, 'fetch')
       .mockResolvedValueOnce(new Response(JSON.stringify([]), { status: 200 })) // GET /api/tags
+      .mockResolvedValueOnce(new Response(JSON.stringify([]), { status: 200 })) // GET /api/lessons/tree
       .mockResolvedValueOnce(new Response(JSON.stringify({ html: '<p></p>' }), { status: 200 })) // preview (prompt)
       .mockResolvedValueOnce(new Response(JSON.stringify({ html: '<p></p>' }), { status: 200 })) // preview (resolution)
       .mockResolvedValueOnce(new Response(JSON.stringify({ id: 10 }), { status: 201 })); // POST /api/questions
@@ -75,6 +77,7 @@ describe('QuestionEditorPage', () => {
     const fetchSpy = vi
       .spyOn(globalThis, 'fetch')
       .mockResolvedValueOnce(new Response(JSON.stringify([]), { status: 200 }))
+      .mockResolvedValueOnce(new Response(JSON.stringify([]), { status: 200 })) // GET /api/lessons/tree
       .mockResolvedValueOnce(new Response(JSON.stringify({ html: '<p></p>' }), { status: 200 }))
       .mockResolvedValueOnce(new Response(JSON.stringify({ html: '<p></p>' }), { status: 200 }))
       .mockResolvedValueOnce(new Response(JSON.stringify({ id: 11 }), { status: 201 }));
@@ -106,6 +109,7 @@ describe('QuestionEditorPage', () => {
     const fetchSpy = vi
       .spyOn(globalThis, 'fetch')
       .mockResolvedValueOnce(new Response(JSON.stringify([]), { status: 200 }))
+      .mockResolvedValueOnce(new Response(JSON.stringify([]), { status: 200 })) // GET /api/lessons/tree
       .mockResolvedValueOnce(new Response(JSON.stringify({ html: '<p></p>' }), { status: 200 }))
       .mockResolvedValueOnce(new Response(JSON.stringify({ html: '<p></p>' }), { status: 200 }))
       .mockResolvedValueOnce(new Response(JSON.stringify({ id: 12 }), { status: 201 }));
@@ -144,6 +148,7 @@ describe('QuestionEditorPage', () => {
     const fetchSpy = vi
       .spyOn(globalThis, 'fetch')
       .mockResolvedValueOnce(new Response(JSON.stringify([]), { status: 200 }))
+      .mockResolvedValueOnce(new Response(JSON.stringify([]), { status: 200 })) // GET /api/lessons/tree
       .mockResolvedValueOnce(new Response(JSON.stringify({ html: '<p></p>' }), { status: 200 }))
       .mockResolvedValueOnce(new Response(JSON.stringify({ html: '<p></p>' }), { status: 200 }))
       .mockResolvedValueOnce(new Response(JSON.stringify({ id: 12 }), { status: 201 }));
@@ -173,6 +178,7 @@ describe('QuestionEditorPage', () => {
     const fetchSpy = vi
       .spyOn(globalThis, 'fetch')
       .mockResolvedValueOnce(new Response(JSON.stringify([]), { status: 200 }))
+      .mockResolvedValueOnce(new Response(JSON.stringify([]), { status: 200 })) // GET /api/lessons/tree
       .mockResolvedValueOnce(new Response(JSON.stringify({ html: '<p></p>' }), { status: 200 }))
       .mockResolvedValueOnce(new Response(JSON.stringify({ html: '<p></p>' }), { status: 200 }))
       .mockResolvedValueOnce(new Response(JSON.stringify({ id: 13 }), { status: 201 }));
@@ -451,5 +457,94 @@ describe('QuestionEditorPage', () => {
       'Oxigênio',
       'Dióxido de carbono',
     ]);
+  });
+
+  it('sends the typed hints and the ticked lessons when creating a question', async () => {
+    const lessonTree = [
+      {
+        slug: 'fisica',
+        name: 'Física',
+        subjects: [
+          {
+            slug: 'fluidos',
+            name: 'Fluidos',
+            topics: [
+              {
+                slug: 'hidrostatica',
+                name: 'Hidrostática',
+                sections: [
+                  { slug: 'estatica-dos-fluidos', name: 'Estática dos fluidos', lessons: [{ id: 11, slug: 'lei-de-stevin', title: 'Lei de Stevin' }] },
+                ],
+              },
+            ],
+          },
+        ],
+      },
+    ];
+    const fetchSpy = vi
+      .spyOn(globalThis, 'fetch')
+      .mockResolvedValueOnce(new Response(JSON.stringify([]), { status: 200 })) // GET /api/tags
+      .mockResolvedValueOnce(new Response(JSON.stringify(lessonTree), { status: 200 })) // GET /api/lessons/tree
+      .mockResolvedValueOnce(new Response(JSON.stringify({ html: '<p></p>' }), { status: 200 }))
+      .mockResolvedValueOnce(new Response(JSON.stringify({ html: '<p></p>' }), { status: 200 }))
+      .mockResolvedValueOnce(new Response(JSON.stringify({ id: 14 }), { status: 201 }));
+
+    const onDone = vi.fn();
+    const user = userEvent.setup();
+
+    render(<QuestionEditorPage questionId={null} onDone={onDone} />);
+
+    await user.selectOptions(await screen.findByLabelText('Tipo'), 'numeric');
+    await user.type(screen.getByLabelText('Enunciado'), 'Quanto é 1?');
+    await user.type(screen.getByLabelText('Resolução'), 'É 1.');
+    await user.type(screen.getByLabelText('Resposta correta'), '1');
+    await user.type(screen.getByLabelText('Dica leve'), 'pense');
+    await user.type(screen.getByLabelText('Dica moderada'), 'use a fórmula');
+    await user.click(await screen.findByRole('checkbox', { name: 'Lei de Stevin' }));
+    await user.click(screen.getByRole('button', { name: 'Salvar' }));
+
+    expect(onDone).toHaveBeenCalledOnce();
+    const postCall = fetchSpy.mock.calls.find(
+      ([url, init]) => url === '/api/questions' && (init as RequestInit)?.method === 'POST',
+    );
+    const body = JSON.parse((postCall![1] as RequestInit).body as string);
+    expect(body.hints).toEqual([
+      { level: 1, translations: { 'pt-BR': 'pense' } },
+      { level: 2, translations: { 'pt-BR': 'use a fórmula' } },
+    ]);
+    expect(body.lessonIds).toEqual([11]);
+  });
+
+  it('keeps a separate hint draft per locale tab and sends each locale text', async () => {
+    const fetchSpy = vi
+      .spyOn(globalThis, 'fetch')
+      .mockResolvedValueOnce(new Response(JSON.stringify([]), { status: 200 }))
+      .mockResolvedValueOnce(new Response(JSON.stringify([]), { status: 200 }))
+      .mockResolvedValueOnce(new Response(JSON.stringify({ html: '<p></p>' }), { status: 200 }))
+      .mockResolvedValueOnce(new Response(JSON.stringify({ html: '<p></p>' }), { status: 200 }))
+      .mockResolvedValueOnce(new Response(JSON.stringify({ html: '<p></p>' }), { status: 200 }))
+      .mockResolvedValueOnce(new Response(JSON.stringify({ html: '<p></p>' }), { status: 200 }))
+      .mockResolvedValueOnce(new Response(JSON.stringify({ id: 15 }), { status: 201 }));
+
+    const user = userEvent.setup();
+    render(<QuestionEditorPage questionId={null} onDone={() => {}} />);
+
+    await user.selectOptions(await screen.findByLabelText('Tipo'), 'numeric');
+    await user.type(screen.getByLabelText('Enunciado'), 'Q');
+    await user.type(screen.getByLabelText('Resolução'), 'R');
+    await user.type(screen.getByLabelText('Resposta correta'), '1');
+    await user.type(screen.getByLabelText('Dica leve'), 'em português');
+    await user.click(screen.getByRole('button', { name: 'en-US' }));
+    expect(screen.getByLabelText('Dica leve')).toHaveValue('');
+    await user.type(screen.getByLabelText('Dica leve'), 'in english');
+    await user.click(screen.getByRole('button', { name: 'pt-BR' }));
+    expect(screen.getByLabelText('Dica leve')).toHaveValue('em português');
+    await user.click(screen.getByRole('button', { name: 'Salvar' }));
+
+    const postCall = fetchSpy.mock.calls.find(
+      ([url, init]) => url === '/api/questions' && (init as RequestInit)?.method === 'POST',
+    );
+    const body = JSON.parse((postCall![1] as RequestInit).body as string);
+    expect(body.hints).toEqual([{ level: 1, translations: { 'pt-BR': 'em português', 'en-US': 'in english' } }]);
   });
 });

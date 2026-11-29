@@ -1,0 +1,11 @@
+.heading {
+  margin: var(--space-sm) 0 var(--space-xs);
+  font-weight: 600;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: 1rem;
+}

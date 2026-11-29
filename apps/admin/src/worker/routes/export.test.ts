@@ -110,4 +110,21 @@ describe('GET /api/export', () => {
 
     expect(data.subjectTranslations.find((t) => t.name === 'Exemplo' && t.locale === 'pt-BR')).toBeDefined();
   });
+
+  it('includes the hint and lesson link tables', async () => {
+    const response = await SELF.fetch('https://admin.test/api/export', {
+      headers: { Authorization: 'Bearer test-export-secret' },
+    });
+
+    expect(response.status).toBe(200);
+    const data = await response.json<{
+      questionHints: unknown[];
+      questionHintTranslations: unknown[];
+      questionLessons: unknown[];
+    }>();
+
+    expect(Array.isArray(data.questionHints)).toBe(true);
+    expect(Array.isArray(data.questionHintTranslations)).toBe(true);
+    expect(Array.isArray(data.questionLessons)).toBe(true);
+  });
 });

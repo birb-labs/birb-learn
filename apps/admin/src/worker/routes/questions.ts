@@ -6,7 +6,12 @@ import {
   getQuestionsForExport,
   getTagTree,
   isValidNumericCorrectAnswer,
+  lessons,
+  HINT_LEVELS,
   questionAcceptedAnswers,
+  questionHints,
+  questionHintTranslations,
+  questionLessons,
   questionMatchingPairs,
   questionMatchingPairTranslations,
   questionOptions,
@@ -98,6 +103,11 @@ interface QuestionTranslationInput {
   matchingPairs: { id?: number; leftMdx: string; rightMdx: string }[];
 }
 
+interface QuestionHintInput {
+  level: number;
+  translations: Partial<Record<Locale, string>>;
+}
+
 interface QuestionStructuralInput {
   type: QuestionInput['type'];
   difficulty: QuestionInput['difficulty'];
@@ -107,6 +117,30 @@ interface QuestionStructuralInput {
   translations: Partial<Record<Locale, QuestionTranslationInput>>;
   acceptedAnswersShared: string[];
   acceptedAnswersByLocale: Partial<Record<Locale, string[]>>;
+  hints?: QuestionHintInput[];
+  lessonIds?: number[];
+}
+
+function validateHintsInput(hints: QuestionHintInput[]): string | null {
+  const seenLevels = new Set<number>();
+  for (const hint of hints) {
+    if (!(HINT_LEVELS as readonly number[]).includes(hint.level)) {
+      return 'O nível de uma dica deve ser 1, 2 ou 3.';
+    }
+    if (seenLevels.has(hint.level)) return 'Cada nível de dica pode aparecer apenas uma vez.';
+    seenLevels.add(hint.level);
+    const localeError = validateTranslationLocales(hint.translations, { requirePtBr: true });
+    if (localeError) return localeError;
+    if (hint.translations['pt-BR']!.trim() === '') return 'Toda dica precisa de texto em pt-BR.';
+  }
+  return null;
+}
+
+async function validateLessonIds(db: ReturnType<typeof getD1Db>, lessonIds: number[]): Promise<string | null> {
+  if (lessonIds.length === 0) return null;
+  const found = await db.select({ id: lessons.id }).from(lessons).where(inArray(lessons.id, lessonIds)).all();
+  const foundIds = new Set(found.map((lesson) => lesson.id));
+  return lessonIds.every((id) => foundIds.has(id)) ? null : 'Uma das lições ligadas à questão não existe.';
 }
 
 /**
@@ -162,10 +196,13 @@ questionsRoutes.get('/:id', async (c) => {
 
 questionsRoutes.post('/', async (c) => {
   const body = await c.req.json<QuestionStructuralInput>();
-  const validationError = validateStructuralInput(body);
+  const db = getD1Db(c.env.DB);
+  const validationError =
+    validateStructuralInput(body) ??
+    validateHintsInput(body.hints ?? []) ??
+    (await validateLessonIds(db, body.lessonIds ?? []));
   if (validationError) return c.json({ error: validationError }, 400);
 
-  const db = getD1Db(c.env.DB);
   const [question] = await db
     .insert(questions)
     .values({ type: body.type, difficulty: body.difficulty, correctAnswer: body.correctAnswer, answerFormat: body.answerFormat })
@@ -190,6 +227,9 @@ questionsRoutes.post('/', async (c) => {
     await db.insert(questionTags).values(body.tagIds.map((tagId) => ({ questionId: question.id, tagId }))).run();
   }
 
+  await writeHints(db, question.id, body.hints ?? []);
+  await writeLessonLinks(db, question.id, body.lessonIds ?? []);
+
   return c.json(question, 201);
 });
 
@@ -202,7 +242,7 @@ questionsRoutes.patch('/:id', async (c) => {
   const current = await getQuestionForAdminEdit(db, id);
   if (!current) return c.json({ error: 'Not found' }, 404);
 
-  const { translations, acceptedAnswersShared, acceptedAnswersByLocale, tagIds, ...structuralFields } = body;
+  const { translations, acceptedAnswersShared, acceptedAnswersByLocale, tagIds, hints, lessonIds, ...structuralFields } = body;
 
   // A PATCH body carries only the locales it wants to change, but the writes
   // below rebuild the shared option/pair rows from scratch with new ids, which
@@ -233,6 +273,12 @@ questionsRoutes.patch('/:id', async (c) => {
     acceptedAnswersByLocale: acceptedAnswersByLocale ?? current.acceptedAnswersByLocale,
   });
   if (validationError) return c.json({ error: validationError }, 400);
+
+  const mergedHints = hints ? mergeHints(current.hints, hints) : undefined;
+  const linkError =
+    (mergedHints ? validateHintsInput(mergedHints) : null) ??
+    (lessonIds ? await validateLessonIds(db, lessonIds) : null);
+  if (linkError) return c.json({ error: linkError }, 400);
 
   if (Object.keys(structuralFields).length > 0) {
     await db.update(questions).set(structuralFields).where(eq(questions.id, id)).run();
@@ -275,8 +321,53 @@ questionsRoutes.patch('/:id', async (c) => {
     }
   }
 
+  if (mergedHints) await writeHints(db, id, mergedHints);
+  if (lessonIds) await writeLessonLinks(db, id, lessonIds);
+
   return c.json({ ok: true });
 });
+
+// A hint level present in the request replaces that level, but the locales the
+// request does not mention keep their stored text, same rule as the question
+// translations; a level absent from the request is removed.
+function mergeHints(stored: QuestionHintInput[], incoming: QuestionHintInput[]): QuestionHintInput[] {
+  return incoming.map((hint) => ({
+    level: hint.level,
+    translations: {
+      ...stored.find((row) => row.level === hint.level)?.translations,
+      ...hint.translations,
+    },
+  }));
+}
+
+async function writeHints(db: ReturnType<typeof getD1Db>, questionId: number, hints: QuestionHintInput[]) {
+  await deleteHints(db, questionId);
+  for (const hint of hints) {
+    const [row] = await db.insert(questionHints).values({ questionId, level: hint.level }).returning();
+    const rows = (Object.keys(hint.translations) as Locale[]).map((locale) => ({
+      hintId: row.id,
+      locale,
+      textMdx: hint.translations[locale]!,
+    }));
+    if (rows.length > 0) await db.insert(questionHintTranslations).values(rows).run();
+  }
+}
+
+async function deleteHints(db: ReturnType<typeof getD1Db>, questionId: number) {
+  const stored = await db.select({ id: questionHints.id }).from(questionHints).where(eq(questionHints.questionId, questionId)).all();
+  if (stored.length > 0) {
+    await db.delete(questionHintTranslations).where(inArray(questionHintTranslations.hintId, stored.map((h) => h.id))).run();
+  }
+  await db.delete(questionHints).where(eq(questionHints.questionId, questionId)).run();
+}
+
+async function writeLessonLinks(db: ReturnType<typeof getD1Db>, questionId: number, lessonIds: number[]) {
+  await db.delete(questionLessons).where(eq(questionLessons.questionId, questionId)).run();
+  const unique = [...new Set(lessonIds)];
+  if (unique.length > 0) {
+    await db.insert(questionLessons).values(unique.map((lessonId) => ({ questionId, lessonId }))).run();
+  }
+}
 
 // `question_option_translations`/`question_matching_pair_translations` rows
 // reference `questionOptions`/`questionMatchingPairs` ids via a foreign key
@@ -376,6 +467,8 @@ questionsRoutes.delete('/:id', async (c) => {
   const db = getD1Db(c.env.DB);
   const id = Number(c.req.param('id'));
   await db.delete(questionTags).where(eq(questionTags.questionId, id)).run();
+  await db.delete(questionLessons).where(eq(questionLessons.questionId, id)).run();
+  await deleteHints(db, id);
   await db.delete(questionAcceptedAnswers).where(eq(questionAcceptedAnswers.questionId, id)).run();
   await db.delete(questionTranslations).where(eq(questionTranslations.questionId, id)).run();
   await deleteOptionsAndPairs(db, id);

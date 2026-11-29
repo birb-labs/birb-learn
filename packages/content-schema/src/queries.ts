@@ -545,6 +545,11 @@ export interface AdminQuestionEditTranslation {
   matchingPairs: { id: number; leftMdx: string; rightMdx: string; order: number }[];
 }
 
+export interface AdminQuestionEditHint {
+  level: HintLevel;
+  translations: Partial<Record<Locale, string>>;
+}
+
 export interface AdminQuestionEdit {
   id: number;
   type: QuestionExport['type'];
@@ -558,6 +563,8 @@ export interface AdminQuestionEdit {
   translations: Partial<Record<Locale, AdminQuestionEditTranslation>>;
   acceptedAnswersShared: string[];
   acceptedAnswersByLocale: Partial<Record<Locale, string[]>>;
+  hints: AdminQuestionEditHint[];
+  lessonIds: number[];
 }
 
 export async function getQuestionForAdminEdit(db: Db, id: number): Promise<AdminQuestionEdit | undefined> {
@@ -572,6 +579,9 @@ export async function getQuestionForAdminEdit(db: Db, id: number): Promise<Admin
   const pairTranslationRows = await typedDb.select().from(questionMatchingPairTranslations).all();
   const acceptedAnswerRows = await typedDb.select().from(questionAcceptedAnswers).where(eq(questionAcceptedAnswers.questionId, id)).all();
   const questionTagRows = await typedDb.select().from(questionTags).where(eq(questionTags.questionId, id)).all();
+  const hintRows = await typedDb.select().from(questionHints).where(eq(questionHints.questionId, id)).orderBy(questionHints.level).all();
+  const hintTranslationRows = await typedDb.select().from(questionHintTranslations).all();
+  const lessonLinkRows = await typedDb.select().from(questionLessons).where(eq(questionLessons.questionId, id)).all();
 
   const translations: Partial<Record<Locale, AdminQuestionEditTranslation>> = {};
   for (const promptRow of promptRows) {
@@ -611,6 +621,13 @@ export async function getQuestionForAdminEdit(db: Db, id: number): Promise<Admin
     translations,
     acceptedAnswersShared: acceptedAnswerRows.filter((a) => a.locale === null).map((a) => a.text),
     acceptedAnswersByLocale,
+    hints: hintRows.map((hint) => ({
+      level: hint.level as HintLevel,
+      translations: Object.fromEntries(
+        hintTranslationRows.filter((row) => row.hintId === hint.id).map((row) => [row.locale, row.textMdx]),
+      ) as Partial<Record<Locale, string>>,
+    })),
+    lessonIds: lessonLinkRows.map((link) => link.lessonId),
   };
 }
 

@@ -862,3 +862,31 @@ describe('question hints and lesson links', () => {
     expect(() => db.insert(schema.questionHints).values({ questionId, level: 1 }).run()).toThrow();
   });
 });
+
+describe('getQuestionForAdminEdit hints and lesson links', () => {
+  it('returns hints by level with their translations and the linked lesson ids', async () => {
+    const db = createTestDb();
+    seedFixture(db);
+    const question = db.select().from(schema.questions).all()[0];
+    const lesson = db.select().from(schema.lessons).all()[0];
+    db.insert(schema.questionLessons).values({ questionId: question.id, lessonId: lesson.id }).run();
+    db.insert(schema.questionHints).values([
+      { questionId: question.id, level: 2 },
+      { questionId: question.id, level: 1 },
+    ]).run();
+    const hints = db.select().from(schema.questionHints).all();
+    for (const hint of hints) {
+      db.insert(schema.questionHintTranslations)
+        .values({ hintId: hint.id, locale: 'pt-BR', textMdx: `pt ${hint.level}` })
+        .run();
+    }
+
+    const edit = await getQuestionForAdminEdit(db, question.id);
+
+    expect(edit!.hints).toEqual([
+      { level: 1, translations: { 'pt-BR': 'pt 1' } },
+      { level: 2, translations: { 'pt-BR': 'pt 2' } },
+    ]);
+    expect(edit!.lessonIds).toEqual([lesson.id]);
+  });
+});
