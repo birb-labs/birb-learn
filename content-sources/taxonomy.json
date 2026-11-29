@@ -1,0 +1,42 @@
+{
+  "disciplines": [
+    { "slug": "quimica", "order": 3, "names": { "pt-BR": "Química", "en-US": "Chemistry", "es": "Química" } }
+  ],
+  "renameSubject": {
+    "from": "fisica",
+    "to": "mecanica",
+    "names": { "pt-BR": "Mecânica", "en-US": "Mechanics", "es": "Mecánica" },
+    "previousNames": { "pt-BR": "Física", "en-US": "Physics", "es": "Física" }
+  },
+  "subjects": [
+    { "slug": "fluidos", "discipline": "fisica", "order": 3, "names": { "pt-BR": "Fluidos", "en-US": "Fluids", "es": "Fluidos" } },
+    { "slug": "quimica-nuclear", "discipline": "quimica", "order": 4, "names": { "pt-BR": "Química Nuclear", "en-US": "Nuclear Chemistry", "es": "Química Nuclear" } },
+    { "slug": "quimica-inorganica", "discipline": "quimica", "order": 5, "names": { "pt-BR": "Química Inorgânica", "en-US": "Inorganic Chemistry", "es": "Química Inorgánica" } }
+  ],
+  "topics": [
+    { "slug": "cinematica", "subject": "mecanica", "order": 1, "names": { "pt-BR": "Cinemática", "en-US": "Kinematics", "es": "Cinemática" } },
+    { "slug": "dinamica", "subject": "mecanica", "order": 2, "names": { "pt-BR": "Dinâmica", "en-US": "Dynamics", "es": "Dinámica" } },
+    { "slug": "trabalho-e-energia", "subject": "mecanica", "order": 3, "names": { "pt-BR": "Trabalho e energia", "en-US": "Work and energy", "es": "Trabajo y energía" } },
+    { "slug": "gravitacao", "subject": "mecanica", "order": 4, "names": { "pt-BR": "Gravitação", "en-US": "Gravitation", "es": "Gravitación" } },
+    { "slug": "estatica", "subject": "mecanica", "order": 5, "names": { "pt-BR": "Estática", "en-US": "Statics", "es": "Estática" } },
+    { "slug": "revisao-de-mecanica", "subject": "mecanica", "order": 6, "names": { "pt-BR": "Revisão de mecânica", "en-US": "Mechanics review", "es": "Repaso de mecánica" } },
+    { "slug": "hidrostatica", "subject": "fluidos", "order": 1, "names": { "pt-BR": "Hidrostática", "en-US": "Hydrostatics", "es": "Hidrostática" } },
+    { "slug": "radioatividade", "subject": "quimica-nuclear", "order": 1, "names": { "pt-BR": "Radioatividade", "en-US": "Radioactivity", "es": "Radiactividad" } },
+    { "slug": "funcoes-inorganicas", "subject": "quimica-inorganica", "order": 1, "names": { "pt-BR": "Funções inorgânicas", "en-US": "Inorganic functions", "es": "Funciones inorgánicas" } },
+    { "slug": "reacoes-inorganicas", "subject": "quimica-inorganica", "order": 2, "names": { "pt-BR": "Reações inorgânicas", "en-US": "Inorganic reactions", "es": "Reacciones inorgánicas" } }
+  ],
+  "moveSections": [
+    { "slug": "lancamento-de-projeteis", "topic": "cinematica", "order": 1, "previousOrder": 1 },
+    { "slug": "dinamica-de-newton", "topic": "dinamica", "order": 1, "previousOrder": 3 },
+    { "slug": "trabalho-potencia-rendimento", "topic": "trabalho-e-energia", "order": 1, "previousOrder": 2 },
+    { "slug": "energia", "topic": "trabalho-e-energia", "order": 2, "previousOrder": 4 },
+    { "slug": "gravitacao", "topic": "gravitacao", "order": 1, "previousOrder": 5 },
+    { "slug": "revisao-de-mecanica", "topic": "revisao-de-mecanica", "order": 1, "previousOrder": 6 }
+  ],
+  "retireTopic": {
+    "slug": "mecanica",
+    "subject": "mecanica",
+    "order": 1,
+    "names": { "pt-BR": "Mecânica", "en-US": "Mechanics", "es": "Mecánica" }
+  }
+}
