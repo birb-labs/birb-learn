@@ -373,7 +373,28 @@
         "mechanical": "ME",
         "dissipated": "Ediss",
         "friction": "f"
-      }
+      },
+      "torqueLeverLabel": "Lever with an applied force and a load",
+      "leverForce": "Applied force",
+      "leverArm": "Force arm",
+      "leverAngle": "Angle with the bar",
+      "loadWeight": "Load weight",
+      "loadArm": "Load arm",
+      "torqueApplied": "Force torque",
+      "torqueLoad": "Load torque",
+      "torqueNet": "Net torque",
+      "leverBalanced": "The bar is in rotational equilibrium (zero net torque).",
+      "leverCounterclockwise": "The bar turns counterclockwise.",
+      "leverClockwise": "The bar turns clockwise.",
+      "forcesLabel": "Forces concurrent at one point",
+      "forceN": "Force {n}",
+      "forceMagnitude": "Magnitude of force {n}",
+      "forceAngle": "Angle of force {n}",
+      "resultantX": "Resultant along x",
+      "resultantY": "Resultant along y",
+      "resultantMagnitude": "Magnitude of the resultant",
+      "pointBalanced": "The resultant is zero: the point is in equilibrium.",
+      "pointUnbalanced": "The resultant is not zero: the point is not in equilibrium."
     }
   },
   "code": {

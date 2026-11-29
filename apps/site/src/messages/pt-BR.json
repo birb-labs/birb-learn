@@ -373,7 +373,28 @@
         "mechanical": "Em",
         "dissipated": "Edis",
         "friction": "fat"
-      }
+      },
+      "torqueLeverLabel": "Alavanca com uma força aplicada e uma carga",
+      "leverForce": "Força aplicada",
+      "leverArm": "Braço da força",
+      "leverAngle": "Ângulo com a barra",
+      "loadWeight": "Peso da carga",
+      "loadArm": "Braço da carga",
+      "torqueApplied": "Torque da força",
+      "torqueLoad": "Torque da carga",
+      "torqueNet": "Torque resultante",
+      "leverBalanced": "A barra está em equilíbrio de rotação (torque resultante nulo).",
+      "leverCounterclockwise": "A barra gira no sentido anti-horário.",
+      "leverClockwise": "A barra gira no sentido horário.",
+      "forcesLabel": "Forças concorrentes em um ponto",
+      "forceN": "Força {n}",
+      "forceMagnitude": "Intensidade da força {n}",
+      "forceAngle": "Ângulo da força {n}",
+      "resultantX": "Resultante em x",
+      "resultantY": "Resultante em y",
+      "resultantMagnitude": "Intensidade da resultante",
+      "pointBalanced": "A resultante é nula: o ponto está em equilíbrio.",
+      "pointUnbalanced": "A resultante não é nula: o ponto não está em equilíbrio."
     }
   },
   "code": {

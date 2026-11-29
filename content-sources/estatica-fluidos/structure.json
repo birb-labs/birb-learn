@@ -1,0 +1,35 @@
+{
+  "subject": "mecanica",
+  "topic": "estatica",
+  "sections": [
+    {
+      "slug": "estatica-do-ponto-material",
+      "order": 1,
+      "topic": "estatica",
+      "names": {
+        "pt-BR": "Estática do ponto material",
+        "en-US": "Statics of a particle",
+        "es": "Estática del punto material"
+      },
+      "lessons": ["forcas-concorrentes-e-decomposicao", "equilibrio-do-ponto-material"]
+    },
+    {
+      "slug": "estatica-do-corpo-extenso",
+      "order": 2,
+      "topic": "estatica",
+      "names": {
+        "pt-BR": "Estática do corpo extenso",
+        "en-US": "Statics of an extended body",
+        "es": "Estática del cuerpo extenso"
+      },
+      "lessons": [
+        "torque-ou-momento-de-uma-forca",
+        "condicoes-de-equilibrio-do-corpo-extenso",
+        "alavancas",
+        "centro-de-massa-e-estabilidade"
+      ]
+    }
+  ],
+  "reorder": [],
+  "tags": []
+}

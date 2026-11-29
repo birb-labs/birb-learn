@@ -1,9 +1,11 @@
 import { FunctionApproachGrapher, type FunctionApproachGrapherParams } from './function-approach-grapher';
 import { EnergyTrack } from './physics/energy-track';
+import { EquilibriumPoint } from './physics/equilibrium-point';
 import { KeplerOrbit } from './physics/kepler-orbit';
 import { KineticEnergyExplorer } from './physics/kinetic-energy-explorer';
 import { SpringEnergy } from './physics/spring-energy';
 import { SurfaceGravity } from './physics/surface-gravity';
+import { TorqueLever } from './physics/torque-lever';
 import { UniversalGravitation } from './physics/universal-gravitation';
 import { WorkEnergyBlock } from './physics/work-energy-block';
 
@@ -19,6 +21,8 @@ export const SIMULATORS = {
   'kepler-orbit': KeplerOrbit,
   'universal-gravitation': UniversalGravitation,
   'surface-gravity': SurfaceGravity,
+  'torque-lever': TorqueLever,
+  'equilibrium-point': EquilibriumPoint,
 } as const;
 
 export type SimulatorKey = keyof typeof SIMULATORS;
