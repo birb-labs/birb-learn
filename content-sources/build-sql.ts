@@ -21,11 +21,15 @@
  * - `questions/<group>.<locale>.md`: `:::question <id> <type> <difficulty>
  *   <tag,tag> [answer=…] [format=math]`, with the prompt, then `---options---`
  *   (`- [x] correct` / `- [ ] wrong`; ordering items in the correct order),
- *   `---pairs---` (`- left ||| right`), `---answers---` and `---resolution---`.
+ *   `---pairs---` (`- left ||| right`), `---answers---`, `---hints---` (exactly
+ *   three `- ` items, from the lightest to the strongest) and `---resolution---`.
+ *   A `lessons=<slug>,<slug>` header token links the question to the lessons
+ *   that teach it; a question has both hints and `lessons=`, or neither.
  *   Translations only need `:::question <id>`.
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 
 const LOCALES = ['pt-BR', 'en-US', 'es'] as const;
 type Locale = (typeof LOCALES)[number];
@@ -44,9 +48,10 @@ interface Named {
 interface Structure {
   topic: string;
   subject: string;
-  sections: (Named & { order: number; lessons: string[] })[];
+  /** A section's `topic` and a tag's `subject` override the defaults above. */
+  sections: (Named & { order: number; lessons: string[]; topic?: string })[];
   reorder: { table: 'sections'; slug: string; order: number; previousOrder: number }[];
-  tags: (Named & { parent?: string })[];
+  tags: (Named & { parent?: string; subject?: string })[];
 }
 
 interface Block {
@@ -71,6 +76,7 @@ interface QuestionText {
   options: string[];
   pairs: [string, string][];
   answers: string[];
+  hints: string[];
 }
 
 interface Question {
@@ -81,10 +87,11 @@ interface Question {
   correctAnswer: string | null;
   answerFormat: 'text' | 'math';
   correctOptions: boolean[];
+  lessons: string[];
   text: Partial<Record<Locale, QuestionText>>;
 }
 
-class SourceError extends Error {}
+export class SourceError extends Error {}
 
 function fail(file: string, message: string): never {
   throw new SourceError(`${file}: ${message}`);
@@ -228,7 +235,7 @@ function parseQuestions(file: string): Map<string, { header: string[]; text: Que
     if (tokens[0] !== 'question' || !tokens[1]) fail(file, `line ${line}: expected ":::question <id> …"`);
     const id = tokens[1];
     if (result.has(id)) fail(file, `line ${line}: duplicate question id ${id}`);
-    const parts = splitSections(file, body, ['options', 'pairs', 'answers', 'resolution']);
+    const parts = splitSections(file, body, ['options', 'pairs', 'answers', 'hints', 'resolution']);
     if (!parts.resolution) fail(file, `line ${line}: question ${id} needs ---resolution---`);
     const listItems = (lines: string[] | undefined) =>
       (lines ?? [])
@@ -247,17 +254,18 @@ function parseQuestions(file: string): Map<string, { header: string[]; text: Que
       return [left, right];
     });
     const answers = listItems(parts.answers).map((item) => item.slice(2).trim());
+    const hints = listItems(parts.hints).map((item) => item.slice(2).trim());
     result.set(id, {
       header: tokens.slice(2),
       line,
-      text: { prompt: trimBlock(parts['']), resolution: trimBlock(parts.resolution), options, pairs, answers },
+      text: { prompt: trimBlock(parts['']), resolution: trimBlock(parts.resolution), options, pairs, answers, hints },
     });
     if (!result.get(id)!.text.prompt) fail(file, `line ${line}: question ${id} has an empty prompt`);
   }
   return result;
 }
 
-function loadQuestions(dir: string, knownTags: Set<string>): Question[] {
+function loadQuestions(dir: string, knownTags: Set<string>, knownLessons: Set<string>): Question[] {
   const questionDir = path.join(dir, 'questions');
   if (!fs.existsSync(questionDir)) return [];
   const groups = [...new Set(fs.readdirSync(questionDir).map((name) => name.replace(/\.(pt-BR|en-US|es)\.md$/, '')))].sort();
@@ -282,9 +290,11 @@ function loadQuestions(dir: string, knownTags: Set<string>): Question[] {
       for (const tag of tags) if (!knownTags.has(tag)) fail(baseFile, `line ${entry.line}: unknown tag "${tag}"`);
       let correctAnswer: string | null = null;
       let answerFormat: 'text' | 'math' = 'text';
+      let lessonSlugs: string[] = [];
       for (const extra of extras) {
         if (extra.startsWith('answer=')) correctAnswer = extra.slice('answer='.length);
         else if (extra === 'format=math') answerFormat = 'math';
+        else if (extra.startsWith('lessons=')) lessonSlugs = extra.slice('lessons='.length).split(',').filter(Boolean);
         else fail(baseFile, `line ${entry.line}: unknown header token "${extra}"`);
       }
       const correctOptions = entry.text.options.map((option) => option.startsWith('[x] '));
@@ -296,9 +306,11 @@ function loadQuestions(dir: string, knownTags: Set<string>): Question[] {
         correctAnswer,
         answerFormat,
         correctOptions,
+        lessons: lessonSlugs,
         text: {},
       };
       validateQuestionShape(baseFile, entry.line, question, entry.text);
+      validateHintsAndLessons(baseFile, entry.line, question, entry.text, knownLessons);
       for (const locale of activeLocales) {
         const localized = byLocale[locale].get(id);
         const file = path.join(questionDir, `${group}.${locale}.md`);
@@ -306,6 +318,7 @@ function loadQuestions(dir: string, knownTags: Set<string>): Question[] {
         const text = localized.text;
         if (text.options.length !== entry.text.options.length) fail(file, `question ${id}: option count differs from pt-BR`);
         if (text.pairs.length !== entry.text.pairs.length) fail(file, `question ${id}: pair count differs from pt-BR`);
+        if (text.hints.length !== entry.text.hints.length) fail(file, `question ${id}: hint count differs from pt-BR`);
         question.text[locale] = {
           ...text,
           options: text.options.map((option) => option.replace(/^\[[x ]\] /, '')),
@@ -352,12 +365,26 @@ function validateQuestionShape(file: string, line: number, question: Question, t
   }
 }
 
+function validateHintsAndLessons(file: string, line: number, question: Question, text: QuestionText, knownLessons: Set<string>) {
+  const where = `line ${line} (${question.id})`;
+  const hasHints = text.hints.length > 0;
+  const hasLessons = question.lessons.length > 0;
+  if (hasHints && text.hints.length !== 3) {
+    fail(file, `${where}: needs exactly 3 hints (light, moderate, strong), found ${text.hints.length}`);
+  }
+  if (hasHints && !hasLessons) fail(file, `${where}: has hints but no lessons= header token`);
+  if (hasLessons && !hasHints) fail(file, `${where}: has lessons= but no ---hints--- section`);
+  for (const slug of question.lessons) {
+    if (!knownLessons.has(slug)) fail(file, `${where}: lessons= points to unknown lesson "${slug}"`);
+  }
+}
+
 const sel = (table: string, slug: string) => `(SELECT id FROM ${table} WHERE slug = ${q(slug)})`;
 
 function buildLessonSql(dir: string, structure: Structure, out: string[], rollback: string[]) {
   for (const section of structure.sections) {
     out.push(
-      `INSERT INTO sections (topic_id, slug, "order") VALUES (${sel('topics', structure.topic)}, ${q(section.slug)}, ${section.order});`,
+      `INSERT INTO sections (topic_id, slug, "order") VALUES (${sel('topics', section.topic ?? structure.topic)}, ${q(section.slug)}, ${section.order});`,
     );
     for (const locale of LOCALES) {
       out.push(
@@ -457,7 +484,12 @@ function buildQuestionTranslationSql(questions: Question[], locales: Locale[], o
       for (const answer of text.answers) {
         out.push(`INSERT INTO question_accepted_answers (question_id, text, locale) VALUES (${questionId}, ${q(answer)}, ${q(locale)});`);
       }
+      text.hints.forEach((hint, index) => {
+        const hintId = `(SELECT id FROM question_hints WHERE question_id = ${questionId} AND level = ${index + 1})`;
+        out.push(`INSERT INTO question_hint_translations (hint_id, locale, text_mdx) VALUES (${hintId}, ${q(locale)}, ${q(hint)});`);
+      });
       rollback.push(
+        `DELETE FROM question_hint_translations WHERE locale = ${q(locale)} AND hint_id IN (SELECT id FROM question_hints WHERE question_id = ${questionId});`,
         `DELETE FROM question_option_translations WHERE locale = ${q(locale)} AND option_id IN (SELECT id FROM question_options WHERE question_id = ${questionId});`,
         `DELETE FROM question_matching_pair_translations WHERE locale = ${q(locale)} AND pair_id IN (SELECT id FROM question_matching_pairs WHERE question_id = ${questionId});`,
         `DELETE FROM question_accepted_answers WHERE locale = ${q(locale)} AND question_id = ${questionId};`,
@@ -470,7 +502,7 @@ function buildQuestionTranslationSql(questions: Question[], locales: Locale[], o
 function buildQuestionSql(structure: Structure, questions: Question[], out: string[], rollback: string[]) {
   for (const tag of structure.tags) {
     out.push(
-      `INSERT INTO tags (slug, parent_tag_id, subject_id) VALUES (${q(tag.slug)}, ${tag.parent ? sel('tags', tag.parent) : 'NULL'}, ${sel('subjects', structure.subject)});`,
+      `INSERT INTO tags (slug, parent_tag_id, subject_id) VALUES (${q(tag.slug)}, ${tag.parent ? sel('tags', tag.parent) : 'NULL'}, ${sel('subjects', tag.subject ?? structure.subject)});`,
     );
     for (const locale of LOCALES) {
       out.push(`INSERT INTO tag_translations (tag_id, locale, name) VALUES (${sel('tags', tag.slug)}, ${q(locale)}, ${q(tag.names[locale])});`);
@@ -516,25 +548,109 @@ function buildQuestionSql(structure: Structure, questions: Question[], out: stri
     for (const tag of question.tags) {
       out.push(`INSERT INTO question_tags (question_id, tag_id) VALUES (${lastQuestion}, ${sel('tags', tag)});`);
     }
+    for (const slug of question.lessons) {
+      out.push(`INSERT INTO question_lessons (question_id, lesson_id) VALUES (${lastQuestion}, ${sel('lessons', slug)});`);
+    }
+    for (let index = 0; index < question.text['pt-BR']!.hints.length; index++) {
+      out.push(`INSERT INTO question_hints (question_id, level) VALUES (${lastQuestion}, ${index + 1});`);
+      for (const locale of activeLocales) {
+        out.push(
+          `INSERT INTO question_hint_translations (hint_id, locale, text_mdx) VALUES ((SELECT max(id) FROM question_hints), ${q(locale)}, ${q(question.text[locale]!.hints[index])});`,
+        );
+      }
+    }
   }
   const ourTags = `(SELECT id FROM tags WHERE slug IN (${structure.tags.map((tag) => q(tag.slug)).join(', ')}))`;
   rollback.push(
-    `CREATE TEMP TABLE physics_rollback_questions AS SELECT DISTINCT question_id AS id FROM question_tags WHERE tag_id IN ${ourTags};`,
-    `DELETE FROM question_option_translations WHERE option_id IN (SELECT id FROM question_options WHERE question_id IN (SELECT id FROM physics_rollback_questions));`,
-    `DELETE FROM question_options WHERE question_id IN (SELECT id FROM physics_rollback_questions);`,
-    `DELETE FROM question_matching_pair_translations WHERE pair_id IN (SELECT id FROM question_matching_pairs WHERE question_id IN (SELECT id FROM physics_rollback_questions));`,
-    `DELETE FROM question_matching_pairs WHERE question_id IN (SELECT id FROM physics_rollback_questions);`,
-    `DELETE FROM question_accepted_answers WHERE question_id IN (SELECT id FROM physics_rollback_questions);`,
-    `DELETE FROM question_translations WHERE question_id IN (SELECT id FROM physics_rollback_questions);`,
-    `DELETE FROM question_tags WHERE question_id IN (SELECT id FROM physics_rollback_questions);`,
-    `DELETE FROM questions WHERE id IN (SELECT id FROM physics_rollback_questions);`,
-    `DROP TABLE physics_rollback_questions;`,
+    `CREATE TEMP TABLE content_rollback_questions AS SELECT DISTINCT question_id AS id FROM question_tags WHERE tag_id IN ${ourTags};`,
+    `DELETE FROM question_lessons WHERE question_id IN (SELECT id FROM content_rollback_questions);`,
+    `DELETE FROM question_hint_translations WHERE hint_id IN (SELECT id FROM question_hints WHERE question_id IN (SELECT id FROM content_rollback_questions));`,
+    `DELETE FROM question_hints WHERE question_id IN (SELECT id FROM content_rollback_questions);`,
+    `DELETE FROM question_option_translations WHERE option_id IN (SELECT id FROM question_options WHERE question_id IN (SELECT id FROM content_rollback_questions));`,
+    `DELETE FROM question_options WHERE question_id IN (SELECT id FROM content_rollback_questions);`,
+    `DELETE FROM question_matching_pair_translations WHERE pair_id IN (SELECT id FROM question_matching_pairs WHERE question_id IN (SELECT id FROM content_rollback_questions));`,
+    `DELETE FROM question_matching_pairs WHERE question_id IN (SELECT id FROM content_rollback_questions);`,
+    `DELETE FROM question_accepted_answers WHERE question_id IN (SELECT id FROM content_rollback_questions);`,
+    `DELETE FROM question_translations WHERE question_id IN (SELECT id FROM content_rollback_questions);`,
+    `DELETE FROM question_tags WHERE question_id IN (SELECT id FROM content_rollback_questions);`,
+    `DELETE FROM questions WHERE id IN (SELECT id FROM content_rollback_questions);`,
+    `DROP TABLE content_rollback_questions;`,
     `DELETE FROM tag_translations WHERE tag_id IN ${ourTags};`,
     ...structure.tags
       .filter((tag) => tag.parent)
       .map((tag) => `DELETE FROM tags WHERE slug = ${q(tag.slug)};`),
     ...structure.tags.filter((tag) => !tag.parent).map((tag) => `DELETE FROM tags WHERE slug = ${q(tag.slug)};`),
   );
+}
+
+/**
+ * Every lesson slug a question may link to: the lessons of all packs under the
+ * same root, plus the ones already in the database but in no pack
+ * (`existing-lessons.json`, a JSON array of slugs, optional).
+ */
+export function collectLessonSlugs(root: string): Set<string> {
+  const slugs = new Set<string>();
+  for (const entry of fs.readdirSync(root, { withFileTypes: true })) {
+    const file = path.join(root, entry.name, 'structure.json');
+    if (!entry.isDirectory() || !fs.existsSync(file)) continue;
+    const structure = JSON.parse(fs.readFileSync(file, 'utf8')) as Structure;
+    for (const section of structure.sections) for (const slug of section.lessons) slugs.add(slug);
+  }
+  const existing = path.join(root, 'existing-lessons.json');
+  if (fs.existsSync(existing)) {
+    for (const slug of JSON.parse(fs.readFileSync(existing, 'utf8')) as string[]) slugs.add(slug);
+  }
+  return slugs;
+}
+
+export interface BuildOptions {
+  /** Build pt-BR translations only; the site falls back to pt-BR for the other locales. */
+  onlyPtBR?: boolean;
+  lessons?: boolean;
+  questions?: boolean;
+}
+
+export interface QuestionSummary {
+  id: string;
+  tags: string[];
+  hintCount: number;
+  lessons: string[];
+}
+
+export interface BuiltPack {
+  apply: string[];
+  rollback: string[];
+  questionCount: number;
+  questions: QuestionSummary[];
+}
+
+/** Builds the apply and rollback statements of one pack. Throws a `SourceError` naming the file and line of a bad source. */
+export function buildPackSql(dir: string, options: BuildOptions = {}): BuiltPack {
+  activeLocales = options.onlyPtBR ? ['pt-BR'] : LOCALES;
+  const structure = JSON.parse(fs.readFileSync(path.join(dir, 'structure.json'), 'utf8')) as Structure;
+  const apply: string[] = [];
+  const lessonRollback: string[] = [];
+  const questionRollback: string[] = [];
+  let questionCount = 0;
+  let summaries: QuestionSummary[] = [];
+  if (options.lessons ?? true) buildLessonSql(dir, structure, apply, lessonRollback);
+  if (options.questions ?? true) {
+    const questions = loadQuestions(
+      dir,
+      new Set(structure.tags.map((tag) => tag.slug)),
+      collectLessonSlugs(path.dirname(dir)),
+    );
+    buildQuestionSql(structure, questions, apply, questionRollback);
+    questionCount = questions.length;
+    summaries = questions.map((question) => ({
+      id: question.id,
+      tags: question.tags,
+      hintCount: question.text['pt-BR']!.hints.length,
+      lessons: question.lessons,
+    }));
+  }
+  // Question rows reference lessons, so they are removed first.
+  return { apply, rollback: [...questionRollback, ...lessonRollback], questionCount, questions: summaries };
 }
 
 function main() {
@@ -565,7 +681,11 @@ function main() {
     }
     activeLocales = ['pt-BR', ...locales];
     try {
-      const questions = loadQuestions(dir, new Set(structure.tags.map((tag) => tag.slug)));
+      const questions = loadQuestions(
+        dir,
+        new Set(structure.tags.map((tag) => tag.slug)),
+        collectLessonSlugs(path.dirname(dir)),
+      );
       buildQuestionTranslationSql(questions, locales, out, rollback);
       console.log(`questions: ${questions.length}`);
     } catch (error) {
@@ -608,12 +728,14 @@ function main() {
     return;
   }
   try {
-    if (wantLessons) buildLessonSql(dir, structure, out, rollback);
-    if (wantQuestions) {
-      const questions = loadQuestions(dir, new Set(structure.tags.map((tag) => tag.slug)));
-      buildQuestionSql(structure, questions, out, rollback);
-      console.log(`questions: ${questions.length}`);
-    }
+    const built = buildPackSql(dir, {
+      onlyPtBR: flags.includes('--only-pt-BR'),
+      lessons: wantLessons,
+      questions: wantQuestions,
+    });
+    out.push(...built.apply);
+    rollback.push(...built.rollback);
+    if (wantQuestions) console.log(`questions: ${built.questionCount}`);
   } catch (error) {
     if (error instanceof SourceError) {
       console.error(error.message);
@@ -628,4 +750,4 @@ function main() {
   console.log(`wrote ${out.length} statements to ${path.join(outDir, `apply-${suffix}.sql`)}`);
 }
 
-main();
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) main();
