@@ -28,6 +28,8 @@ const mcQuestion: QuestionExport = {
   answerFormat: 'text',
   isFallback: false,
   tagIds: [5],
+  hints: [],
+  lessonLinks: [],
 };
 
 const numericQuestion: QuestionExport = {
@@ -46,6 +48,8 @@ const numericQuestion: QuestionExport = {
   answerFormat: 'text',
   isFallback: false,
   tagIds: [5, 6],
+  hints: [],
+  lessonLinks: [],
 };
 
 const multiResponseQuestion: QuestionExport = {
@@ -68,6 +72,8 @@ const multiResponseQuestion: QuestionExport = {
   answerFormat: 'text',
   isFallback: false,
   tagIds: [7],
+  hints: [],
+  lessonLinks: [],
 };
 
 const trueFalseQuestion: QuestionExport = {
@@ -86,6 +92,8 @@ const trueFalseQuestion: QuestionExport = {
   answerFormat: 'text',
   isFallback: false,
   tagIds: [],
+  hints: [],
+  lessonLinks: [],
 };
 
 const shortTextQuestion: QuestionExport = {
@@ -107,6 +115,8 @@ const shortTextQuestion: QuestionExport = {
   answerFormat: 'text',
   isFallback: false,
   tagIds: [],
+  hints: [],
+  lessonLinks: [],
 };
 
 const mathShortTextQuestion: QuestionExport = {
@@ -125,6 +135,8 @@ const mathShortTextQuestion: QuestionExport = {
   acceptedAnswers: [{ id: 3, text: '7' }],
   matchingPairs: [],
   tagIds: [],
+  hints: [],
+  lessonLinks: [],
 };
 
 const orderingQuestion: QuestionExport = {
@@ -146,6 +158,8 @@ const orderingQuestion: QuestionExport = {
   answerFormat: 'text',
   isFallback: false,
   tagIds: [],
+  hints: [],
+  lessonLinks: [],
 };
 
 const matchingQuestion: QuestionExport = {
@@ -167,6 +181,8 @@ const matchingQuestion: QuestionExport = {
   answerFormat: 'text',
   isFallback: false,
   tagIds: [],
+  hints: [],
+  lessonLinks: [],
 };
 
 const codeQuestion: QuestionExport = {
@@ -189,6 +205,8 @@ const codeQuestion: QuestionExport = {
   answerFormat: 'text',
   isFallback: false,
   tagIds: [9],
+  hints: [],
+  lessonLinks: [],
 };
 
 describe('compileQuestionForExport', () => {
@@ -221,6 +239,40 @@ describe('compileQuestionForExport', () => {
 
     expect(exported.code!.solutionTokens).toEqual([]);
     expect(exported.code!.payload.expectedOutput).toBe('1');
+  });
+
+  it('compiles each hint to html in level order', async () => {
+    const exported = await compileQuestionForExport({
+      ...mcQuestion,
+      hints: [
+        { level: 1, textMdx: 'Pense em $x^2$' },
+        { level: 2, textMdx: '**método**' },
+      ],
+    });
+
+    expect(exported.hints!.map((hint) => hint.level)).toEqual([1, 2]);
+    expect(exported.hints![0].html).toContain('class="katex"');
+    expect(exported.hints![1].html).toContain('<strong>método</strong>');
+  });
+
+  it('exports empty hints and lessons for a question with neither', async () => {
+    const exported = await compileQuestionForExport(mcQuestion);
+
+    expect(exported.hints).toEqual([]);
+    expect(exported.lessons).toEqual([]);
+  });
+
+  it('exports lesson links without the internal lesson id', async () => {
+    const exported = await compileQuestionForExport({
+      ...mcQuestion,
+      lessonLinks: [
+        { lessonId: 7, slug: 'lei-de-stevin', title: 'Lei de Stevin', disciplineSlug: 'fisica', subjectSlug: 'fluidos' },
+      ],
+    });
+
+    expect(exported.lessons).toEqual([
+      { slug: 'lei-de-stevin', title: 'Lei de Stevin', disciplineSlug: 'fisica', subjectSlug: 'fluidos' },
+    ]);
   });
 
   it('exports code: null for a question of another type', async () => {
@@ -364,6 +416,8 @@ describe('compileQuestionForExport (non-code types)', () => {
       acceptedAnswers: [],
       matchingPairs: [],
       tagIds: [],
+      hints: [],
+      lessonLinks: [],
     });
 
     expect(exported.isFallback).toBe(true);

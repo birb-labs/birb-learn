@@ -39,6 +39,18 @@ export interface ExportedCodeTask {
   solutionTokens: HighlightedLine[];
 }
 
+export interface ExportedHint {
+  level: 1 | 2 | 3;
+  html: string;
+}
+
+export interface ExportedLessonLink {
+  slug: string;
+  title: string;
+  disciplineSlug: string;
+  subjectSlug: string;
+}
+
 export interface ExportedQuestion {
   id: number;
   type:
@@ -60,6 +72,10 @@ export interface ExportedQuestion {
   isFallback: boolean;
   resolutionHtml: string;
   tagIds: number[];
+  /** Hints from lightest to strongest; absent in attempts stored before hints existed. */
+  hints?: ExportedHint[];
+  /** Lessons that teach the topic; absent in attempts stored before lesson links existed. */
+  lessons?: ExportedLessonLink[];
   /** Set for `code` questions only. */
   code: ExportedCodeTask | null;
 }
@@ -174,6 +190,17 @@ export async function compileQuestionForExport(question: QuestionExport): Promis
     })),
   );
 
+  const hints: ExportedHint[] = await Promise.all(
+    question.hints.map(async (hint) => ({ level: hint.level, html: await compileToHtml(hint.textMdx) })),
+  );
+
+  const lessons: ExportedLessonLink[] = question.lessonLinks.map(({ slug, title, disciplineSlug, subjectSlug }) => ({
+    slug,
+    title,
+    disciplineSlug,
+    subjectSlug,
+  }));
+
   return {
     id: question.id,
     type: question.type,
@@ -187,6 +214,8 @@ export async function compileQuestionForExport(question: QuestionExport): Promis
     isFallback: question.isFallback,
     resolutionHtml,
     tagIds: question.tagIds,
+    hints,
+    lessons,
     code: question.type === 'code' ? await exportCodeTask(question) : null,
   };
 }
