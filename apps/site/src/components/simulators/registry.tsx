@@ -1,4 +1,6 @@
 import { DecaySeriesBalancer } from './chemistry/decay-series-balancer';
+import { EquationBalancer } from './chemistry/equation-balancer';
+import { PhScale } from './chemistry/ph-scale';
 import { RadioactiveDecay } from './chemistry/radioactive-decay';
 import { FunctionApproachGrapher, type FunctionApproachGrapherParams } from './function-approach-grapher';
 import { Buoyancy } from './physics/buoyancy';
@@ -35,6 +37,8 @@ export const SIMULATORS = {
   'collision-1d': Collision1D,
   'radioactive-decay': RadioactiveDecay,
   'decay-series-balancer': DecaySeriesBalancer,
+  'equation-balancer': EquationBalancer,
+  'ph-scale': PhScale,
 } as const;
 
 export type SimulatorKey = keyof typeof SIMULATORS;

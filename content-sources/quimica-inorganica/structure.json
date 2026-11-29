@@ -1,0 +1,34 @@
+{
+  "subject": "quimica-inorganica",
+  "topic": "funcoes-inorganicas",
+  "sections": [
+    {
+      "slug": "funcoes-inorganicas",
+      "order": 1,
+      "topic": "funcoes-inorganicas",
+      "names": {
+        "pt-BR": "Funções inorgânicas",
+        "en-US": "Inorganic functions",
+        "es": "Funciones inorgánicas"
+      },
+      "lessons": ["acidos", "bases", "sais", "oxidos"]
+    },
+    {
+      "slug": "reacoes-inorganicas",
+      "order": 1,
+      "topic": "reacoes-inorganicas",
+      "names": {
+        "pt-BR": "Reações inorgânicas",
+        "en-US": "Inorganic reactions",
+        "es": "Reacciones inorgánicas"
+      },
+      "lessons": [
+        "balanceamento-de-equacoes",
+        "reacoes-de-sintese-e-decomposicao",
+        "reacoes-de-deslocamento-e-dupla-troca"
+      ]
+    }
+  ],
+  "reorder": [],
+  "tags": []
+}

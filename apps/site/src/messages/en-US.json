@@ -460,7 +460,26 @@
       "emissionAlpha": "alpha (A decreases by 4, Z decreases by 2)",
       "emissionBeta": "beta (A unchanged, Z increases by 1)",
       "emissionGamma": "gamma (A and Z unchanged)",
-      "invalidNucleus": "Invalid nucleus: the atomic number cannot be less than 1."
+      "invalidNucleus": "Invalid nucleus: the atomic number cannot be less than 1.",
+      "balancerLabel": "Atom balance: reactants on one side and products on the other",
+      "coefficientOf": "Coefficient of {formula}",
+      "decreaseCoefficient": "Decrease the coefficient of {formula}",
+      "increaseCoefficient": "Increase the coefficient of {formula}",
+      "atomsReactants": "Atoms in the reactants",
+      "atomsProducts": "Atoms in the products",
+      "elementColumn": "Element",
+      "equationBalanced": "Balanced equation: there is the same number of atoms of each element on both sides.",
+      "equationNotBalanced": "Unbalanced equation. Elements in disagreement: {elements}.",
+      "phLabel": "pH scale with the chosen point",
+      "phName": "pH",
+      "pohName": "pOH",
+      "hydronium": "H⁺ concentration",
+      "hydroxide": "OH⁻ concentration",
+      "unitMolPerLitre": "mol/L",
+      "solutionAcid": "Acidic solution: [H⁺] is greater than [OH⁻].",
+      "solutionNeutral": "Neutral solution: [H⁺] equals [OH⁻].",
+      "solutionBasic": "Basic (alkaline) solution: [OH⁻] is greater than [H⁺].",
+      "phNote": "At 25 °C, pH + pOH = 14 and [H⁺]·[OH⁻] = 10⁻¹⁴."
     }
   },
   "code": {

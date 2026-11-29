@@ -460,7 +460,26 @@
       "emissionAlpha": "alfa (A disminuye 4, Z disminuye 2)",
       "emissionBeta": "beta (A no cambia, Z aumenta 1)",
       "emissionGamma": "gamma (A y Z no cambian)",
-      "invalidNucleus": "Núcleo inválido: el número atómico no puede ser menor que 1."
+      "invalidNucleus": "Núcleo inválido: el número atómico no puede ser menor que 1.",
+      "balancerLabel": "Balanza de átomos: reactivos de un lado y productos del otro",
+      "coefficientOf": "Coeficiente de {formula}",
+      "decreaseCoefficient": "Disminuir el coeficiente de {formula}",
+      "increaseCoefficient": "Aumentar el coeficiente de {formula}",
+      "atomsReactants": "Átomos en los reactivos",
+      "atomsProducts": "Átomos en los productos",
+      "elementColumn": "Elemento",
+      "equationBalanced": "Ecuación balanceada: hay el mismo número de átomos de cada elemento en los dos lados.",
+      "equationNotBalanced": "Ecuación no balanceada. Elementos en desacuerdo: {elements}.",
+      "phLabel": "Escala de pH con el punto elegido",
+      "phName": "pH",
+      "pohName": "pOH",
+      "hydronium": "Concentración de H⁺",
+      "hydroxide": "Concentración de OH⁻",
+      "unitMolPerLitre": "mol/L",
+      "solutionAcid": "Solución ácida: [H⁺] mayor que [OH⁻].",
+      "solutionNeutral": "Solución neutra: [H⁺] igual a [OH⁻].",
+      "solutionBasic": "Solución básica (alcalina): [OH⁻] mayor que [H⁺].",
+      "phNote": "A 25 °C, pH + pOH = 14 y [H⁺]·[OH⁻] = 10⁻¹⁴."
     }
   },
   "code": {
