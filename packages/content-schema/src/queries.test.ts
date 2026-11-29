@@ -776,3 +776,89 @@ describe('isValidLocale', () => {
     }
   });
 });
+
+describe('question hints and lesson links', () => {
+  let db: TestDb;
+  let questionId: number;
+  let otherQuestionId: number;
+  let lessonId: number;
+
+  beforeEach(() => {
+    db = createTestDb();
+    seedFixture(db);
+    const allQuestions = db.select().from(schema.questions).all();
+    questionId = allQuestions.find((q) => q.type === 'multiple_choice')!.id;
+    otherQuestionId = allQuestions.find((q) => q.type === 'numeric')!.id;
+    lessonId = db.select().from(schema.lessons).where(eq(schema.lessons.slug, 'definicao-de-limite')).get()!.id;
+  });
+
+  function addHint(forQuestionId: number, level: number, texts: Partial<Record<schema.Locale, string>>) {
+    db.insert(schema.questionHints).values({ questionId: forQuestionId, level }).run();
+    const hint = db
+      .select()
+      .from(schema.questionHints)
+      .where(eq(schema.questionHints.questionId, forQuestionId))
+      .all()
+      .find((h) => h.level === level)!;
+    for (const [locale, textMdx] of Object.entries(texts)) {
+      db.insert(schema.questionHintTranslations)
+        .values({ hintId: hint.id, locale: locale as schema.Locale, textMdx: textMdx! })
+        .run();
+    }
+  }
+
+  it('exports hints ordered by level and an empty list for a question without hints', async () => {
+    addHint(questionId, 3, { 'pt-BR': 'forte' });
+    addHint(questionId, 1, { 'pt-BR': 'leve' });
+    addHint(questionId, 2, { 'pt-BR': 'moderada' });
+
+    const exported = await getQuestionsForExport(db, 'pt-BR');
+
+    expect(exported.find((q) => q.id === questionId)!.hints).toEqual([
+      { level: 1, textMdx: 'leve' },
+      { level: 2, textMdx: 'moderada' },
+      { level: 3, textMdx: 'forte' },
+    ]);
+    expect(exported.find((q) => q.id === otherQuestionId)!.hints).toEqual([]);
+  });
+
+  it('falls back to the pt-BR hint text and marks the question as a fallback', async () => {
+    addHint(questionId, 1, { 'pt-BR': 'leve' });
+    db.insert(schema.questionTranslations)
+      .values({ questionId, locale: 'en-US', promptMdx: 'p', resolutionMdx: 'r' })
+      .run();
+    const options = db.select().from(schema.questionOptions).where(eq(schema.questionOptions.questionId, questionId)).all();
+    for (const option of options) {
+      db.insert(schema.questionOptionTranslations).values({ optionId: option.id, locale: 'en-US', textMdx: 'o' }).run();
+    }
+
+    const exported = await getQuestionsForExport(db, 'en-US');
+    const question = exported.find((q) => q.id === questionId)!;
+
+    expect(question.hints).toEqual([{ level: 1, textMdx: 'leve' }]);
+    expect(question.isFallback).toBe(true);
+  });
+
+  it('exports lesson links with the discipline and subject slugs and the translated title', async () => {
+    db.insert(schema.questionLessons).values({ questionId, lessonId }).run();
+
+    const exported = await getQuestionsForExport(db, 'pt-BR');
+
+    expect(exported.find((q) => q.id === questionId)!.lessonLinks).toEqual([
+      {
+        lessonId,
+        slug: 'definicao-de-limite',
+        title: 'Definição de Limite',
+        disciplineSlug: 'matematica',
+        subjectSlug: 'calculo',
+      },
+    ]);
+    expect(exported.find((q) => q.id === otherQuestionId)!.lessonLinks).toEqual([]);
+  });
+
+  it('rejects a hint level outside 1 to 3 and a repeated level for the same question', () => {
+    expect(() => db.insert(schema.questionHints).values({ questionId, level: 4 }).run()).toThrow();
+    db.insert(schema.questionHints).values({ questionId, level: 1 }).run();
+    expect(() => db.insert(schema.questionHints).values({ questionId, level: 1 }).run()).toThrow();
+  });
+});

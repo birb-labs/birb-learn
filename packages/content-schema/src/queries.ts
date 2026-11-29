@@ -3,6 +3,7 @@ import type { BetterSQLite3Database } from 'drizzle-orm/better-sqlite3';
 import type { DrizzleD1Database } from 'drizzle-orm/d1';
 import {
   type Locale,
+  type HintLevel,
   type LessonBlockType,
   disciplines,
   disciplineTranslations,
@@ -11,6 +12,9 @@ import {
   lessons,
   lessonTranslations,
   questionAcceptedAnswers,
+  questionHints,
+  questionHintTranslations,
+  questionLessons,
   questionMatchingPairs,
   questionMatchingPairTranslations,
   questionOptions,
@@ -378,6 +382,19 @@ export interface QuestionMatchingPairExport {
   rightMdx: string;
 }
 
+export interface QuestionHintExport {
+  level: HintLevel;
+  textMdx: string;
+}
+
+export interface QuestionLessonLinkExport {
+  lessonId: number;
+  slug: string;
+  title: string;
+  disciplineSlug: string;
+  subjectSlug: string;
+}
+
 export interface QuestionExport {
   id: number;
   type:
@@ -402,6 +419,8 @@ export interface QuestionExport {
   codeKind: CodeKind | null;
   codeLanguage: Language | null;
   codeJson: string | null;
+  hints: QuestionHintExport[];
+  lessonLinks: QuestionLessonLinkExport[];
 }
 
 export async function getQuestionsForExport(db: Db, locale: Locale): Promise<QuestionExport[]> {
@@ -422,6 +441,23 @@ export async function getQuestionsForExport(db: Db, locale: Locale): Promise<Que
     .all();
   const allMatchingPairTranslations = await typedDb.select().from(questionMatchingPairTranslations).all();
   const allQuestionTags = await typedDb.select().from(questionTags).all();
+  const allHints = await typedDb.select().from(questionHints).orderBy(questionHints.level).all();
+  const allHintTranslations = await typedDb.select().from(questionHintTranslations).all();
+  const allQuestionLessons = await typedDb.select().from(questionLessons).all();
+  const lessonPaths = await typedDb
+    .select({
+      id: lessons.id,
+      slug: lessons.slug,
+      subjectSlug: subjects.slug,
+      disciplineSlug: disciplines.slug,
+    })
+    .from(lessons)
+    .innerJoin(sections, eq(lessons.sectionId, sections.id))
+    .innerJoin(topics, eq(sections.topicId, topics.id))
+    .innerJoin(subjects, eq(topics.subjectId, subjects.id))
+    .innerJoin(disciplines, eq(subjects.disciplineId, disciplines.id))
+    .all();
+  const allLessonTranslations = await typedDb.select().from(lessonTranslations).all();
 
   return allQuestions.map((question) => {
     const { row: promptRow, isFallback: promptFallback } = resolveTranslation(
@@ -445,8 +481,35 @@ export async function getQuestionsForExport(db: Db, locale: Locale): Promise<Que
         return { id: pair.id, leftMdx: pairText.leftMdx, rightMdx: pairText.rightMdx, isFallback };
       });
 
+    const hints = allHints
+      .filter((hint) => hint.questionId === question.id)
+      .map((hint) => {
+        const { row, isFallback } = resolveTranslation(allHintTranslations, hint.id, 'hintId', locale);
+        return { level: hint.level as HintLevel, textMdx: row.textMdx, isFallback };
+      });
+
+    const lessonLinks = allQuestionLessons
+      .filter((link) => link.questionId === question.id)
+      .map((link) => {
+        const path = lessonPaths.find((lesson) => lesson.id === link.lessonId);
+        if (!path) throw new Error(`Question ${question.id}: lesson link points to missing lesson ${link.lessonId}`);
+        const { row, isFallback } = resolveTranslation(allLessonTranslations, link.lessonId, 'lessonId', locale);
+        return {
+          lessonId: path.id,
+          slug: path.slug,
+          title: row.title,
+          disciplineSlug: path.disciplineSlug,
+          subjectSlug: path.subjectSlug,
+          isFallback,
+        };
+      });
+
     const isFallback =
-      promptFallback || options.some((o) => o.isFallback) || matchingPairs.some((p) => p.isFallback);
+      promptFallback ||
+      options.some((o) => o.isFallback) ||
+      matchingPairs.some((p) => p.isFallback) ||
+      hints.some((h) => h.isFallback) ||
+      lessonLinks.some((l) => l.isFallback);
 
     return {
       id: question.id,
@@ -468,6 +531,8 @@ export async function getQuestionsForExport(db: Db, locale: Locale): Promise<Que
       codeKind: question.codeKind,
       codeLanguage: question.codeLanguage,
       codeJson: promptRow.codeJson,
+      hints: hints.map(({ level, textMdx }) => ({ level, textMdx })),
+      lessonLinks: lessonLinks.map(({ isFallback: _isFallback, ...link }) => link),
     };
   });
 }
