@@ -9,7 +9,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const LOCALES = ['pt-BR', 'en-US', 'es'] as const;
 type Names = Record<(typeof LOCALES)[number], string>;
@@ -116,7 +116,7 @@ function main() {
     process.exit(2);
   }
   const outDir = path.resolve(process.env.INIT_CWD ?? process.cwd(), outArg);
-  const taxonomy = loadTaxonomy(path.join(path.dirname(new URL(import.meta.url).pathname), 'taxonomy.json'));
+  const taxonomy = loadTaxonomy(path.join(path.dirname(fileURLToPath(import.meta.url)), 'taxonomy.json'));
   const { apply, rollback } = buildReorganizeSql(taxonomy);
   fs.mkdirSync(outDir, { recursive: true });
   fs.writeFileSync(path.join(outDir, 'apply-reorganize.sql'), apply.join('\n') + '\n');

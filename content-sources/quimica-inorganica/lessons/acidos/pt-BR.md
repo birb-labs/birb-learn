@@ -41,7 +41,7 @@ Nos oxiácidos, só os hidrogênios ligados a oxigênio se ionizam. No $\text{H}
 A **força** de um ácido é a sua tendência a se ionizar. Um ácido **forte** se ioniza quase totalmente, um **fraco** se ioniza muito pouco. Regras práticas:
 
 - **Hidrácidos:** fortes: $\text{HCl}$, $\text{HBr}$ e $\text{HI}$; moderado: $\text{HF}$; os demais são fracos (como $\text{H}_2\text{S}$ e $\text{HCN}$).
-- **Oxiácidos:** calcule $x = (\text{nº de oxigênios}) - (\text{nº de hidrogênios ionizáveis})$.
+- **Oxiácidos:** calcule $x = (\text{número de oxigênios}) - (\text{número de hidrogênios ionizáveis})$.
 
 | $x$ | Força | Exemplos |
 |---|---|---|

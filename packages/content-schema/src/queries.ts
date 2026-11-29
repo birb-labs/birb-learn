@@ -432,7 +432,13 @@ export async function getQuestionsForExport(db: Db, locale: Locale): Promise<Que
   const allAcceptedAnswers = await typedDb
     .select()
     .from(questionAcceptedAnswers)
-    .where(or(isNull(questionAcceptedAnswers.locale), eq(questionAcceptedAnswers.locale, locale)))
+    .where(
+      or(
+        isNull(questionAcceptedAnswers.locale),
+        eq(questionAcceptedAnswers.locale, locale),
+        eq(questionAcceptedAnswers.locale, FALLBACK_LOCALE),
+      ),
+    )
     .all();
   const allMatchingPairs = await typedDb
     .select()
@@ -504,7 +510,18 @@ export async function getQuestionsForExport(db: Db, locale: Locale): Promise<Que
         };
       });
 
+    // Accepted answers fall back to pt-BR as a whole, like every other translated part: a locale
+    // that has none of its own would otherwise ship a short_text question nobody can answer.
+    const ownAnswers = allAcceptedAnswers.filter((a) => a.questionId === question.id && a.locale === locale);
+    const sharedAnswers = allAcceptedAnswers.filter((a) => a.questionId === question.id && a.locale === null);
+    const fallbackAnswers =
+      ownAnswers.length === 0 && locale !== FALLBACK_LOCALE
+        ? allAcceptedAnswers.filter((a) => a.questionId === question.id && a.locale === FALLBACK_LOCALE)
+        : [];
+    const acceptedAnswers = [...sharedAnswers, ...ownAnswers, ...fallbackAnswers];
+
     const isFallback =
+      fallbackAnswers.length > 0 ||
       promptFallback ||
       options.some((o) => o.isFallback) ||
       matchingPairs.some((p) => p.isFallback) ||
@@ -521,9 +538,7 @@ export async function getQuestionsForExport(db: Db, locale: Locale): Promise<Que
       correctAnswer: question.correctAnswer,
       answerFormat: question.answerFormat,
       options: options.map(({ id, textMdx, isCorrect }) => ({ id, textMdx, isCorrect })),
-      acceptedAnswers: allAcceptedAnswers
-        .filter((answer) => answer.questionId === question.id)
-        .map((answer) => ({ id: answer.id, text: answer.text })),
+      acceptedAnswers: acceptedAnswers.map((answer) => ({ id: answer.id, text: answer.text })),
       matchingPairs: matchingPairs.map(({ id, leftMdx, rightMdx }) => ({ id, leftMdx, rightMdx })),
       tagIds: allQuestionTags
         .filter((questionTag) => questionTag.questionId === question.id)

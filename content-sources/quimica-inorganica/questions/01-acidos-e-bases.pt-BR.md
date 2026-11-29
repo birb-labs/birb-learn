@@ -51,7 +51,7 @@ $$\text{H}_3\text{PO}_4 \to 3\,\text{H}^+ + \text{PO}_4^{3-}$$
 :::
 
 :::question ino-04 multiple_choice medium inorg-acidos lessons=acidos
-Usando a regra $x = (\text{nº de O}) - (\text{nº de H ionizáveis})$, o ácido sulfúrico ($\text{H}_2\text{SO}_4$) é classificado como:
+Usando a regra $x = (\text{número de O}) - (\text{número de H ionizáveis})$, o ácido sulfúrico ($\text{H}_2\text{SO}_4$) é classificado como:
 ---options---
 - [ ] fraco.
 - [ ] moderado.
@@ -136,7 +136,7 @@ O ácido hipocloroso ($\text{HClO}$) é classificado, quanto à força, como:
 - [ ] forte.
 - [ ] indefinido.
 ---hints---
-- Aplique a regra dos oxiácidos: $x = (\text{nº de O}) - (\text{nº de H ionizáveis})$.
+- Aplique a regra dos oxiácidos: $x = (\text{número de O}) - (\text{número de H ionizáveis})$.
 - No $\text{HClO}$ há $1$ oxigênio e $1$ hidrogênio ionizável.
 - $x = 1 - 1 = 0$. Esse valor corresponde a ácidos fracos.
 ---resolution---

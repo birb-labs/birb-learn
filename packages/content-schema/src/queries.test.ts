@@ -629,6 +629,34 @@ describe('content-schema queries', () => {
     expect(trueFalse.matchingPairs).toHaveLength(0);
   });
 
+  it('getQuestionsForExport gives a locale with no accepted answers of its own the pt-BR ones and marks the question as a fallback', async () => {
+    const question = db.select().from(schema.questions).all().find((q) => q.type === 'short_text' && q.answerFormat === 'text')!;
+    db.update(schema.questionAcceptedAnswers)
+      .set({ locale: 'pt-BR' })
+      .where(eq(schema.questionAcceptedAnswers.questionId, question.id))
+      .run();
+
+    const exported = await getQuestionsForExport(db, 'en-US');
+    const shortText = exported.find((q) => q.id === question.id)!;
+
+    expect(shortText.acceptedAnswers.map((a) => a.text).sort()).toEqual(['TVI', 'Teorema do Valor Intermediário'].sort());
+    expect(shortText.isFallback).toBe(true);
+  });
+
+  it('getQuestionsForExport prefers the accepted answers a locale has over the pt-BR ones', async () => {
+    const shortText = db.select().from(schema.questions).all().find((q) => q.type === 'short_text' && q.answerFormat === 'text')!;
+    db.update(schema.questionAcceptedAnswers)
+      .set({ locale: 'pt-BR' })
+      .where(eq(schema.questionAcceptedAnswers.questionId, shortText.id))
+      .run();
+    db.insert(schema.questionAcceptedAnswers).values({ questionId: shortText.id, text: 'IVT', locale: 'en-US' }).run();
+
+    const exported = await getQuestionsForExport(db, 'en-US');
+    const found = exported.find((q) => q.id === shortText.id)!;
+
+    expect(found.acceptedAnswers.map((a) => a.text)).toEqual(['IVT']);
+  });
+
   it('getQuestionsForExport returns a short_text question with its pt-BR-locale accepted answers', async () => {
     const exported = await getQuestionsForExport(db, 'pt-BR');
     const shortText = exported.find((q) => q.type === 'short_text' && q.answerFormat === 'text')!;
