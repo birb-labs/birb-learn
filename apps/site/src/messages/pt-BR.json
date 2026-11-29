@@ -212,7 +212,10 @@
       "settingsTitle": "Configurações",
       "moduleSummary": "{count, plural, one {# questão} other {# questões}}",
       "allTopics": "Todos os tópicos",
-      "shuffleHint": "Mistura a ordem em que os módulos aparecem na prova."
+      "shuffleHint": "Mistura a ordem em que os módulos aparecem na prova.",
+      "enableHints": "Habilitar dicas",
+      "hintsHint": "Até 3 dicas por questão (leve, moderada e forte). O uso de cada uma é contado separadamente.",
+      "hintsPartial": "Dicas ativadas: {withHints} de {total} questões deste simulado têm dicas."
     },
     "taking": {
       "selectAllThatApply": "Selecione todas as alternativas corretas",
@@ -225,7 +228,10 @@
       "question": "Questão {number}",
       "answered": "Respondida",
       "unanswered": "Em branco",
-      "gradingCode": "Corrigindo as questões de código… ({done}/{total})"
+      "gradingCode": "Corrigindo as questões de código… ({done}/{total})",
+      "hintLight": "Dica leve",
+      "hintModerate": "Dica moderada",
+      "hintStrong": "Dica forte"
     },
     "results": {
       "score": "Você acertou {correct} de {total} questões",
@@ -251,7 +257,13 @@
       "retryError": "Não foi possível corrigir de novo. Tente mais tarde.",
       "chosenLine": "Linha escolhida: {line}",
       "noLineChosen": "Nenhuma linha escolhida",
-      "bugLines": "O erro está na linha {lines}"
+      "bugLines": "O erro está na linha {lines}",
+      "hintsSummary": "Dicas usadas: leve {light}, moderada {moderate}, forte {strong}",
+      "hintsUsedHere": "Dicas usadas nesta questão: {levels}",
+      "hintsNone": "Nenhuma dica usada",
+      "hintNameLight": "leve",
+      "hintNameModerate": "moderada",
+      "hintNameStrong": "forte"
     },
     "history": {
       "title": "Simulados anteriores",

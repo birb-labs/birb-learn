@@ -10,6 +10,7 @@ import type { Runner, UnavailableReason } from '@birb-learn/code-runner/src/prot
 import { readCodeAnswer } from './code-question-answer';
 import { lazySiteRunner } from './lazy-site-runner';
 import type { ExportedQuestion } from './simulado-selection';
+import type { HintsUsed } from './hints';
 
 export type QuestionVerdict = 'correct' | 'incorrect' | 'not_graded';
 
@@ -35,6 +36,9 @@ export interface GradedResult {
   correctCount: number;
   total: number;
   perQuestion: GradedQuestionResult[];
+  /** Absent in attempts stored before hints existed. */
+  hintsEnabled?: boolean;
+  hintsUsed?: HintsUsed;
 }
 
 async function isAnswerCorrect(
@@ -123,6 +127,8 @@ export interface GradeOptions {
   onProgress?: (done: number, total: number) => void;
   /** Aborts the runs in flight; grading then rejects. */
   signal?: AbortSignal;
+  /** Whether hints were enabled for the simulado and which levels were opened; recorded in the result, never graded. */
+  hints?: { enabled: boolean; used: HintsUsed };
 }
 
 function verdictResult(question: ExportedQuestion, userAnswer: string | undefined, verdict: QuestionVerdict): GradedQuestionResult {
@@ -220,7 +226,10 @@ export async function gradeSimulado(
 
   const codeIndexes = questions.flatMap((question, index) => (question.type === 'code' ? [index] : []));
   await gradeCodeQuestionsInOrder(perQuestion, codeIndexes, answers, options);
-  return summarize(perQuestion);
+  return {
+    ...summarize(perQuestion),
+    ...(options.hints && { hintsEnabled: options.hints.enabled, hintsUsed: options.hints.used }),
+  };
 }
 
 /**
@@ -240,5 +249,9 @@ export async function regradeNotGraded(
     verdictOf(entry) === 'not_graded' && entry.question.type === 'code' ? [index] : [],
   );
   await gradeCodeQuestionsInOrder(perQuestion, notGradedIndexes, answers, options);
-  return summarize(perQuestion);
+  return {
+    ...summarize(perQuestion),
+    ...(result.hintsEnabled !== undefined && { hintsEnabled: result.hintsEnabled }),
+    ...(result.hintsUsed !== undefined && { hintsUsed: result.hintsUsed }),
+  };
 }

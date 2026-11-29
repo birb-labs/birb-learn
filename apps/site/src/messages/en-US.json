@@ -212,7 +212,10 @@
       "settingsTitle": "Settings",
       "moduleSummary": "{count, plural, one {# question} other {# questions}}",
       "allTopics": "All topics",
-      "shuffleHint": "Shuffles the order in which the modules appear in the exam."
+      "shuffleHint": "Shuffles the order in which the modules appear in the exam.",
+      "enableHints": "Enable hints",
+      "hintsHint": "Up to 3 hints per question (light, moderate and strong). The use of each one is counted separately.",
+      "hintsPartial": "Hints enabled: {withHints} of {total} questions in this exam have hints."
     },
     "taking": {
       "selectAllThatApply": "Select all that apply",
@@ -225,7 +228,10 @@
       "question": "Question {number}",
       "answered": "Answered",
       "unanswered": "Blank",
-      "gradingCode": "Grading code questions… ({done}/{total})"
+      "gradingCode": "Grading code questions… ({done}/{total})",
+      "hintLight": "Light hint",
+      "hintModerate": "Moderate hint",
+      "hintStrong": "Strong hint"
     },
     "results": {
       "score": "You got {correct} of {total} questions right",
@@ -251,7 +257,13 @@
       "retryError": "Could not grade again. Please try later.",
       "chosenLine": "Line you chose: {line}",
       "noLineChosen": "No line chosen",
-      "bugLines": "The bug is on line {lines}"
+      "bugLines": "The bug is on line {lines}",
+      "hintsSummary": "Hints used: light {light}, moderate {moderate}, strong {strong}",
+      "hintsUsedHere": "Hints used on this question: {levels}",
+      "hintsNone": "No hint used",
+      "hintNameLight": "light",
+      "hintNameModerate": "moderate",
+      "hintNameStrong": "strong"
     },
     "history": {
       "title": "Previous practice tests",

@@ -19,6 +19,7 @@ export interface SimuladoModule {
 
 export interface SimuladoConfig {
   shuffleModules: boolean;
+  hintsEnabled: boolean;
   modules: SimuladoModule[];
 }
 
@@ -41,6 +42,7 @@ export function SimuladoSetup({
 }) {
   const t = useTranslations('simulado.setup');
   const [shuffleModules, setShuffleModules] = useState(false);
+  const [hintsEnabled, setHintsEnabled] = useState(false);
   const [modules, setModules] = useState<SimuladoModule[]>(() => [createModule(subjects[0].id)]);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -90,7 +92,7 @@ export function SimuladoSetup({
     event.preventDefault();
     setIsSubmitting(true);
     try {
-      await onStart({ shuffleModules, modules });
+      await onStart({ shuffleModules, hintsEnabled, modules });
     } finally {
       setIsSubmitting(false);
     }
@@ -110,6 +112,21 @@ export function SimuladoSetup({
           className={styles.switch}
           checked={shuffleModules}
           onChange={(event) => setShuffleModules(event.target.checked)}
+        />
+      </div>
+
+      <div className={styles.shuffleCard}>
+        <Icon name="lightbulb" size={20} aria-hidden className={styles.shuffleIcon} />
+        <div className={styles.shuffleText}>
+          <label htmlFor="enable-hints">{t('enableHints')}</label>
+          <p>{t('hintsHint')}</p>
+        </div>
+        <input
+          id="enable-hints"
+          type="checkbox"
+          className={styles.switch}
+          checked={hintsEnabled}
+          onChange={(event) => setHintsEnabled(event.target.checked)}
         />
       </div>
 

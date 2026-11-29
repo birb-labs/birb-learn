@@ -9,12 +9,13 @@ import { SimuladoResults } from './simulado-results';
 import { SimuladoHistory } from './simulado-history';
 import { selectQuestions, type ExportedQuestion } from '@/lib/simulado-selection';
 import { gradeSimulado, type GradedResult } from '@/lib/grade-simulado';
+import { revealHint, type HintLevel, type HintsUsed } from '@/lib/hints';
 import { useSimuladoHistory, type SimuladoAttempt } from '@/hooks/use-simulado-history';
 import styles from './simulado-page-client.module.css';
 
 type ViewState =
   | { view: 'setup' }
-  | { view: 'taking'; questions: ExportedQuestion[] }
+  | { view: 'taking'; questions: ExportedQuestion[]; hintsEnabled: boolean }
   /** `attemptId` is the history entry the result is stored in, updated after a retry. */
   | { view: 'results'; result: GradedResult; attemptId: string };
 
@@ -31,6 +32,7 @@ export function SimuladoPageClient({
   const tTaking = useTranslations('simulado.taking');
   const [state, setState] = useState<ViewState>({ view: 'setup' });
   const [answers, setAnswers] = useState<Record<number, string>>({});
+  const [hintsUsed, setHintsUsed] = useState<HintsUsed>({});
   const [notice, setNotice] = useState<string | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   /** Code questions graded so far, while the code tests run. */
@@ -79,16 +81,30 @@ export function SimuladoPageClient({
       );
     }
 
+    if (config.hintsEnabled && selected.length > 0) {
+      const withHints = selected.filter((question) => (question.hints?.length ?? 0) > 0).length;
+      if (withHints < selected.length) {
+        setNotice((previous) =>
+          [previous, t('hintsPartial', { withHints, total: selected.length })].filter(Boolean).join(' '),
+        );
+      }
+    }
+
     if (selected.length === 0) {
       return;
     }
 
     setAnswers({});
-    setState({ view: 'taking', questions: selected });
+    setHintsUsed({});
+    setState({ view: 'taking', questions: selected, hintsEnabled: config.hintsEnabled });
   }
 
   function handleAnswerChange(questionId: number, value: string) {
     setAnswers((prev) => ({ ...prev, [questionId]: value }));
+  }
+
+  function handleRevealHint(questionId: number, level: HintLevel) {
+    setHintsUsed((previous) => revealHint(previous, questionId, level));
   }
 
   async function handleFinish() {
@@ -102,6 +118,7 @@ export function SimuladoPageClient({
       // The runner defaults to the site runner (Web Workers plus Compiler Explorer), found on the first run.
       result = await gradeSimulado(state.questions, answers, locale, {
         signal: controller.signal,
+        hints: { enabled: state.hintsEnabled, used: hintsUsed },
         onProgress: (done, total) => {
           if (!controller.signal.aborted) setCodeProgress({ done, total });
         },
@@ -141,6 +158,9 @@ export function SimuladoPageClient({
           answers={answers}
           onAnswerChange={handleAnswerChange}
           onFinish={handleFinish}
+          hintsEnabled={state.hintsEnabled}
+          hintsUsed={hintsUsed}
+          onRevealHint={handleRevealHint}
         />
         <p className={styles.progress} role="status">
           {codeProgress && tTaking('gradingCode', { done: codeProgress.done, total: codeProgress.total })}

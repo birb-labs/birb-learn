@@ -211,3 +211,45 @@ describe('useSimuladoHistory', () => {
     });
   });
 });
+
+describe('useSimuladoHistory hints', () => {
+  it('stores the hint usage and keeps only the used hint texts of each question', () => {
+    window.localStorage.clear();
+    const question: ExportedQuestion = {
+      id: 40,
+      type: 'numeric',
+      difficulty: 'easy',
+      promptHtml: '<p>Q</p>',
+      options: [],
+      acceptedAnswers: [],
+      matchingPairs: [],
+      correctAnswer: '1',
+      resolutionHtml: '<p>R</p>',
+      answerFormat: 'text',
+      isFallback: false,
+      tagIds: [],
+      code: null,
+      hints: [
+        { level: 1, html: '<p>leve</p>' },
+        { level: 2, html: '<p>moderada</p>' },
+        { level: 3, html: '<p>forte</p>' },
+      ],
+    };
+    const result: GradedResult = {
+      correctCount: 1,
+      total: 1,
+      perQuestion: [{ question, userAnswer: '1', isCorrect: true, verdict: 'correct' }],
+      hintsEnabled: true,
+      hintsUsed: { '40': [2] },
+    };
+    const { result: hook } = renderHook(() => useSimuladoHistory());
+
+    act(() => {
+      hook.current.addAttempt(result);
+    });
+
+    const stored = JSON.parse(window.localStorage.getItem(SIMULADO_HISTORY_STORAGE_KEY) ?? '[]');
+    expect(stored[0].result.hintsUsed).toEqual({ '40': [2] });
+    expect(stored[0].result.perQuestion[0].question.hints).toEqual([{ level: 2, html: '<p>moderada</p>' }]);
+  });
+});
