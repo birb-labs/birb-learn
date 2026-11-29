@@ -239,6 +239,7 @@
       "keepGoing": "A good start — review the solutions and try again.",
       "percentCorrect": "{percent}% correct",
       "reviewTitle": "Question review",
+      "reviewTheory": "Review the theory",
       "resolution": "Annotated solution",
       "filterAll": "All",
       "filterWrong": "Wrong only",

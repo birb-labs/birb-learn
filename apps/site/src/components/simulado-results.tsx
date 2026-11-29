@@ -20,6 +20,7 @@ import { parseOrderingAnswer } from '@/lib/ordering-answer';
 import { parseMatchingAnswer } from '@/lib/matching-answer';
 import { renderMathAnswer } from '@/lib/render-math-answer';
 import { FallbackNotice } from './fallback-notice';
+import { LessonLinks } from './lesson-links';
 import { SimuladoCodeReview } from './simulado-code-review';
 import styles from './simulado-results.module.css';
 
@@ -363,6 +364,7 @@ export function SimuladoResults({
                   // eslint-disable-next-line react/no-danger -- pre-rendered at build time from our own MDX
                   dangerouslySetInnerHTML={{ __html: question.resolutionHtml }}
                 />
+                <LessonLinks lessons={question.lessons} />
               </div>
             </div>
           );

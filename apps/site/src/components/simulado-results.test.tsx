@@ -596,3 +596,32 @@ describe('SimuladoResults with code questions', () => {
     expect(screen.getByText('Você acertou 1 de 1 questões')).toBeInTheDocument();
   });
 });
+
+describe('SimuladoResults lesson links', () => {
+  const base = fixtureResult.perQuestion[0];
+
+  it('shows the lessons that teach a question after its resolution', () => {
+    renderResults(
+      single({
+        ...base,
+        question: {
+          ...base.question,
+          lessons: [{ slug: 'lei-de-stevin', title: 'Lei de Stevin', disciplineSlug: 'fisica', subjectSlug: 'fluidos' }],
+        },
+      }),
+    );
+
+    const card = screen.getByText('Q1').closest('[data-correct]')!;
+    expect(card).toHaveTextContent('Revise a teoria');
+    expect(screen.getByRole('link', { name: 'Lei de Stevin' })).toHaveAttribute(
+      'href',
+      '/pt-BR/content/fisica/fluidos/lei-de-stevin',
+    );
+  });
+
+  it('shows no theory block for a question without lessons', () => {
+    renderResults(single(base));
+
+    expect(screen.queryByText('Revise a teoria')).not.toBeInTheDocument();
+  });
+});
