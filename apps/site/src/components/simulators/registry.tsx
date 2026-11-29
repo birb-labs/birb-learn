@@ -1,5 +1,6 @@
 import { FunctionApproachGrapher, type FunctionApproachGrapherParams } from './function-approach-grapher';
 import { Buoyancy } from './physics/buoyancy';
+import { Collision1D } from './physics/collision-1d';
 import { EnergyTrack } from './physics/energy-track';
 import { EquilibriumPoint } from './physics/equilibrium-point';
 import { HydraulicPress } from './physics/hydraulic-press';
@@ -29,6 +30,7 @@ export const SIMULATORS = {
   'hydraulic-press': HydraulicPress,
   buoyancy: Buoyancy,
   'hydrostatic-pressure': HydrostaticPressure,
+  'collision-1d': Collision1D,
 } as const;
 
 export type SimulatorKey = keyof typeof SIMULATORS;

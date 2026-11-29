@@ -1,0 +1,25 @@
+{
+  "subject": "mecanica",
+  "topic": "dinamica",
+  "sections": [
+    {
+      "slug": "dinamica-impulsiva",
+      "order": 2,
+      "topic": "dinamica",
+      "names": {
+        "pt-BR": "Dinâmica impulsiva",
+        "en-US": "Impulsive dynamics",
+        "es": "Dinámica impulsiva"
+      },
+      "lessons": [
+        "impulso-de-uma-forca",
+        "quantidade-de-movimento",
+        "teorema-do-impulso",
+        "conservacao-da-quantidade-de-movimento",
+        "colisoes"
+      ]
+    }
+  ],
+  "reorder": [],
+  "tags": []
+}

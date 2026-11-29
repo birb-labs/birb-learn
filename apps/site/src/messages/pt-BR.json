@@ -420,7 +420,22 @@
       "liquidColumnPressure": "Pressão da coluna de líquido",
       "absolutePressure": "Pressão absoluta",
       "absolutePressureAtm": "Pressão absoluta em atm",
-      "pressureNote": "Pressão absoluta: P = P0 + d·g·h, com g = {g} m/s²."
+      "pressureNote": "Pressão absoluta: P = P0 + d·g·h, com g = {g} m/s².",
+      "collisionLabel": "Dois corpos antes e depois de uma colisão frontal",
+      "massN": "Massa do corpo {n}",
+      "velocityN": "Velocidade inicial do corpo {n}",
+      "restitution": "Coeficiente de restituição (e)",
+      "finalVelocityN": "Velocidade final do corpo {n}",
+      "momentumBefore": "Quantidade de movimento antes",
+      "momentumAfter": "Quantidade de movimento depois",
+      "energyBefore": "Energia cinética antes",
+      "energyAfter": "Energia cinética depois",
+      "energyLost": "Energia dissipada",
+      "kindElastic": "Colisão elástica: a energia cinética se conserva.",
+      "kindInelastic": "Colisão inelástica: parte da energia cinética se dissipa.",
+      "kindPerfectlyInelastic": "Colisão perfeitamente inelástica: os corpos seguem juntos e a dissipação é máxima.",
+      "before": "antes",
+      "after": "depois"
     }
   },
   "code": {

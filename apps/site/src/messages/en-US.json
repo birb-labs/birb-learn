@@ -420,7 +420,22 @@
       "liquidColumnPressure": "Pressure of the liquid column",
       "absolutePressure": "Absolute pressure",
       "absolutePressureAtm": "Absolute pressure in atm",
-      "pressureNote": "Absolute pressure: P = P0 + d·g·h, with g = {g} m/s²."
+      "pressureNote": "Absolute pressure: P = P0 + d·g·h, with g = {g} m/s².",
+      "collisionLabel": "Two bodies before and after a head-on collision",
+      "massN": "Mass of body {n}",
+      "velocityN": "Initial velocity of body {n}",
+      "restitution": "Coefficient of restitution (e)",
+      "finalVelocityN": "Final velocity of body {n}",
+      "momentumBefore": "Momentum before",
+      "momentumAfter": "Momentum after",
+      "energyBefore": "Kinetic energy before",
+      "energyAfter": "Kinetic energy after",
+      "energyLost": "Dissipated energy",
+      "kindElastic": "Elastic collision: kinetic energy is conserved.",
+      "kindInelastic": "Inelastic collision: part of the kinetic energy is dissipated.",
+      "kindPerfectlyInelastic": "Perfectly inelastic collision: the bodies move together and the dissipation is maximum.",
+      "before": "before",
+      "after": "after"
     }
   },
   "code": {
