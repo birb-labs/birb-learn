@@ -917,3 +917,132 @@ describe('question and tag locale-key validation', () => {
     expect(tree.map((tag) => tag.slug)).toContain('bad-locale-tag');
   });
 });
+
+describe('question hints and lesson links', () => {
+  async function createLessonChain(suffix: string): Promise<number> {
+    const subjectId = await createSubject();
+    const post = async (path: string, body: unknown) =>
+      (await (await SELF.fetch(`https://admin.test/api/lessons/${path}`, authed(body))).json()) as { id: number };
+    const topic = await post('topics', {
+      subjectId,
+      slug: `hint-topic-${suffix}`,
+      order: 80,
+      translations: { 'pt-BR': { name: 'Tópico' } },
+    });
+    const section = await post('sections', {
+      topicId: topic.id,
+      slug: `hint-section-${suffix}`,
+      order: 80,
+      translations: { 'pt-BR': { name: 'Seção' } },
+    });
+    const lesson = await post('lessons', {
+      sectionId: section.id,
+      slug: `hint-lesson-${suffix}`,
+      order: 80,
+      translations: { 'pt-BR': { title: 'Aula' } },
+    });
+    return lesson.id;
+  }
+
+  function numericBody(extra: Record<string, unknown> = {}) {
+    return {
+      type: 'numeric',
+      difficulty: 'easy',
+      correctAnswer: '4',
+      answerFormat: 'text',
+      translations: pt({ promptMdx: 'Quanto é 2+2?', resolutionMdx: 'Quatro.' }),
+      acceptedAnswersShared: [],
+      acceptedAnswersByLocale: {},
+      tagIds: [],
+      ...extra,
+    };
+  }
+
+  const threeHints = [
+    { level: 1, translations: { 'pt-BR': 'dica leve' } },
+    { level: 2, translations: { 'pt-BR': 'dica moderada' } },
+    { level: 3, translations: { 'pt-BR': 'dica forte' } },
+  ];
+
+  async function readQuestion(id: number) {
+    const response = await SELF.fetch(`https://admin.test/api/questions/${id}`, { headers: { Cookie: cookie } });
+    return response.json<{
+      hints: { level: number; translations: Record<string, string> }[];
+      lessonIds: number[];
+    }>();
+  }
+
+  it('creates a question with three hints and a lesson link and reads them back', async () => {
+    const lessonId = await createLessonChain('create');
+    const response = await SELF.fetch(
+      'https://admin.test/api/questions',
+      authed(numericBody({ hints: threeHints, lessonIds: [lessonId] })),
+    );
+    expect(response.status).toBe(201);
+    const { id } = await response.json<{ id: number }>();
+
+    const read = await readQuestion(id);
+    expect(read.hints).toEqual(threeHints);
+    expect(read.lessonIds).toEqual([lessonId]);
+  });
+
+  it('keeps the other locales of a hint when a PATCH carries only one locale', async () => {
+    const created = await SELF.fetch('https://admin.test/api/questions', authed(numericBody({ hints: threeHints })));
+    const { id } = await created.json<{ id: number }>();
+
+    const patch = await SELF.fetch(
+      `https://admin.test/api/questions/${id}`,
+      authed({ hints: [{ level: 1, translations: { 'en-US': 'light hint' } }, ...threeHints.slice(1)] }, 'PATCH'),
+    );
+    expect(patch.status).toBe(200);
+
+    const read = await readQuestion(id);
+    expect(read.hints[0].translations).toEqual({ 'pt-BR': 'dica leve', 'en-US': 'light hint' });
+    expect(read.hints).toHaveLength(3);
+  });
+
+  it('rejects a hint level outside 1 to 3, a repeated level and a hint without pt-BR text', async () => {
+    for (const hints of [
+      [{ level: 4, translations: { 'pt-BR': 'x' } }],
+      [
+        { level: 1, translations: { 'pt-BR': 'x' } },
+        { level: 1, translations: { 'pt-BR': 'y' } },
+      ],
+      [{ level: 2, translations: { 'en-US': 'only english' } }],
+      [{ level: 2, translations: { 'pt-BR': '   ' } }],
+    ]) {
+      const response = await SELF.fetch('https://admin.test/api/questions', authed(numericBody({ hints })));
+      expect(response.status).toBe(400);
+    }
+  });
+
+  it('rejects a lesson id that does not exist', async () => {
+    const response = await SELF.fetch(
+      'https://admin.test/api/questions',
+      authed(numericBody({ lessonIds: [999999] })),
+    );
+    expect(response.status).toBe(400);
+  });
+
+  it('removes the link when a linked lesson is deleted, without a foreign key error', async () => {
+    const lessonId = await createLessonChain('delete-lesson');
+    const created = await SELF.fetch('https://admin.test/api/questions', authed(numericBody({ lessonIds: [lessonId] })));
+    const { id } = await created.json<{ id: number }>();
+
+    const deleted = await SELF.fetch(`https://admin.test/api/lessons/lessons/${lessonId}`, authed({}, 'DELETE'));
+    expect(deleted.status).toBe(200);
+    expect((await readQuestion(id)).lessonIds).toEqual([]);
+  });
+
+  it('deletes a question together with its hints and lesson links', async () => {
+    const lessonId = await createLessonChain('delete-question');
+    const created = await SELF.fetch(
+      'https://admin.test/api/questions',
+      authed(numericBody({ hints: threeHints, lessonIds: [lessonId] })),
+    );
+    const { id } = await created.json<{ id: number }>();
+
+    const deleted = await SELF.fetch(`https://admin.test/api/questions/${id}`, authed({}, 'DELETE'));
+    expect(deleted.status).toBe(200);
+  });
+});

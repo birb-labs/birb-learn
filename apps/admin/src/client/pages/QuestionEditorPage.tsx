@@ -6,6 +6,8 @@ import { OrderingItemsEditor } from '../components/OrderingItemsEditor';
 import { AcceptedAnswersEditor } from '../components/AcceptedAnswersEditor';
 import { MatchingPairsEditor, type EditableMatchingPair } from '../components/MatchingPairsEditor';
 import { TagPicker, type TopicNode } from '../components/TagPicker';
+import { HintsEditor, HINT_LEVELS, type HintLevel } from '../components/HintsEditor';
+import { LessonPicker, type LessonTreeDiscipline } from '../components/LessonPicker';
 import styles from './QuestionEditorPage.module.css';
 
 type QuestionType =
@@ -28,6 +30,10 @@ interface QuestionTranslation {
   options: EditableOption[];
   matchingPairs: EditableMatchingPair[];
 }
+
+type HintDrafts = Record<HintLevel, string>;
+
+const EMPTY_HINTS: HintDrafts = { 1: '', 2: '', 3: '' };
 
 const DEFAULT_TRANSLATION: QuestionTranslation = {
   promptMdx: '',
@@ -53,6 +59,9 @@ export function QuestionEditorPage({ questionId, onDone }: { questionId: number 
   const [acceptedAnswersByLocale, setAcceptedAnswersByLocale] = useState<Partial<Record<Locale, string[]>>>({});
   const [tagTree, setTagTree] = useState<TopicNode[]>([]);
   const [selectedTagIds, setSelectedTagIds] = useState<number[]>([]);
+  const [hintsByLocale, setHintsByLocale] = useState<Partial<Record<Locale, HintDrafts>>>({});
+  const [lessonTree, setLessonTree] = useState<LessonTreeDiscipline[]>([]);
+  const [selectedLessonIds, setSelectedLessonIds] = useState<number[]>([]);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -74,6 +83,8 @@ export function QuestionEditorPage({ questionId, onDone }: { questionId: number 
           translations: Partial<Record<Locale, QuestionTranslation>>;
           acceptedAnswersShared: string[];
           acceptedAnswersByLocale: Partial<Record<Locale, string[]>>;
+          hints?: { level: HintLevel; translations: Partial<Record<Locale, string>> }[];
+          lessonIds?: number[];
         }>(),
       )
       .then((question) => {
@@ -85,8 +96,23 @@ export function QuestionEditorPage({ questionId, onDone }: { questionId: number 
         setTranslations(question.translations);
         setAcceptedAnswersShared(question.acceptedAnswersShared.length > 0 ? question.acceptedAnswersShared : ['']);
         setAcceptedAnswersByLocale(question.acceptedAnswersByLocale);
+        const loadedHints: Partial<Record<Locale, HintDrafts>> = {};
+        for (const hint of question.hints ?? []) {
+          for (const locale of LOCALES) {
+            const text = hint.translations[locale];
+            if (text !== undefined) loadedHints[locale] = { ...(loadedHints[locale] ?? EMPTY_HINTS), [hint.level]: text };
+          }
+        }
+        setHintsByLocale(loadedHints);
+        setSelectedLessonIds(question.lessonIds ?? []);
       });
   }, [questionId]);
+
+  useEffect(() => {
+    apiFetch('/api/lessons/tree')
+      .then((response) => response.json<unknown>())
+      .then((data) => setLessonTree(Array.isArray(data) ? (data as LessonTreeDiscipline[]) : []));
+  }, []);
 
   const current: QuestionTranslation = translations[activeLocale] ?? DEFAULT_TRANSLATION;
 
@@ -104,8 +130,23 @@ export function QuestionEditorPage({ questionId, onDone }: { questionId: number 
     }
   }
 
+  const currentHints: HintDrafts = hintsByLocale[activeLocale] ?? EMPTY_HINTS;
+
+  function setCurrentHint(level: HintLevel, text: string) {
+    setHintsByLocale((prev) => ({ ...prev, [activeLocale]: { ...(prev[activeLocale] ?? EMPTY_HINTS), [level]: text } }));
+  }
+
   async function handleSave() {
     setError(null);
+
+    const hints = HINT_LEVELS.flatMap((level) => {
+      const translations: Partial<Record<Locale, string>> = {};
+      for (const locale of LOCALES) {
+        const text = hintsByLocale[locale]?.[level] ?? '';
+        if (text.trim() !== '') translations[locale] = text;
+      }
+      return Object.keys(translations).length > 0 ? [{ level, translations }] : [];
+    });
 
     // Merge the active locale's in-progress accepted-answers draft back into the full
     // per-locale map before sending: the backend's writeAcceptedAnswers deletes ALL
@@ -160,6 +201,8 @@ export function QuestionEditorPage({ questionId, onDone }: { questionId: number 
       correctAnswer: type === 'numeric' || type === 'true_false' ? correctAnswer : null,
       answerFormat: type === 'short_text' ? answerFormat : 'text',
       tagIds: selectedTagIds,
+      hints,
+      lessonIds: selectedLessonIds,
       translations: fullTranslations,
       acceptedAnswersShared: type === 'short_text' && answerFormat === 'math' ? acceptedAnswersShared : [],
       acceptedAnswersByLocale: type === 'short_text' && answerFormat === 'text' ? fullAcceptedAnswersByLocale : {},
@@ -296,6 +339,10 @@ export function QuestionEditorPage({ questionId, onDone }: { questionId: number 
         value={current.resolutionMdx}
         onChange={(resolutionMdx) => updateCurrent({ resolutionMdx })}
       />
+
+      <HintsEditor hints={currentHints} onChange={setCurrentHint} />
+
+      <LessonPicker tree={lessonTree} selectedLessonIds={selectedLessonIds} onChange={setSelectedLessonIds} />
 
       {error && <p className={styles.error}>{error}</p>}
 

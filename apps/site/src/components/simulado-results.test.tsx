@@ -596,3 +596,61 @@ describe('SimuladoResults with code questions', () => {
     expect(screen.getByText('Você acertou 1 de 1 questões')).toBeInTheDocument();
   });
 });
+
+describe('SimuladoResults lesson links', () => {
+  const base = fixtureResult.perQuestion[0];
+
+  it('shows the lessons that teach a question after its resolution', () => {
+    renderResults(
+      single({
+        ...base,
+        question: {
+          ...base.question,
+          lessons: [{ slug: 'lei-de-stevin', title: 'Lei de Stevin', disciplineSlug: 'fisica', subjectSlug: 'fluidos' }],
+        },
+      }),
+    );
+
+    const card = screen.getByText('Q1').closest('[data-correct]')!;
+    expect(card).toHaveTextContent('Revise a teoria');
+    expect(screen.getByRole('link', { name: 'Lei de Stevin' })).toHaveAttribute(
+      'href',
+      '/pt-BR/content/fisica/fluidos/lei-de-stevin',
+    );
+  });
+
+  it('shows no theory block for a question without lessons', () => {
+    renderResults(single(base));
+
+    expect(screen.queryByText('Revise a teoria')).not.toBeInTheDocument();
+  });
+});
+
+describe('SimuladoResults hints', () => {
+  const base = fixtureResult.perQuestion[0];
+
+  it('summarises how many hints of each level were used and which ones on each question', () => {
+    renderResults({
+      ...single(base),
+      hintsEnabled: true,
+      hintsUsed: { '1': [1, 2] },
+    });
+
+    expect(screen.getByText('Dicas usadas: leve 1, moderada 1, forte 0')).toBeInTheDocument();
+    const card = screen.getByText('Q1').closest('[data-correct]')!;
+    expect(card).toHaveTextContent('Dicas usadas nesta questão: leve, moderada');
+  });
+
+  it('says no hint was used when hints were enabled and none was opened', () => {
+    renderResults({ ...single(base), hintsEnabled: true, hintsUsed: {} });
+
+    expect(screen.getByText('Nenhuma dica usada')).toBeInTheDocument();
+  });
+
+  it('shows no hint summary for an attempt stored before hints existed', () => {
+    renderResults(single(base));
+
+    expect(screen.queryByText(/Dicas usadas/)).not.toBeInTheDocument();
+    expect(screen.queryByText('Nenhuma dica usada')).not.toBeInTheDocument();
+  });
+});

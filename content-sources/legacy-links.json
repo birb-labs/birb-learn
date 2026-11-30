@@ -1,0 +1,25 @@
+{
+  "limites-laterais-existencia": ["limites-laterais", "quando-um-limite-existe"],
+  "propriedades-calculo": ["propriedades-dos-limites", "tecnicas-de-calculo", "teorema-do-confronto"],
+  "limites-infinitos-no-infinito": [
+    "limites-infinitos-e-assintotas-verticais",
+    "limites-no-infinito",
+    "limites-no-infinito-de-funcoes-racionais"
+  ],
+  "continuidade": ["definicao-de-continuidade-e-tipos-de-descontinuidade", "teorema-do-valor-intermediario"],
+  "definicao-formal": ["definicao-epsilon-delta-de-limite"],
+  "energia-cinetica": ["energia-cinetica", "teorema-da-energia-cinetica"],
+  "energia-potencial": [
+    "energia-potencial-e-forcas-conservativas",
+    "energia-potencial-gravitacional",
+    "energia-potencial-elastica"
+  ],
+  "energia-mecanica": [
+    "energia-mecanica",
+    "sistemas-conservativos-e-nao-conservativos",
+    "energia-estrategias-de-resolucao"
+  ],
+  "leis-de-kepler": ["leis-de-kepler"],
+  "gravitacao-universal": ["lei-da-gravitacao-universal"],
+  "gravidade": ["gravidade"]
+}

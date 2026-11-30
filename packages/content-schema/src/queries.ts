@@ -3,6 +3,7 @@ import type { BetterSQLite3Database } from 'drizzle-orm/better-sqlite3';
 import type { DrizzleD1Database } from 'drizzle-orm/d1';
 import {
   type Locale,
+  type HintLevel,
   type LessonBlockType,
   disciplines,
   disciplineTranslations,
@@ -11,6 +12,9 @@ import {
   lessons,
   lessonTranslations,
   questionAcceptedAnswers,
+  questionHints,
+  questionHintTranslations,
+  questionLessons,
   questionMatchingPairs,
   questionMatchingPairTranslations,
   questionOptions,
@@ -378,6 +382,19 @@ export interface QuestionMatchingPairExport {
   rightMdx: string;
 }
 
+export interface QuestionHintExport {
+  level: HintLevel;
+  textMdx: string;
+}
+
+export interface QuestionLessonLinkExport {
+  lessonId: number;
+  slug: string;
+  title: string;
+  disciplineSlug: string;
+  subjectSlug: string;
+}
+
 export interface QuestionExport {
   id: number;
   type:
@@ -402,6 +419,8 @@ export interface QuestionExport {
   codeKind: CodeKind | null;
   codeLanguage: Language | null;
   codeJson: string | null;
+  hints: QuestionHintExport[];
+  lessonLinks: QuestionLessonLinkExport[];
 }
 
 export async function getQuestionsForExport(db: Db, locale: Locale): Promise<QuestionExport[]> {
@@ -413,7 +432,13 @@ export async function getQuestionsForExport(db: Db, locale: Locale): Promise<Que
   const allAcceptedAnswers = await typedDb
     .select()
     .from(questionAcceptedAnswers)
-    .where(or(isNull(questionAcceptedAnswers.locale), eq(questionAcceptedAnswers.locale, locale)))
+    .where(
+      or(
+        isNull(questionAcceptedAnswers.locale),
+        eq(questionAcceptedAnswers.locale, locale),
+        eq(questionAcceptedAnswers.locale, FALLBACK_LOCALE),
+      ),
+    )
     .all();
   const allMatchingPairs = await typedDb
     .select()
@@ -422,6 +447,23 @@ export async function getQuestionsForExport(db: Db, locale: Locale): Promise<Que
     .all();
   const allMatchingPairTranslations = await typedDb.select().from(questionMatchingPairTranslations).all();
   const allQuestionTags = await typedDb.select().from(questionTags).all();
+  const allHints = await typedDb.select().from(questionHints).orderBy(questionHints.level).all();
+  const allHintTranslations = await typedDb.select().from(questionHintTranslations).all();
+  const allQuestionLessons = await typedDb.select().from(questionLessons).all();
+  const lessonPaths = await typedDb
+    .select({
+      id: lessons.id,
+      slug: lessons.slug,
+      subjectSlug: subjects.slug,
+      disciplineSlug: disciplines.slug,
+    })
+    .from(lessons)
+    .innerJoin(sections, eq(lessons.sectionId, sections.id))
+    .innerJoin(topics, eq(sections.topicId, topics.id))
+    .innerJoin(subjects, eq(topics.subjectId, subjects.id))
+    .innerJoin(disciplines, eq(subjects.disciplineId, disciplines.id))
+    .all();
+  const allLessonTranslations = await typedDb.select().from(lessonTranslations).all();
 
   return allQuestions.map((question) => {
     const { row: promptRow, isFallback: promptFallback } = resolveTranslation(
@@ -445,8 +487,46 @@ export async function getQuestionsForExport(db: Db, locale: Locale): Promise<Que
         return { id: pair.id, leftMdx: pairText.leftMdx, rightMdx: pairText.rightMdx, isFallback };
       });
 
+    const hints = allHints
+      .filter((hint) => hint.questionId === question.id)
+      .map((hint) => {
+        const { row, isFallback } = resolveTranslation(allHintTranslations, hint.id, 'hintId', locale);
+        return { level: hint.level as HintLevel, textMdx: row.textMdx, isFallback };
+      });
+
+    const lessonLinks = allQuestionLessons
+      .filter((link) => link.questionId === question.id)
+      .map((link) => {
+        const path = lessonPaths.find((lesson) => lesson.id === link.lessonId);
+        if (!path) throw new Error(`Question ${question.id}: lesson link points to missing lesson ${link.lessonId}`);
+        const { row, isFallback } = resolveTranslation(allLessonTranslations, link.lessonId, 'lessonId', locale);
+        return {
+          lessonId: path.id,
+          slug: path.slug,
+          title: row.title,
+          disciplineSlug: path.disciplineSlug,
+          subjectSlug: path.subjectSlug,
+          isFallback,
+        };
+      });
+
+    // Accepted answers fall back to pt-BR as a whole, like every other translated part: a locale
+    // that has none of its own would otherwise ship a short_text question nobody can answer.
+    const ownAnswers = allAcceptedAnswers.filter((a) => a.questionId === question.id && a.locale === locale);
+    const sharedAnswers = allAcceptedAnswers.filter((a) => a.questionId === question.id && a.locale === null);
+    const fallbackAnswers =
+      ownAnswers.length === 0 && locale !== FALLBACK_LOCALE
+        ? allAcceptedAnswers.filter((a) => a.questionId === question.id && a.locale === FALLBACK_LOCALE)
+        : [];
+    const acceptedAnswers = [...sharedAnswers, ...ownAnswers, ...fallbackAnswers];
+
     const isFallback =
-      promptFallback || options.some((o) => o.isFallback) || matchingPairs.some((p) => p.isFallback);
+      fallbackAnswers.length > 0 ||
+      promptFallback ||
+      options.some((o) => o.isFallback) ||
+      matchingPairs.some((p) => p.isFallback) ||
+      hints.some((h) => h.isFallback) ||
+      lessonLinks.some((l) => l.isFallback);
 
     return {
       id: question.id,
@@ -458,9 +538,7 @@ export async function getQuestionsForExport(db: Db, locale: Locale): Promise<Que
       correctAnswer: question.correctAnswer,
       answerFormat: question.answerFormat,
       options: options.map(({ id, textMdx, isCorrect }) => ({ id, textMdx, isCorrect })),
-      acceptedAnswers: allAcceptedAnswers
-        .filter((answer) => answer.questionId === question.id)
-        .map((answer) => ({ id: answer.id, text: answer.text })),
+      acceptedAnswers: acceptedAnswers.map((answer) => ({ id: answer.id, text: answer.text })),
       matchingPairs: matchingPairs.map(({ id, leftMdx, rightMdx }) => ({ id, leftMdx, rightMdx })),
       tagIds: allQuestionTags
         .filter((questionTag) => questionTag.questionId === question.id)
@@ -468,6 +546,8 @@ export async function getQuestionsForExport(db: Db, locale: Locale): Promise<Que
       codeKind: question.codeKind,
       codeLanguage: question.codeLanguage,
       codeJson: promptRow.codeJson,
+      hints: hints.map(({ level, textMdx }) => ({ level, textMdx })),
+      lessonLinks: lessonLinks.map(({ isFallback: _isFallback, ...link }) => link),
     };
   });
 }
@@ -478,6 +558,11 @@ export interface AdminQuestionEditTranslation {
   codeJson: string | null;
   options: { id: number; textMdx: string; isCorrect: boolean; order: number }[];
   matchingPairs: { id: number; leftMdx: string; rightMdx: string; order: number }[];
+}
+
+export interface AdminQuestionEditHint {
+  level: HintLevel;
+  translations: Partial<Record<Locale, string>>;
 }
 
 export interface AdminQuestionEdit {
@@ -493,6 +578,8 @@ export interface AdminQuestionEdit {
   translations: Partial<Record<Locale, AdminQuestionEditTranslation>>;
   acceptedAnswersShared: string[];
   acceptedAnswersByLocale: Partial<Record<Locale, string[]>>;
+  hints: AdminQuestionEditHint[];
+  lessonIds: number[];
 }
 
 export async function getQuestionForAdminEdit(db: Db, id: number): Promise<AdminQuestionEdit | undefined> {
@@ -507,6 +594,9 @@ export async function getQuestionForAdminEdit(db: Db, id: number): Promise<Admin
   const pairTranslationRows = await typedDb.select().from(questionMatchingPairTranslations).all();
   const acceptedAnswerRows = await typedDb.select().from(questionAcceptedAnswers).where(eq(questionAcceptedAnswers.questionId, id)).all();
   const questionTagRows = await typedDb.select().from(questionTags).where(eq(questionTags.questionId, id)).all();
+  const hintRows = await typedDb.select().from(questionHints).where(eq(questionHints.questionId, id)).orderBy(questionHints.level).all();
+  const hintTranslationRows = await typedDb.select().from(questionHintTranslations).all();
+  const lessonLinkRows = await typedDb.select().from(questionLessons).where(eq(questionLessons.questionId, id)).all();
 
   const translations: Partial<Record<Locale, AdminQuestionEditTranslation>> = {};
   for (const promptRow of promptRows) {
@@ -546,6 +636,13 @@ export async function getQuestionForAdminEdit(db: Db, id: number): Promise<Admin
     translations,
     acceptedAnswersShared: acceptedAnswerRows.filter((a) => a.locale === null).map((a) => a.text),
     acceptedAnswersByLocale,
+    hints: hintRows.map((hint) => ({
+      level: hint.level as HintLevel,
+      translations: Object.fromEntries(
+        hintTranslationRows.filter((row) => row.hintId === hint.id).map((row) => [row.locale, row.textMdx]),
+      ) as Partial<Record<Locale, string>>,
+    })),
+    lessonIds: lessonLinkRows.map((link) => link.lessonId),
   };
 }
 

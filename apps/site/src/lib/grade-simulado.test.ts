@@ -487,3 +487,32 @@ describe('regradeNotGraded', () => {
     expect(runner.requests).toHaveLength(0);
   });
 });
+
+describe('hints in a graded result', () => {
+  it('records whether hints were enabled and which levels were used', async () => {
+    const result = await gradeSimulado([mcQuestion], { 1: '11' }, 'pt-BR', {
+      hints: { enabled: true, used: { '1': [1, 3] } },
+    });
+
+    expect(result.hintsEnabled).toBe(true);
+    expect(result.hintsUsed).toEqual({ '1': [1, 3] });
+  });
+
+  it('leaves both fields out when no hint option is given', async () => {
+    const result = await gradeSimulado([mcQuestion], { 1: '11' }, 'pt-BR');
+
+    expect('hintsEnabled' in result).toBe(false);
+    expect('hintsUsed' in result).toBe(false);
+  });
+
+  it('keeps them when the not-graded questions are graded again', async () => {
+    const graded = await gradeSimulado([mcQuestion], { 1: '11' }, 'pt-BR', {
+      hints: { enabled: true, used: { '1': [2] } },
+    });
+
+    const regraded = await regradeNotGraded(graded, { 1: '11' }, 'pt-BR');
+
+    expect(regraded.hintsEnabled).toBe(true);
+    expect(regraded.hintsUsed).toEqual({ '1': [2] });
+  });
+});

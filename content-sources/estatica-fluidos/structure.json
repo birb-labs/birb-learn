@@ -1,0 +1,144 @@
+{
+  "subject": "mecanica",
+  "topic": "estatica",
+  "sections": [
+    {
+      "slug": "estatica-do-ponto-material",
+      "order": 1,
+      "topic": "estatica",
+      "names": {
+        "pt-BR": "Estática do ponto material",
+        "en-US": "Statics of a particle",
+        "es": "Estática del punto material"
+      },
+      "lessons": [
+        "forcas-concorrentes-e-decomposicao",
+        "equilibrio-do-ponto-material"
+      ]
+    },
+    {
+      "slug": "estatica-do-corpo-extenso",
+      "order": 2,
+      "topic": "estatica",
+      "names": {
+        "pt-BR": "Estática do corpo extenso",
+        "en-US": "Statics of an extended body",
+        "es": "Estática del cuerpo extenso"
+      },
+      "lessons": [
+        "torque-ou-momento-de-uma-forca",
+        "condicoes-de-equilibrio-do-corpo-extenso",
+        "alavancas",
+        "centro-de-massa-e-estabilidade"
+      ]
+    },
+    {
+      "slug": "estatica-dos-fluidos",
+      "order": 1,
+      "topic": "hidrostatica",
+      "names": {
+        "pt-BR": "Estática dos fluidos",
+        "en-US": "Fluid statics",
+        "es": "Estática de los fluidos"
+      },
+      "lessons": [
+        "conceitos-iniciais-de-hidrostatica",
+        "pressao-hidrostatica",
+        "lei-de-stevin",
+        "aplicacoes-da-lei-de-stevin",
+        "pressao-atmosferica",
+        "vasos-comunicantes",
+        "principio-de-pascal",
+        "principio-de-arquimedes"
+      ]
+    }
+  ],
+  "reorder": [],
+  "tags": [
+    {
+      "slug": "estatica",
+      "names": {
+        "pt-BR": "Estática",
+        "en-US": "Statics",
+        "es": "Estática"
+      }
+    },
+    {
+      "slug": "estatica-ponto-material",
+      "parent": "estatica",
+      "names": {
+        "pt-BR": "Estática do ponto material",
+        "en-US": "Statics of a particle",
+        "es": "Estática del punto material"
+      }
+    },
+    {
+      "slug": "estatica-corpo-extenso",
+      "parent": "estatica",
+      "names": {
+        "pt-BR": "Estática do corpo extenso",
+        "en-US": "Statics of an extended body",
+        "es": "Estática del cuerpo extenso"
+      }
+    },
+    {
+      "slug": "hidrostatica",
+      "subject": "fluidos",
+      "names": {
+        "pt-BR": "Hidrostática",
+        "en-US": "Hydrostatics",
+        "es": "Hidrostática"
+      }
+    },
+    {
+      "slug": "hidro-conceitos-pressao",
+      "parent": "hidrostatica",
+      "subject": "fluidos",
+      "names": {
+        "pt-BR": "Densidade, pressão e pressão hidrostática",
+        "en-US": "Density, pressure and hydrostatic pressure",
+        "es": "Densidad, presión y presión hidrostática"
+      }
+    },
+    {
+      "slug": "hidro-stevin",
+      "parent": "hidrostatica",
+      "subject": "fluidos",
+      "names": {
+        "pt-BR": "Lei de Stevin e aplicações",
+        "en-US": "Stevin's law and applications",
+        "es": "Ley de Stevin y aplicaciones"
+      }
+    },
+    {
+      "slug": "hidro-atmosferica-vasos",
+      "parent": "hidrostatica",
+      "subject": "fluidos",
+      "names": {
+        "pt-BR": "Pressão atmosférica e vasos comunicantes",
+        "en-US": "Atmospheric pressure and communicating vessels",
+        "es": "Presión atmosférica y vasos comunicantes"
+      }
+    },
+    {
+      "slug": "hidro-pascal",
+      "parent": "hidrostatica",
+      "subject": "fluidos",
+      "names": {
+        "pt-BR": "Princípio de Pascal",
+        "en-US": "Pascal's principle",
+        "es": "Principio de Pascal"
+      }
+    },
+    {
+      "slug": "hidro-arquimedes",
+      "parent": "hidrostatica",
+      "subject": "fluidos",
+      "names": {
+        "pt-BR": "Princípio de Arquimedes",
+        "en-US": "Archimedes' principle",
+        "es": "Principio de Arquímedes"
+      }
+    }
+  ]
+}

@@ -10,6 +10,9 @@ import {
   lessonBlocks,
   lessonTranslations,
   lessons,
+  questionHintTranslations,
+  questionHints,
+  questionLessons,
   questionOptionTranslations,
   questionOptions,
   questionTranslations,
@@ -28,6 +31,9 @@ import {
 const db = getDb();
 
 db.delete(questionTags).run();
+db.delete(questionLessons).run();
+db.delete(questionHintTranslations).run();
+db.delete(questionHints).run();
 db.delete(questionOptionTranslations).run();
 db.delete(questionOptions).run();
 db.delete(questionTranslations).run();
@@ -422,6 +428,18 @@ db.insert(questionOptionTranslations)
   .run();
 
 db.insert(questionTags).values({ questionId: mcQuestion.id, tagId: topicTag.id }).run();
+
+for (const [level, textMdx] of [
+  [1, 'Pense em quantas unidades você tem ao juntar duas.'],
+  [2, 'Some os dois números: $1 + 1$.'],
+  [3, 'Ao juntar uma unidade com outra, o resultado é o número que vem depois do 1.'],
+] as const) {
+  const hint = db.insert(questionHints).values({ questionId: mcQuestion.id, level }).returning().get();
+  db.insert(questionHintTranslations).values({ hintId: hint.id, locale: 'pt-BR', textMdx }).run();
+}
+db.insert(questionLessons)
+  .values({ questionId: mcQuestion.id, lessonId: db.select().from(lessons).all()[0].id })
+  .run();
 
 db.insert(questions)
   .values({

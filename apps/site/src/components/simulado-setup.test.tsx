@@ -226,4 +226,24 @@ describe('SimuladoSetup', () => {
     expect(screen.getByRole('checkbox', { name: 'Limites' })).toBeChecked();
     expect(screen.getByRole('checkbox', { name: 'Limites Laterais' })).toBeChecked();
   });
+
+  it('starts with hints disabled and submits "Habilitar dicas" when it is switched on', async () => {
+    const user = userEvent.setup();
+    const onStart = vi.fn();
+
+    render(
+      <NextIntlClientProvider locale="pt-BR" messages={ptBR}>
+        <SimuladoSetup subjects={fixtureSubjects} tagTreesBySubject={fixtureTagTreesBySubject} onStart={onStart} />
+      </NextIntlClientProvider>,
+    );
+
+    const toggle = screen.getByRole('checkbox', { name: 'Habilitar dicas' });
+    expect(toggle).not.toBeChecked();
+    await user.click(screen.getByRole('button', { name: 'Gerar simulado' }));
+    expect(onStart.mock.calls[0][0].hintsEnabled).toBe(false);
+
+    await user.click(toggle);
+    await user.click(screen.getByRole('button', { name: 'Gerar simulado' }));
+    expect(onStart.mock.calls[1][0].hintsEnabled).toBe(true);
+  });
 });

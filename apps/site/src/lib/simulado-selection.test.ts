@@ -28,7 +28,7 @@ function makeModule(overrides: Partial<SimuladoModule>): SimuladoModule {
 }
 
 function makeConfig(modules: SimuladoModule[], shuffleModules = false): SimuladoConfig {
-  return { shuffleModules, modules };
+  return { shuffleModules, hintsEnabled: false, modules };
 }
 
 const defaultTagTreesBySubject: Record<number, TopicNode[]> = {

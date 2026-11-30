@@ -12,6 +12,7 @@ import {
   sections,
   sectionTranslations,
   lessons,
+  questionLessons,
   lessonTranslations,
   getLessonForAdminEdit,
   lessonBlocks,
@@ -521,6 +522,7 @@ lessonsRoutes.delete('/sections/:id', async (c) => {
 lessonsRoutes.delete('/lessons/:id', async (c) => {
   const db = getD1Db(c.env.DB);
   const id = Number(c.req.param('id'));
+  await db.delete(questionLessons).where(eq(questionLessons.lessonId, id)).run();
   const blocksToDelete = await db.select({ id: lessonBlocks.id }).from(lessonBlocks).where(eq(lessonBlocks.lessonId, id)).all();
   for (const block of blocksToDelete) {
     await deleteLessonBlock(db, block.id);

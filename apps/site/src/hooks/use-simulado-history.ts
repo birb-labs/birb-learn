@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { migrateLegacyStorageKey } from '@birb-learn/theme';
-import type { GradedResult } from '@/lib/grade-simulado';
+import type { GradedQuestionResult, GradedResult } from '@/lib/grade-simulado';
+import { hintsUsedFor } from '@/lib/hints';
 
 export const SIMULADO_HISTORY_STORAGE_KEY = 'birb-learn-simulado-history';
 /** Pre-rebrand key, read once by `migrateLegacyStorageKey`. */
@@ -17,6 +18,14 @@ export interface SimuladoAttempt {
 /** The longest expected or actual output kept per test in storage. */
 const MAX_STORED_TEST_OUTPUT = 2000;
 
+/** A reopened attempt only ever shows the hints that were opened, so the other hint texts stay out of storage. */
+function keepUsedHints(entry: GradedQuestionResult, hintsUsed: GradedResult['hintsUsed']): GradedQuestionResult {
+  const hints = entry.question.hints;
+  if (!hints || hints.length === 0) return entry;
+  const used = hintsUsedFor(hintsUsed, entry.question.id);
+  return { ...entry, question: { ...entry.question, hints: hints.filter((hint) => used.includes(hint.level)) } };
+}
+
 /**
  * The attempt as it is written to storage: a code question drops its highlighted
  * tokens (the results view falls back to the plain solution) and long test output
@@ -28,7 +37,8 @@ function compactAttempt(attempt: SimuladoAttempt): SimuladoAttempt {
     ...attempt,
     result: {
       ...attempt.result,
-      perQuestion: attempt.result.perQuestion.map((entry) => {
+      perQuestion: attempt.result.perQuestion.map((original) => {
+        const entry = keepUsedHints(original, attempt.result.hintsUsed);
         if (!entry.question.code && !entry.code) return entry;
         let question = entry.question;
         if (question.code) {

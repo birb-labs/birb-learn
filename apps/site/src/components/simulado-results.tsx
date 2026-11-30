@@ -19,7 +19,9 @@ import { parseSelectedOptionIds } from '@/lib/multi-response-answer';
 import { parseOrderingAnswer } from '@/lib/ordering-answer';
 import { parseMatchingAnswer } from '@/lib/matching-answer';
 import { renderMathAnswer } from '@/lib/render-math-answer';
+import { countHintsByLevel, hintsUsedFor, type HintLevel } from '@/lib/hints';
 import { FallbackNotice } from './fallback-notice';
+import { LessonLinks } from './lesson-links';
 import { SimuladoCodeReview } from './simulado-code-review';
 import styles from './simulado-results.module.css';
 
@@ -162,6 +164,8 @@ const STATUS_CLASSES: Record<QuestionVerdict, string> = {
   not_graded: styles.statusNotGraded,
 };
 
+const HINT_NAME_KEYS = { 1: 'hintNameLight', 2: 'hintNameModerate', 3: 'hintNameStrong' } as const;
+
 /** The earliest time a retry can succeed: the longest `retryAfterMs` among the not-graded questions, from now. */
 function retryReadyAt(result: GradedResult): number {
   const waits = result.perQuestion.map((entry) =>
@@ -262,6 +266,10 @@ export function SimuladoResults({
     onResultChange?.(next);
   }
 
+  const hintCounts = countHintsByLevel(current.hintsUsed);
+  const hintsTotal = hintCounts[1] + hintCounts[2] + hintCounts[3];
+  const hintNames = (levels: HintLevel[]) => levels.map((level) => t(HINT_NAME_KEYS[level])).join(', ');
+
   const notGradedCount = current.perQuestion.filter((entry) => verdictOf(entry) === 'not_graded').length;
   const waitSeconds = Math.ceil(Math.max(0, readyAt - now) / 1000);
   const percent = current.total > 0 ? Math.round((current.correctCount / current.total) * 100) : 0;
@@ -293,6 +301,13 @@ export function SimuladoResults({
               ? t('scoreWithNotGraded', { correct: current.correctCount, notGraded: notGradedCount, total: current.total })
               : t('score', { correct: current.correctCount, total: current.total })}
           </p>
+          {current.hintsEnabled && (
+            <p className={styles.score}>
+              {hintsTotal === 0
+                ? t('hintsNone')
+                : t('hintsSummary', { light: hintCounts[1], moderate: hintCounts[2], strong: hintCounts[3] })}
+            </p>
+          )}
           {retryFailed && (
             <p className={styles.retryError} role="alert">
               {t('retryError')}
@@ -346,6 +361,11 @@ export function SimuladoResults({
               {question.isFallback && <FallbackNotice />}
               {/* eslint-disable-next-line react/no-danger -- pre-rendered at build time from our own MDX */}
               <div dangerouslySetInnerHTML={{ __html: question.promptHtml }} />
+              {hintsUsedFor(current.hintsUsed, question.id).length > 0 && (
+                <p className={styles.answers}>
+                  {t('hintsUsedHere', { levels: hintNames(hintsUsedFor(current.hintsUsed, question.id)) })}
+                </p>
+              )}
 
               {question.code ? (
                 <SimuladoCodeReview entry={entry} task={question.code} labels={codeLabels} />
@@ -363,6 +383,7 @@ export function SimuladoResults({
                   // eslint-disable-next-line react/no-danger -- pre-rendered at build time from our own MDX
                   dangerouslySetInnerHTML={{ __html: question.resolutionHtml }}
                 />
+                <LessonLinks lessons={question.lessons} />
               </div>
             </div>
           );

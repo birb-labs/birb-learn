@@ -1,4 +1,11 @@
-export type { ExportedAcceptedAnswer, ExportedOption, ExportedMatchingPair, ExportedQuestion } from './export-question';
+export type {
+  ExportedAcceptedAnswer,
+  ExportedHint,
+  ExportedLessonLink,
+  ExportedOption,
+  ExportedMatchingPair,
+  ExportedQuestion,
+} from './export-question';
 
 import type { TopicNode } from '@birb-learn/content-schema';
 import type { SimuladoConfig, SimuladoModule } from '@/components/simulado-setup';

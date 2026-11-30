@@ -64,6 +64,13 @@
       "when": 1792085988269,
       "tag": "0008_code_content",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "6",
+      "when": 1795993036040,
+      "tag": "0009_curious_machine_man",
+      "breakpoints": true
     }
   ]
 }

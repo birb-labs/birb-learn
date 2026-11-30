@@ -6,7 +6,9 @@ import { Icon } from '@birb-learn/theme';
 import type { ExportedQuestion } from '@/lib/simulado-selection';
 import { parseSelectedOptionIds, toggleOptionId } from '@/lib/multi-response-answer';
 import { readCodeAnswer } from '@/lib/code-question-answer';
+import { hintsUsedFor, type HintLevel, type HintsUsed } from '@/lib/hints';
 import { FallbackNotice } from './fallback-notice';
+import { QuestionHints } from './question-hints';
 import { ProgressBar } from './progress-bar';
 import { NumericAnswerInput } from './numeric-answer-input';
 import { TrueFalseInput } from './true-false-input';
@@ -27,11 +29,17 @@ export function SimuladoTaking({
   answers,
   onAnswerChange,
   onFinish,
+  hintsEnabled = false,
+  hintsUsed,
+  onRevealHint = () => {},
 }: {
   questions: ExportedQuestion[];
   answers: Record<number, string>;
   onAnswerChange: (questionId: number, value: string) => void;
   onFinish: () => void | Promise<void>;
+  hintsEnabled?: boolean;
+  hintsUsed?: HintsUsed;
+  onRevealHint?: (questionId: number, level: HintLevel) => void;
 }) {
   const t = useTranslations('simulado.taking');
   const [isFinishing, setIsFinishing] = useState(false);
@@ -166,6 +174,14 @@ export function SimuladoTaking({
             <MatchingInput
               pairs={question.matchingPairs}
               onChange={(value) => onAnswerChange(question.id, value)}
+            />
+          )}
+
+          {hintsEnabled && (
+            <QuestionHints
+              hints={question.hints}
+              used={hintsUsedFor(hintsUsed, question.id)}
+              onReveal={(level) => onRevealHint(question.id, level)}
             />
           )}
         </div>

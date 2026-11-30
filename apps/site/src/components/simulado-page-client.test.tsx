@@ -94,6 +94,51 @@ describe('SimuladoPageClient', () => {
     expect(screen.getByText('É 2.')).toBeInTheDocument();
   });
 
+  it('counts each hint level opened during the simulado and shows the totals in the results', async () => {
+    const user = userEvent.setup();
+    const questionWithHints: ExportedQuestion = {
+      ...fixtureQuestions[0],
+      hints: [
+        { level: 1, html: '<p>texto leve</p>' },
+        { level: 2, html: '<p>texto moderado</p>' },
+        { level: 3, html: '<p>texto forte</p>' },
+      ],
+    };
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: () => Promise.resolve([questionWithHints]) }));
+
+    render(
+      <NextIntlClientProvider locale="pt-BR" messages={ptBR}>
+        <SimuladoPageClient subjects={fixtureSubjects} tagTreesBySubject={fixtureTagTreesBySubject} locale="pt-BR" />
+      </NextIntlClientProvider>,
+    );
+
+    await user.click(screen.getByRole('checkbox', { name: 'Habilitar dicas' }));
+    await user.click(screen.getByRole('button', { name: 'Gerar simulado' }));
+
+    await user.click(await screen.findByRole('button', { name: 'Dica leve' }));
+    expect(screen.getByText('texto leve')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Dica forte' }));
+    await user.click(screen.getByRole('button', { name: 'Finalizar simulado' }));
+
+    expect(await screen.findByText('Dicas usadas: leve 1, moderada 0, forte 1')).toBeInTheDocument();
+  });
+
+  it('warns how many of the selected questions have hints when hints are enabled', async () => {
+    const user = userEvent.setup();
+
+    render(
+      <NextIntlClientProvider locale="pt-BR" messages={ptBR}>
+        <SimuladoPageClient subjects={fixtureSubjects} tagTreesBySubject={fixtureTagTreesBySubject} locale="pt-BR" />
+      </NextIntlClientProvider>,
+    );
+
+    await user.click(screen.getByRole('checkbox', { name: 'Habilitar dicas' }));
+    await user.click(screen.getByRole('button', { name: 'Gerar simulado' }));
+
+    expect(await screen.findByText(/Dicas ativadas: 0 de 1 questões deste simulado têm dicas\./)).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Dica leve' })).not.toBeInTheDocument();
+  });
+
   it('stays on the setup screen and shows a message when the selection is empty', async () => {
     const user = userEvent.setup();
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: () => Promise.resolve([]) }));

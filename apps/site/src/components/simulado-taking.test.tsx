@@ -417,3 +417,55 @@ describe('SimuladoTaking with code questions', () => {
     expect(await screen.findByLabelText('Seu código')).toBeInTheDocument();
   });
 });
+
+describe('SimuladoTaking hints', () => {
+  const withHints: ExportedQuestion[] = [
+    {
+      ...fixtureQuestions[0],
+      hints: [
+        { level: 1, html: '<p>texto leve</p>' },
+        { level: 2, html: '<p>texto moderado</p>' },
+        { level: 3, html: '<p>texto forte</p>' },
+      ],
+    },
+    fixtureQuestions[1],
+  ];
+
+  function renderTaking(props: Partial<React.ComponentProps<typeof SimuladoTaking>>) {
+    return render(
+      <NextIntlClientProvider locale="pt-BR" messages={ptBR}>
+        <SimuladoTaking
+          questions={withHints}
+          answers={{}}
+          onAnswerChange={() => {}}
+          onFinish={() => {}}
+          {...props}
+        />
+      </NextIntlClientProvider>,
+    );
+  }
+
+  it('shows no hint buttons when hints are not enabled', () => {
+    renderTaking({});
+
+    expect(screen.queryByRole('button', { name: 'Dica leve' })).not.toBeInTheDocument();
+  });
+
+  it('shows the three buttons only on questions that have hints and reports a reveal with the question id', async () => {
+    const user = userEvent.setup();
+    const onRevealHint = vi.fn();
+    renderTaking({ hintsEnabled: true, hintsUsed: {}, onRevealHint });
+
+    expect(screen.getAllByRole('button', { name: 'Dica leve' })).toHaveLength(1);
+    await user.click(screen.getByRole('button', { name: 'Dica moderada' }));
+
+    expect(onRevealHint).toHaveBeenCalledExactlyOnceWith(1, 2);
+  });
+
+  it('shows the text of the hints already used', () => {
+    renderTaking({ hintsEnabled: true, hintsUsed: { '1': [1] }, onRevealHint: () => {} });
+
+    expect(screen.getByText('texto leve')).toBeInTheDocument();
+    expect(screen.queryByText('texto moderado')).not.toBeInTheDocument();
+  });
+});

@@ -12,6 +12,9 @@ const KNOWN_ICONS: Record<string, IconName> = {
   estatistica: 'bar-chart',
   trigonometria: 'pi',
   mecanica: 'orbit',
+  fluidos: 'layers',
+  'quimica-nuclear': 'atom',
+  'quimica-inorganica': 'flask',
   limites: 'line-chart',
 };
 

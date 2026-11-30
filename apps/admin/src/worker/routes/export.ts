@@ -8,6 +8,9 @@ import {
   lessonBlockTranslations,
   lessonTranslations,
   questionAcceptedAnswers,
+  questionHints,
+  questionHintTranslations,
+  questionLessons,
   questionMatchingPairs,
   questionMatchingPairTranslations,
   questionOptions,
@@ -58,5 +61,8 @@ exportRoutes.get('/', async (c) => {
     questionAcceptedAnswers: await db.select().from(questionAcceptedAnswers).all(),
     questionMatchingPairs: await db.select().from(questionMatchingPairs).all(),
     questionMatchingPairTranslations: await db.select().from(questionMatchingPairTranslations).all(),
+    questionHints: await db.select().from(questionHints).all(),
+    questionHintTranslations: await db.select().from(questionHintTranslations).all(),
+    questionLessons: await db.select().from(questionLessons).all(),
   });
 });

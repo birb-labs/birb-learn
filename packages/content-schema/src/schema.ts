@@ -1,5 +1,7 @@
+import { sql } from 'drizzle-orm';
 import {
   type AnySQLiteColumn,
+  check,
   integer,
   primaryKey,
   sqliteTable,
@@ -329,4 +331,48 @@ export const questionMatchingPairTranslations = sqliteTable(
     rightMdx: text('right_mdx').notNull(),
   },
   (table) => [unique().on(table.pairId, table.locale)],
+);
+
+export const questionLessons = sqliteTable(
+  'question_lessons',
+  {
+    questionId: integer('question_id')
+      .notNull()
+      .references(() => questions.id),
+    lessonId: integer('lesson_id')
+      .notNull()
+      .references(() => lessons.id),
+  },
+  (table) => [primaryKey({ columns: [table.questionId, table.lessonId] })],
+);
+
+export const HINT_LEVELS = [1, 2, 3] as const;
+export type HintLevel = (typeof HINT_LEVELS)[number];
+
+export const questionHints = sqliteTable(
+  'question_hints',
+  {
+    id: integer('id').primaryKey({ autoIncrement: true }),
+    questionId: integer('question_id')
+      .notNull()
+      .references(() => questions.id),
+    level: integer('level').notNull(),
+  },
+  (table) => [
+    unique().on(table.questionId, table.level),
+    check('question_hints_level_range', sql`${table.level} between 1 and 3`),
+  ],
+);
+
+export const questionHintTranslations = sqliteTable(
+  'question_hint_translations',
+  {
+    id: integer('id').primaryKey({ autoIncrement: true }),
+    hintId: integer('hint_id')
+      .notNull()
+      .references(() => questionHints.id),
+    locale: text('locale', { enum: LOCALES }).notNull(),
+    textMdx: text('text_mdx').notNull(),
+  },
+  (table) => [unique().on(table.hintId, table.locale)],
 );

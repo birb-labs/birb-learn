@@ -6,6 +6,9 @@ import {
   lessonBlockTranslations,
   lessonTranslations,
   questionAcceptedAnswers,
+  questionHints,
+  questionHintTranslations,
+  questionLessons,
   questionMatchingPairs,
   questionMatchingPairTranslations,
   questionOptions,
@@ -47,6 +50,10 @@ interface AdminExport {
   questionAcceptedAnswers: (typeof questionAcceptedAnswers.$inferSelect)[];
   questionMatchingPairs: (typeof questionMatchingPairs.$inferSelect)[];
   questionMatchingPairTranslations: (typeof questionMatchingPairTranslations.$inferSelect)[];
+  // Absent when the admin that produced the export predates hints and lesson links.
+  questionHints?: (typeof questionHints.$inferSelect)[];
+  questionHintTranslations?: (typeof questionHintTranslations.$inferSelect)[];
+  questionLessons?: (typeof questionLessons.$inferSelect)[];
 }
 
 async function main() {
@@ -104,6 +111,12 @@ async function main() {
   if (data.questionMatchingPairTranslations.length > 0) {
     db.insert(questionMatchingPairTranslations).values(data.questionMatchingPairTranslations).run();
   }
+  const hintRows = data.questionHints ?? [];
+  const hintTranslationRows = data.questionHintTranslations ?? [];
+  const lessonLinkRows = data.questionLessons ?? [];
+  if (hintRows.length > 0) db.insert(questionHints).values(hintRows).run();
+  if (hintTranslationRows.length > 0) db.insert(questionHintTranslations).values(hintTranslationRows).run();
+  if (lessonLinkRows.length > 0) db.insert(questionLessons).values(lessonLinkRows).run();
 
   console.log(
     `Hydrated from admin: ${data.disciplines.length} disciplines, ${data.subjects.length} subjects, ${data.lessons.length} lessons, ${data.questions.length} questions.`,
