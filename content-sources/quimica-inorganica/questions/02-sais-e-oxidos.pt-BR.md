@@ -7,7 +7,7 @@ Na reação de neutralização entre o ácido clorídrico e o hidróxido de sód
 - [ ] $\text{Na}_2\text{O}$
 ---hints---
 - Na neutralização, o cátion do sal vem da base e o ânion vem do ácido.
-- O cátion da base é o $\text{Na}^+$, e o ânion do ácido é o $\text{Cl}^-$.
+- Identifique o cátion da base e o ânion do ácido da reação.
 - Junte os dois íons em proporção que dê carga total zero.
 ---resolution---
 $$\text{HCl} + \text{NaOH} \to \text{NaCl} + \text{H}_2\text{O}$$
@@ -72,7 +72,7 @@ O $\text{NaHCO}_3$ contém hidrogênio ionizável (vem do ácido carbônico, $\t
 Verdadeiro ou falso: o cloreto de prata ($\text{AgCl}$) é praticamente insolúvel em água.
 ---hints---
 - Cloretos são, em geral, solúveis, mas há exceções.
-- As exceções para os cloretos são os de $\text{Ag}^+$, $\text{Pb}^{2+}$ e $\text{Hg}_2^{2+}$.
+- Procure a lista de exceções às regras de solubilidade dos cloretos.
 - O cloreto de prata se forma como precipitado branco quando $\text{Ag}^+$ encontra $\text{Cl}^-$.
 ---resolution---
 Cloretos são solúveis, **exceto** os de prata, chumbo(II) e mercúrio(I). O $\text{AgCl}$ é insolúvel e forma um precipitado branco.
@@ -121,7 +121,7 @@ Entre os sais abaixo, qual é **solúvel** em água?
 - [ ] $\text{CaCO}_3$
 ---hints---
 - Use as regras de solubilidade: nitratos e sais de metais alcalinos têm um comportamento particular.
-- O sulfato de bário, o cloreto de prata e o carbonato de cálcio estão entre as exceções.
+- Verifique, sal por sal, quais aparecem como exceção nas regras de solubilidade.
 - Um dos sais é um nitrato de metal alcalino.
 ---resolution---
 O $\text{KNO}_3$ é nitrato (todos os nitratos são solúveis) e sal de metal alcalino: **solúvel**. O $\text{BaSO}_4$ (sulfato de bário), o $\text{AgCl}$ (cloreto de prata) e o $\text{CaCO}_3$ (carbonato de cálcio) são insolúveis.
@@ -172,7 +172,7 @@ O trióxido de enxofre ($\text{SO}_3$) reage com a água e forma o ácido sulfú
 - [ ] peróxido.
 ---hints---
 - O que o óxido forma ao reagir com a água?
-- Se forma um ácido, o óxido tem comportamento ácido.
+- O comportamento do óxido é definido pela substância que ele forma ao reagir com a água.
 - Óxidos de ametais, como o enxofre, costumam ser desse tipo.
 ---resolution---
 $$\text{SO}_3 + \text{H}_2\text{O} \to \text{H}_2\text{SO}_4$$
@@ -209,7 +209,7 @@ Qual dos óxidos abaixo é classificado como **neutro**, isto é, não reage com
 - [ ] $\text{Al}_2\text{O}_3$
 ---hints---
 - Os óxidos neutros são poucos e precisam ser memorizados.
-- Os mais comuns são $\text{CO}$, $\text{NO}$ e $\text{N}_2\text{O}$.
+- Há apenas poucos óxidos neutros comuns, todos de nitrogênio ou de carbono.
 - O $\text{CaO}$ é básico, o $\text{SO}_3$ é ácido e o $\text{Al}_2\text{O}_3$ é anfótero.
 ---resolution---
 Os óxidos neutros mais importantes são o $\text{CO}$, o $\text{NO}$ e o $\text{N}_2\text{O}$. O $\text{CaO}$ é básico, o $\text{SO}_3$ é ácido e o $\text{Al}_2\text{O}_3$ é anfótero.

@@ -102,7 +102,7 @@ Uma partícula alfa ($\alpha$) é, na verdade, um:
 - [ ] nêutron isolado.
 ---hints---
 - A partícula alfa tem carga positiva e é relativamente pesada.
-- Sua massa é de $4\ \text{u}$ e sua carga é $+2$.
+- Compare a massa e a carga dela com as de um núcleo leve que você conheça.
 - Que núcleo tem $2$ prótons e $2$ nêutrons?
 ---resolution---
 A partícula alfa é formada por $2$ prótons e $2$ nêutrons, ou seja, é um núcleo de hélio, $^{4}_{2}\text{He}$: carga $+2$ e massa $4\ \text{u}$.
@@ -176,7 +176,7 @@ A radiação gama é uma onda eletromagnética (como a luz, mas de energia muito
 :::question rad-12 numeric medium rad-descoberta-emissoes answer=4 lessons=emissoes-alfa-beta-gama
 Qual é a massa, em unidades de massa atômica ($\text{u}$), de uma partícula alfa?
 ---hints---
-- A partícula alfa é um núcleo de hélio-4.
+- Pense em quantos prótons e nêutrons a partícula alfa carrega.
 - A massa dos prótons e nêutrons é de aproximadamente $1\ \text{u}$ cada.
 - Some os nucleons: $2$ prótons e $2$ nêutrons.
 ---resolution---

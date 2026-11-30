@@ -509,7 +509,7 @@ function buildQuestionTranslationSql(questions: Question[], locales: Locale[], o
   }
 }
 
-function buildQuestionSql(structure: Structure, questions: Question[], out: string[], rollback: string[]) {
+function buildQuestionSql(pack: string, structure: Structure, questions: Question[], out: string[], rollback: string[]) {
   for (const tag of structure.tags) {
     out.push(
       `INSERT INTO tags (slug, parent_tag_id, subject_id) VALUES (${q(tag.slug)}, ${tag.parent ? sel('tags', tag.parent) : 'NULL'}, ${sel('subjects', tag.subject ?? structure.subject)});`,
@@ -522,7 +522,7 @@ function buildQuestionSql(structure: Structure, questions: Question[], out: stri
   for (const question of questions) {
     out.push(`-- ${question.id}`);
     out.push(
-      `INSERT INTO questions (type, difficulty, correct_answer, answer_format) VALUES (${q(question.type)}, ${q(question.difficulty)}, ${q(question.correctAnswer)}, ${q(question.answerFormat)});`,
+      `INSERT INTO questions (type, difficulty, correct_answer, answer_format, key) VALUES (${q(question.type)}, ${q(question.difficulty)}, ${q(question.correctAnswer)}, ${q(question.answerFormat)}, ${q(`${pack}:${question.id}`)});`,
     );
     for (const locale of activeLocales) {
       const text = question.text[locale]!;
@@ -571,20 +571,20 @@ function buildQuestionSql(structure: Structure, questions: Question[], out: stri
     }
   }
   const ourTags = `(SELECT id FROM tags WHERE slug IN (${structure.tags.map((tag) => q(tag.slug)).join(', ')}))`;
+  // Questions are found by their key, so a question added later by hand with one of the pack's tags is left alone.
+  const ourQuestions = `(SELECT id FROM questions WHERE key LIKE ${q(`${pack}:%`)})`;
   rollback.push(
-    `CREATE TEMP TABLE content_rollback_questions AS SELECT DISTINCT question_id AS id FROM question_tags WHERE tag_id IN ${ourTags};`,
-    `DELETE FROM question_lessons WHERE question_id IN (SELECT id FROM content_rollback_questions);`,
-    `DELETE FROM question_hint_translations WHERE hint_id IN (SELECT id FROM question_hints WHERE question_id IN (SELECT id FROM content_rollback_questions));`,
-    `DELETE FROM question_hints WHERE question_id IN (SELECT id FROM content_rollback_questions);`,
-    `DELETE FROM question_option_translations WHERE option_id IN (SELECT id FROM question_options WHERE question_id IN (SELECT id FROM content_rollback_questions));`,
-    `DELETE FROM question_options WHERE question_id IN (SELECT id FROM content_rollback_questions);`,
-    `DELETE FROM question_matching_pair_translations WHERE pair_id IN (SELECT id FROM question_matching_pairs WHERE question_id IN (SELECT id FROM content_rollback_questions));`,
-    `DELETE FROM question_matching_pairs WHERE question_id IN (SELECT id FROM content_rollback_questions);`,
-    `DELETE FROM question_accepted_answers WHERE question_id IN (SELECT id FROM content_rollback_questions);`,
-    `DELETE FROM question_translations WHERE question_id IN (SELECT id FROM content_rollback_questions);`,
-    `DELETE FROM question_tags WHERE question_id IN (SELECT id FROM content_rollback_questions);`,
-    `DELETE FROM questions WHERE id IN (SELECT id FROM content_rollback_questions);`,
-    `DROP TABLE content_rollback_questions;`,
+    `DELETE FROM question_lessons WHERE question_id IN ${ourQuestions};`,
+    `DELETE FROM question_hint_translations WHERE hint_id IN (SELECT id FROM question_hints WHERE question_id IN ${ourQuestions});`,
+    `DELETE FROM question_hints WHERE question_id IN ${ourQuestions};`,
+    `DELETE FROM question_option_translations WHERE option_id IN (SELECT id FROM question_options WHERE question_id IN ${ourQuestions});`,
+    `DELETE FROM question_options WHERE question_id IN ${ourQuestions};`,
+    `DELETE FROM question_matching_pair_translations WHERE pair_id IN (SELECT id FROM question_matching_pairs WHERE question_id IN ${ourQuestions});`,
+    `DELETE FROM question_matching_pairs WHERE question_id IN ${ourQuestions};`,
+    `DELETE FROM question_accepted_answers WHERE question_id IN ${ourQuestions};`,
+    `DELETE FROM question_translations WHERE question_id IN ${ourQuestions};`,
+    `DELETE FROM question_tags WHERE question_id IN ${ourQuestions};`,
+    `DELETE FROM questions WHERE key LIKE ${q(`${pack}:%`)};`,
     `DELETE FROM tag_translations WHERE tag_id IN ${ourTags};`,
     ...structure.tags
       .filter((tag) => tag.parent)
@@ -653,7 +653,7 @@ export function buildPackSql(dir: string, options: BuildOptions = {}): BuiltPack
       new Set(structure.tags.map((tag) => tag.slug)),
       collectLessonSlugs(path.dirname(dir)),
     );
-    buildQuestionSql(structure, questions, apply, questionRollback);
+    buildQuestionSql(path.basename(path.resolve(dir)), structure, questions, apply, questionRollback);
     questionCount = questions.length;
     summaries = questions.map((question) => ({
       id: question.id,

@@ -60,7 +60,7 @@ describe('_redirects', () => {
     for (const prefix of ['', '/pt-BR', '/en-US', '/es']) {
       for (const slug of physicsLessons) {
         expect(resolve(rules, `${prefix}/content/fisica/fisica/${slug}/`), `${prefix} ${slug}`).toEqual({
-          url: `${prefix}/content/fisica/mecanica/${slug}/`,
+          url: `${prefix || '/pt-BR'}/content/fisica/mecanica/${slug}/`,
           status: 301,
         });
       }
@@ -71,6 +71,10 @@ describe('_redirects', () => {
     for (const url of ['/pt-BR/content/fisica/fisica/', '/pt-BR/content/fisica/fisica']) {
       expect(resolve(rules, url)).toEqual({ url: '/pt-BR/content/fisica/mecanica/', status: 301 });
     }
+  });
+
+  it('sends the old subject page without a locale prefix to the default locale', () => {
+    expect(resolve(rules, '/content/fisica/fisica')).toEqual({ url: '/pt-BR/content/fisica/mecanica/', status: 301 });
   });
 
   it('leaves the other content URLs alone', () => {

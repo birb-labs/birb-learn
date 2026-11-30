@@ -19,8 +19,8 @@ No experimento, a coluna de mercúrio fica em equilíbrio porque a pressão atmo
 Ao nível do mar, a pressão atmosférica equilibra uma coluna de mercúrio de que altura, em centímetros?
 ---hints---
 - É o valor encontrado por Torricelli em 1643.
-- $1\ \text{atm} = 76\ \text{cmHg} = 760\ \text{mmHg}$.
-- Informe o valor em centímetros.
+- A resposta é um valor que costuma ser memorizado em milímetros de mercúrio.
+- Se você lembra o valor em milímetros, converta para centímetros dividindo por $10$.
 ---resolution---
 Ao nível do mar, $p_{atm} = 76\ \text{cmHg}$, ou seja, a pressão atmosférica sustenta $76\ \text{cm}$ de mercúrio.
 

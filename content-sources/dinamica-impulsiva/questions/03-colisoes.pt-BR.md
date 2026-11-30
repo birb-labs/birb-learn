@@ -174,7 +174,7 @@ Em uma colisão inelástica entre dois corpos de um sistema isolado, qual das gr
 - [ ] A energia total, contando todas as formas de energia.
 ---hints---
 - Em uma colisão inelástica, os corpos se deformam, esquentam e fazem barulho.
-- Essas transformações consomem energia cinética. Mas o sistema continua isolado.
+- Pense em para onde vai a energia que deixa de estar no movimento. Mas o sistema continua isolado.
 - Em um sistema isolado, a quantidade de movimento, a massa e a energia total se conservam. Sobra uma grandeza que "vira" calor e deformação.
 ---resolution---
 O sistema é isolado, então a quantidade de movimento total se conserva (e também a massa e a energia total). Mas parte da energia cinética é transformada em calor, som e deformação: **a energia cinética total diminui**.

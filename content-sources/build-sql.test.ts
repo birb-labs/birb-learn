@@ -165,4 +165,48 @@ describe('buildPackSql hints and lesson links', () => {
     expect(db.prepare(`SELECT t.slug FROM sections s JOIN topics t ON t.id = s.topic_id`).get()).toEqual({ slug: 't2' });
     expect(db.prepare(`SELECT s.slug FROM tags g JOIN subjects s ON s.id = g.subject_id`).get()).toEqual({ slug: 's2' });
   });
+
+  it('gives every inserted question a key made of the pack name and the question id', () => {
+    writePack(question('q1', 'numeric easy tg answer=4 lessons=l1', ['a', 'b', 'c']));
+    const db = freshDb();
+
+    db.exec(buildPackSql(packDir, { onlyPtBR: true }).apply.join('\n'));
+
+    expect(db.prepare(`SELECT key FROM questions`).all()).toEqual([{ key: 'pack:q1' }]);
+  });
+
+  it('refuses to apply the same pack twice instead of duplicating its questions', () => {
+    writePack(question('q1', 'numeric easy tg answer=4 lessons=l1', ['a', 'b', 'c']));
+    const db = freshDb();
+    const { apply } = buildPackSql(packDir, { onlyPtBR: true });
+
+    db.exec(apply.join('\n'));
+
+    expect(() => db.exec(apply.join('\n'))).toThrow();
+    expect(count(db, 'questions')).toBe(1);
+  });
+
+  it('rollback never deletes a question an admin added later with one of the pack tags, and stops at the tag it still uses', () => {
+    writePack(question('q1', 'numeric easy tg answer=4 lessons=l1', ['a', 'b', 'c']));
+    const db = freshDb();
+    const { apply, rollback } = buildPackSql(packDir, { onlyPtBR: true });
+    db.exec(apply.join('\n'));
+    db.exec(`
+      INSERT INTO questions (type, difficulty, correct_answer, answer_format) VALUES ('numeric', 'easy', '1', 'text');
+      INSERT INTO question_translations (question_id, locale, prompt_mdx, resolution_mdx) VALUES ((SELECT max(id) FROM questions), 'pt-BR', 'manual', 'manual');
+      INSERT INTO question_tags (question_id, tag_id) VALUES ((SELECT max(id) FROM questions), (SELECT id FROM tags WHERE slug = 'tg'));
+    `);
+
+    expect(() => db.exec(rollback.join('\n'))).toThrow(/FOREIGN KEY/);
+
+    expect(db.prepare(`SELECT key FROM questions`).all()).toEqual([{ key: null }]);
+    expect(count(db, 'question_translations')).toBe(1);
+    expect(count(db, 'question_tags')).toBe(1);
+  });
+
+  it('rollback uses no temporary table, which D1 may not allow', () => {
+    writePack(question('q1', 'numeric easy tg answer=4 lessons=l1', ['a', 'b', 'c']));
+
+    expect(buildPackSql(packDir, { onlyPtBR: true }).rollback.join('\n')).not.toMatch(/TEMP/i);
+  });
 });

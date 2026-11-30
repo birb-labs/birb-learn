@@ -281,7 +281,7 @@ As usinas nucleares brasileiras de Angra dos Reis geram energia elétrica a part
 - [ ] Combustão de carvão mineral.
 ---hints---
 - As usinas nucleares comerciais usam uma reação em cadeia controlada.
-- O combustível é um isótopo do urânio, que captura nêutrons e se divide.
+- O combustível é um isótopo do urânio; pense no que acontece com ele em uma reação em cadeia controlada.
 - A fusão controlada ainda não é viável comercialmente.
 ---resolution---
 As usinas Angra 1 e Angra 2 usam a **fissão** do urânio-235: o núcleo captura um nêutron e se divide, liberando energia na forma de calor, que produz vapor para movimentar turbinas. A fusão controlada ainda não é economicamente viável.

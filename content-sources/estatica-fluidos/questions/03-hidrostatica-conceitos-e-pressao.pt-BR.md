@@ -7,7 +7,7 @@ A massa específica (densidade) da água, no SI, vale aproximadamente:
 - [ ] $100\,000\ \text{kg/m}^3$
 ---hints---
 - Lembre que $1\ \text{g/cm}^3$ é a densidade da água em uma unidade muito usada no dia a dia.
-- A conversão é $1\ \text{g/cm}^3 = 1000\ \text{kg/m}^3$.
+- Descubra a massa de $1\ \text{m}^3$ de água, sabendo que $1\ \text{m}^3$ equivale a mil litros.
 - Um litro de água tem massa de um quilograma, e um litro é $10^{-3}\ \text{m}^3$.
 ---resolution---
 Um litro de água ($10^{-3}\ \text{m}^3$) tem massa de $1\ \text{kg}$, logo $\mu = \dfrac{1}{10^{-3}} = 1000\ \text{kg/m}^3$.

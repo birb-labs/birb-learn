@@ -100,8 +100,8 @@ A reação $\text{N}_2 + 3\,\text{H}_2 \to 2\,\text{NH}_3$ é classificada como:
 - [ ] dupla troca.
 ---hints---
 - Observe quantas substâncias há nos reagentes e quantas há nos produtos.
-- Duas substâncias reagem e formam uma única.
-- Esse padrão é $\text{A} + \text{B} \to \text{AB}$.
+- Compare o número de substâncias de cada lado da seta.
+- Duas substâncias reagem e formam uma única: $\text{A} + \text{B} \to \text{AB}$.
 ---resolution---
 Duas substâncias ($\text{N}_2$ e $\text{H}_2$) se combinam e formam **uma única** ($\text{NH}_3$): é uma reação de **síntese** (adição), mais especificamente uma síntese total, pois os reagentes são substâncias simples.
 
@@ -252,8 +252,8 @@ Uma reação de dupla troca em solução aquosa ocorre quando um dos produtos é
 - [ ] um sal solúvel, desde que todos os íons permaneçam dissolvidos.
 ---hints---
 - A reação ocorre quando algum íon sai da solução ou forma algo que o "retira" do meio.
-- Há três situações clássicas: precipitado, gás e eletrólito fraco.
-- Se todos os íons permanecem dissolvidos, a solução apenas contém uma mistura de íons, sem transformação real.
+- Pense no que impede que todos os íons permaneçam livres na solução.
+- São três situações clássicas: precipitado, gás e eletrólito mais fraco, como a água.
 ---resolution---
 A dupla troca ocorre quando se forma (i) um **precipitado**, (ii) um **gás** ou composto que o libera, ou (iii) um **eletrólito mais fraco**, como a água (neutralização). Se todos os íons continuam dissolvidos, não há reação.
 

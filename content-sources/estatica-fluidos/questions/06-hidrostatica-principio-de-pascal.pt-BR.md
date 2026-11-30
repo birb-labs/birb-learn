@@ -7,7 +7,7 @@ O princípio de Pascal afirma que, em um líquido em equilíbrio:
 - [ ] a pressão atmosférica é nula no interior do líquido.
 ---hints---
 - Pense em como funciona um macaco hidráulico: o que se transmite por dentro do líquido?
-- O enunciado fala de **acréscimo** de pressão e de **transmissão integral**.
+- Pense no que acontece com uma pressão extra aplicada em um ponto do líquido.
 - Uma das outras alternativas descreve o princípio de Arquimedes, e outra, a lei de Stevin.
 ---resolution---
 **Princípio de Pascal:** o acréscimo de pressão exercido em um ponto de um líquido em equilíbrio se transmite integralmente a todos os pontos do líquido e às paredes do recipiente. É a base das prensas e dos freios hidráulicos.

@@ -1,6 +1,6 @@
 /  /pt-BR/  302
-/content/fisica/fisica  /content/fisica/mecanica/  301
-/content/fisica/fisica/*  /content/fisica/mecanica/:splat  301
+/content/fisica/fisica  /pt-BR/content/fisica/mecanica/  301
+/content/fisica/fisica/*  /pt-BR/content/fisica/mecanica/:splat  301
 /pt-BR/content/fisica/fisica  /pt-BR/content/fisica/mecanica/  301
 /pt-BR/content/fisica/fisica/*  /pt-BR/content/fisica/mecanica/:splat  301
 /en-US/content/fisica/fisica  /en-US/content/fisica/mecanica/  301
