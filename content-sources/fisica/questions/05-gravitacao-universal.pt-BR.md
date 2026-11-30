@@ -5,6 +5,10 @@ Dois corpos se atraem gravitacionalmente com uma força $F$. Se a distância ent
 - [ ] $F/2$
 - [x] $F/4$
 - [ ] $F/8$
+---hints---
+- Compare a força nova com a original, em função da distância.
+- A força gravitacional é inversamente proporcional ao quadrado da distância.
+- Troque $d$ por $2d$ na fórmula e veja por qual fator a força fica multiplicada.
 ---resolution---
 A força gravitacional é inversamente proporcional ao **quadrado** da distância:
 
@@ -20,6 +24,10 @@ Dois corpos se atraem com uma força $F$. Se a massa de **cada um** deles dobrar
 - [ ] $2F$
 - [x] $4F$
 - [ ] $8F$
+---hints---
+- Veja como a força depende de cada massa.
+- A força é proporcional ao produto das duas massas: $F = \dfrac{G M m}{d^2}$.
+- Troque $M$ por $2M$ e $m$ por $2m$ e veja por qual fator o produto fica multiplicado.
 ---resolution---
 A força é proporcional ao **produto** das massas:
 
@@ -30,12 +38,20 @@ $$F' = \frac{G\,(2M)(2m)}{d^2} = 4\,\frac{G M m}{d^2} = 4F$$
 
 :::question gu-03 true_false easy gravitacao-universal answer=false
 A força com que a Terra atrai a Lua é maior que a força com que a Lua atrai a Terra, porque a Terra tem massa maior.
+---hints---
+- Pense na 3ª lei de Newton aplicada às duas forças de atração.
+- As forças que a Terra e a Lua trocam formam um par de ação e reação.
+- Pares de ação e reação têm a mesma intensidade. Comparar as massas só ajuda a comparar as acelerações.
 ---resolution---
 **Falso.** As duas forças formam um par de **ação e reação** (3ª lei de Newton): têm a **mesma intensidade**, $F = \dfrac{G M m}{d^2}$, e sentidos opostos. O que é diferente são os **efeitos**: a mesma força produz na Terra uma aceleração muito menor do que na Lua, porque $a = F/m$ e a massa da Terra é muito maior.
 :::
 
 :::question gu-04 numeric medium gravitacao-universal answer=4
 Dois corpos se atraem com uma força de $36\ \text{N}$. Se a distância entre eles for **triplicada**, qual será a nova força, em newtons?
+---hints---
+- A força varia com o inverso do quadrado da distância.
+- Se a distância é multiplicada por $3$, a força é dividida por $3^2$.
+- Divida $36$ pelo quadrado do fator da distância.
 ---resolution---
 $$F' = \frac{F}{3^2} = \frac{36}{9} = 4\ \text{N}$$
 
@@ -49,6 +65,10 @@ O valor aproximado da constante da gravitação universal $G$, no SI, é:
 - [x] $6{,}67 \times 10^{-11}\ \text{N}\cdot\text{m}^2/\text{kg}^2$
 - [ ] $6{,}67 \times 10^{11}\ \text{N}\cdot\text{m}^2/\text{kg}^2$
 - [ ] $3{,}0 \times 10^{8}\ \text{m/s}$
+---hints---
+- A constante da gravitação universal é um número muito pequeno em unidades do SI.
+- Ela aparece na lei de Newton: $F = \dfrac{G M m}{d^2}$.
+- Procure a ordem de grandeza: um número com potência de dez negativa e grande módulo, com unidades $\text{N}\cdot\text{m}^2/\text{kg}^2$.
 ---resolution---
 $G \approx 6{,}67 \times 10^{-11}\ \text{N}\cdot\text{m}^2/\text{kg}^2$. Um valor muito pequeno, e por isso a atração gravitacional entre objetos do dia a dia é imperceptível.
 
@@ -60,6 +80,10 @@ $G \approx 6{,}67 \times 10^{-11}\ \text{N}\cdot\text{m}^2/\text{kg}^2$. Um valo
 
 :::question gu-06 numeric medium gravitacao-universal answer=40
 Dois corpos se atraem com uma força de $5\ \text{N}$. A massa de um deles dobra e a distância entre eles cai para a metade. Qual é a nova força, em newtons?
+---hints---
+- Há duas mudanças ao mesmo tempo: na massa e na distância. Considere o efeito de cada uma.
+- A massa dobrada multiplica a força por um fator; a distância reduzida à metade multiplica por outro, pelo quadrado do inverso.
+- Multiplique os dois fatores para achar o fator total e aplique a $5\ \text{N}$.
 ---resolution---
 $$F' = \frac{G\,(2M)\,m}{(d/2)^2} = \frac{2\,G M m}{d^2/4} = 8\,\frac{G M m}{d^2} = 8F$$
 
@@ -75,6 +99,10 @@ A massa da Terra é cerca de 81 vezes a massa da Lua. Seja $D$ a distância entr
 - [ ] $D/9$
 - [x] $0{,}9\,D$
 - [ ] $D/81$
+---hints---
+- Onde a força resultante é nula, as atrações da Terra e da Lua têm a mesma intensidade.
+- Chame de $x$ a distância ao centro da Terra e escreva a igualdade das duas forças.
+- Extraia a raiz quadrada dos dois lados: aparece uma relação simples entre $x$ e $D - x$.
 ---resolution---
 Seja $x$ a distância ao centro da Terra. As atrações da Terra e da Lua devem ter a mesma intensidade:
 
@@ -91,6 +119,10 @@ O ponto fica mais perto da Lua, que tem menos massa.
 
 :::question gu-08 true_false medium gravitacao-universal answer=true
 A constante $G$ tem o mesmo valor em qualquer lugar do Universo, enquanto a aceleração da gravidade $g$ depende do lugar onde é medida.
+---hints---
+- Distinga a constante $G$ da aceleração da gravidade $g$.
+- Uma é universal; a outra depende da massa e do raio do astro: $g = \dfrac{G M}{R^2}$.
+- Pergunte-se qual das duas grandezas muda de um planeta para outro.
 ---resolution---
 **Verdadeiro.** $G \approx 6{,}67 \times 10^{-11}\ \text{N}\cdot\text{m}^2/\text{kg}^2$ é uma **constante universal**. Já $g = \dfrac{G M}{R^2}$ depende da massa e do raio do astro (e da altitude): vale cerca de $9{,}8\ \text{m/s}^2$ na Terra, $1{,}6\ \text{m/s}^2$ na Lua e $3{,}7\ \text{m/s}^2$ em Marte.
 :::
@@ -102,6 +134,10 @@ A lei da gravitação universal foi publicada por:
 - [ ] Galileu Galilei, em 1638.
 - [x] Isaac Newton, em 1687.
 - [ ] Henry Cavendish, em 1798.
+---hints---
+- Pense no século em que a lei foi publicada e no livro em que apareceu.
+- A obra é os Principia, de um físico inglês, que também formulou as três leis do movimento.
+- Kepler tratou das órbitas dos planetas e Cavendish mediu a constante: o autor da lei foi outro.
 ---resolution---
 Isaac Newton publicou a lei da gravitação universal nos *Philosophiæ Naturalis Principia Mathematica*, em **1687**.
 
@@ -113,6 +149,10 @@ Isaac Newton publicou a lei da gravitação universal nos *Philosophiæ Naturali
 
 :::question gu-10 numeric hard gravitacao-universal answer=500
 Um satélite pesa $2\,000\ \text{N}$ na superfície da Terra. Qual é a intensidade da força gravitacional da Terra sobre ele, em newtons, quando está a uma **altitude** igual ao raio da Terra?
+---hints---
+- A força gravitacional depende da distância ao centro da Terra, não da altitude em si.
+- A uma altitude igual ao raio $R$, a distância ao centro vale $2R$.
+- Se a distância dobra, por qual fator a força é dividida? Aplique ao peso de $2000\ \text{N}$.
 ---resolution---
 A uma altitude igual ao raio $R$, a distância ao **centro** da Terra passa de $R$ para $2R$, ou seja, **dobra**. Como a força é inversamente proporcional ao quadrado da distância:
 
@@ -130,6 +170,10 @@ Para um satélite em órbita circular de raio $r$ em torno de um planeta de mass
 - [ ] o satélite de $100\ \text{kg}$ tem velocidade 10 vezes maior.
 - [x] os dois têm a mesma velocidade.
 - [ ] o satélite mais pesado cai lentamente para órbitas mais baixas.
+---hints---
+- Em órbita circular, a força gravitacional faz o papel da força centrípeta.
+- Iguale $\dfrac{G M m}{r^2}$ a $\dfrac{m v^2}{r}$ e veja o que acontece com a massa do satélite.
+- Se $m$ se cancela, a velocidade depende de outras grandezas. Quais aparecem na fórmula dada?
 ---resolution---
 Igualando a força gravitacional à resultante centrípeta:
 
@@ -147,6 +191,10 @@ Sobre a experiência de Henry Cavendish, marque **todas** as afirmações corret
 - [x] Foi realizada em 1798.
 - [x] Permitiu determinar a densidade média da Terra, o que equivale a determinar a constante $G$.
 - [ ] Foi feita com um telescópio, observando a órbita da Lua.
+---hints---
+- Lembre do que Cavendish mediu e do instrumento que usou.
+- O experimento foi feito no fim do século XVIII e permitiu calcular a constante $G$.
+- Com $G$ conhecida, a gravidade na superfície dá a massa da Terra e, daí, a densidade média do planeta.
 ---resolution---
 - **Balança de torção:** correta. A balança havia sido projetada por John Michell, e Cavendish a usou para medir a minúscula atração entre esferas de chumbo.
 - **1798:** correta.

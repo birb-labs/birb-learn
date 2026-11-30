@@ -5,6 +5,10 @@ Two bodies attract each other gravitationally with a force $F$. If the distance 
 - $F/2$
 - $F/4$
 - $F/8$
+---hints---
+- Compare the new force with the original one in terms of the distance.
+- The gravitational force is inversely proportional to the square of the distance.
+- Replace $d$ by $2d$ in the formula and see what factor the force gets multiplied by.
 ---resolution---
 The gravitational force is inversely proportional to the **square** of the distance:
 
@@ -20,6 +24,10 @@ Two bodies attract each other with a force $F$. If the mass of **each** of them 
 - $2F$
 - $4F$
 - $8F$
+---hints---
+- See how the force depends on each mass.
+- The force is proportional to the product of the two masses: $F = \dfrac{G M m}{d^2}$.
+- Replace $M$ by $2M$ and $m$ by $2m$ and see what factor the product gets multiplied by.
 ---resolution---
 The force is proportional to the **product** of the masses:
 
@@ -30,12 +38,20 @@ $$F' = \frac{G\,(2M)(2m)}{d^2} = 4\,\frac{G M m}{d^2} = 4F$$
 
 :::question gu-03
 The force with which the Earth attracts the Moon is greater than the force with which the Moon attracts the Earth, because the Earth has more mass.
+---hints---
+- Think about Newton's third law applied to the two attraction forces.
+- The forces that the Earth and the Moon exchange form an action-reaction pair.
+- Action-reaction pairs have the same magnitude. Comparing the masses only helps to compare the accelerations.
 ---resolution---
 **False.** The two forces form an **action–reaction** pair (Newton's 3rd law): they have the **same magnitude**, $F = \dfrac{G M m}{d^2}$, and opposite directions. What differs are the **effects**: the same force produces a much smaller acceleration on the Earth than on the Moon, because $a = F/m$ and the Earth's mass is much larger.
 :::
 
 :::question gu-04
 Two bodies attract each other with a force of $36\ \text{N}$. If the distance between them is **tripled**, what will the new force be, in newtons?
+---hints---
+- The force varies with the inverse square of the distance.
+- If the distance is multiplied by $3$, the force is divided by $3^2$.
+- Divide $36$ by the square of the distance factor.
 ---resolution---
 $$F' = \frac{F}{3^2} = \frac{36}{9} = 4\ \text{N}$$
 
@@ -49,6 +65,10 @@ The approximate value of the universal gravitational constant $G$, in SI units, 
 - $6.67 \times 10^{-11}\ \text{N}\cdot\text{m}^2/\text{kg}^2$
 - $6.67 \times 10^{11}\ \text{N}\cdot\text{m}^2/\text{kg}^2$
 - $3.0 \times 10^{8}\ \text{m/s}$
+---hints---
+- The universal gravitation constant is a very small number in SI units.
+- It appears in Newton's law: $F = \dfrac{G M m}{d^2}$.
+- Look for the order of magnitude: a number with a negative power of ten of large magnitude, with units $\text{N}\cdot\text{m}^2/\text{kg}^2$.
 ---resolution---
 $G \approx 6.67 \times 10^{-11}\ \text{N}\cdot\text{m}^2/\text{kg}^2$. A very small value, which is why the gravitational attraction between everyday objects is imperceptible.
 
@@ -60,6 +80,10 @@ $G \approx 6.67 \times 10^{-11}\ \text{N}\cdot\text{m}^2/\text{kg}^2$. A very sm
 
 :::question gu-06
 Two bodies attract each other with a force of $5\ \text{N}$. The mass of one of them doubles and the distance between them is halved. What is the new force, in newtons?
+---hints---
+- There are two changes at once: in the mass and in the distance. Consider the effect of each.
+- The doubled mass multiplies the force by one factor; the halved distance multiplies it by another, through the inverse square.
+- Multiply the two factors to get the total factor and apply it to $5\ \text{N}$.
 ---resolution---
 $$F' = \frac{G\,(2M)\,m}{(d/2)^2} = \frac{2\,G M m}{d^2/4} = 8\,\frac{G M m}{d^2} = 8F$$
 
@@ -75,6 +99,10 @@ The Earth's mass is about 81 times the Moon's mass. Let $D$ be the distance betw
 - $D/9$
 - $0.9\,D$
 - $D/81$
+---hints---
+- Where the net force is zero, the attractions of the Earth and the Moon have the same magnitude.
+- Call $x$ the distance to the Earth's center and write the equality of the two forces.
+- Take the square root of both sides: a simple relation between $x$ and $D - x$ appears.
 ---resolution---
 Let $x$ be the distance from the Earth's center. The attractions of the Earth and the Moon must have the same magnitude:
 
@@ -91,6 +119,10 @@ The point is closer to the Moon, which has less mass.
 
 :::question gu-08
 The constant $G$ has the same value anywhere in the Universe, while the acceleration due to gravity $g$ depends on where it is measured.
+---hints---
+- Distinguish the constant $G$ from the gravitational acceleration $g$.
+- One is universal; the other depends on the body's mass and radius: $g = \dfrac{G M}{R^2}$.
+- Ask yourself which of the two quantities changes from one planet to another.
 ---resolution---
 **True.** $G \approx 6.67 \times 10^{-11}\ \text{N}\cdot\text{m}^2/\text{kg}^2$ is a **universal constant**. On the other hand, $g = \dfrac{G M}{R^2}$ depends on the mass and radius of the celestial body (and on altitude): it is about $9.8\ \text{m/s}^2$ on Earth, $1.6\ \text{m/s}^2$ on the Moon and $3.7\ \text{m/s}^2$ on Mars.
 :::
@@ -102,6 +134,10 @@ The law of universal gravitation was published by:
 - Galileo Galilei, in 1638.
 - Isaac Newton, in 1687.
 - Henry Cavendish, in 1798.
+---hints---
+- Think about the century in which the law was published and the book in which it appeared.
+- The work is the Principia, by an English physicist who also formulated the three laws of motion.
+- Kepler dealt with the planets' orbits and Cavendish measured the constant: the law's author was someone else.
 ---resolution---
 Isaac Newton published the law of universal gravitation in the *Philosophiæ Naturalis Principia Mathematica*, in **1687**.
 
@@ -113,6 +149,10 @@ Isaac Newton published the law of universal gravitation in the *Philosophiæ Nat
 
 :::question gu-10
 A satellite weighs $2\,000\ \text{N}$ on the Earth's surface. What is the magnitude of the Earth's gravitational force on it, in newtons, when it is at an **altitude** equal to the Earth's radius?
+---hints---
+- The gravitational force depends on the distance to the Earth's center, not on the altitude itself.
+- At an altitude equal to the radius $R$, the distance to the center is $2R$.
+- If the distance doubles, what factor is the force divided by? Apply it to the weight of $2000\ \text{N}$.
 ---resolution---
 At an altitude equal to the radius $R$, the distance to the Earth's **center** goes from $R$ to $2R$, that is, it **doubles**. Since the force is inversely proportional to the square of the distance:
 
@@ -130,6 +170,10 @@ For a satellite in a circular orbit of radius $r$ around a planet of mass $M$, t
 - the $100\ \text{kg}$ satellite is 10 times faster.
 - both have the same speed.
 - the heavier satellite slowly falls to lower orbits.
+---hints---
+- In a circular orbit, gravitational force plays the role of the centripetal force.
+- Set $\dfrac{G M m}{r^2}$ equal to $\dfrac{m v^2}{r}$ and see what happens to the satellite's mass.
+- If $m$ cancels, the speed depends on other quantities. Which ones appear in the given formula?
 ---resolution---
 Setting the gravitational force equal to the centripetal net force:
 
@@ -147,6 +191,10 @@ About Henry Cavendish's experiment, select **all** the correct statements.
 - It was carried out in 1798.
 - It made it possible to determine the Earth's mean density, which is equivalent to determining the constant $G$.
 - It was done with a telescope, by observing the Moon's orbit.
+---hints---
+- Recall what Cavendish measured and the instrument he used.
+- The experiment was done at the end of the 18th century and allowed the constant $G$ to be computed.
+- With $G$ known, the surface gravity gives the Earth's mass and, from it, the planet's mean density.
 ---resolution---
 - **Torsion balance:** correct. The balance had been designed by John Michell, and Cavendish used it to measure the tiny attraction between lead spheres.
 - **1798:** correct.

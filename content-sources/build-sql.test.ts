@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import Database from 'better-sqlite3';
 import { drizzle } from 'drizzle-orm/better-sqlite3';
 import { migrate } from 'drizzle-orm/better-sqlite3/migrator';
-import { buildPackSql } from './build-sql';
+import { buildHintsSql, buildPackSql } from './build-sql';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const NAMES = { 'pt-BR': 'Nome', 'en-US': 'Name', es: 'Nombre' };
@@ -111,9 +111,9 @@ describe('buildPackSql hints and lesson links', () => {
     expect(() => buildPackSql(packDir, { onlyPtBR: true, questions: true, lessons: false })).not.toThrow();
   });
 
-  it('fails when hints are given without lessons, and when lessons are given without hints', () => {
+  it('accepts hints without lessons, and fails when lessons are given without hints', () => {
     writePack(question('q1', 'numeric easy tg answer=4', ['a', 'b', 'c']));
-    expect(() => buildPackSql(packDir, { onlyPtBR: true })).toThrow(/q1.*lessons=/s);
+    expect(() => buildPackSql(packDir, { onlyPtBR: true })).not.toThrow();
 
     writePack(question('q1', 'numeric easy tg answer=4 lessons=l1', null));
     expect(() => buildPackSql(packDir, { onlyPtBR: true })).toThrow(/q1.*hints/s);
@@ -208,5 +208,74 @@ describe('buildPackSql hints and lesson links', () => {
     writePack(question('q1', 'numeric easy tg answer=4 lessons=l1', ['a', 'b', 'c']));
 
     expect(buildPackSql(packDir, { onlyPtBR: true }).rollback.join('\n')).not.toMatch(/TEMP/i);
+  });
+});
+
+describe('buildHintsSql', () => {
+  const NAMES3 = { 'pt-BR': 'N', 'en-US': 'N', es: 'N' };
+
+  function writeThreeLocales() {
+    write(
+      path.join(packDir, 'structure.json'),
+      JSON.stringify({ subject: 's', topic: 't', sections: [], reorder: [], tags: [{ slug: 'tg', names: NAMES3 }] }),
+    );
+    const body = (word: string) =>
+      `:::question q1 numeric easy tg answer=4\nQuanto ${word}?\n---hints---\n- ${word}1\n- ${word}2\n- ${word}3\n---resolution---\n4\n:::\n`;
+    write(path.join(packDir, 'questions', 'g.pt-BR.md'), body('pt'));
+    write(path.join(packDir, 'questions', 'g.en-US.md'), `:::question q1\nHow much en?\n---hints---\n- en1\n- en2\n- en3\n---resolution---\n4\n:::\n`);
+    write(path.join(packDir, 'questions', 'g.es.md'), `:::question q1\nCuanto es?\n---hints---\n- es1\n- es2\n- es3\n---resolution---\n4\n:::\n`.replace('g.es', 'g.es'));
+  }
+
+  function dbWithOldQuestion() {
+    const db = freshDb();
+    db.exec(`
+      INSERT INTO questions (type, difficulty, correct_answer, answer_format) VALUES ('numeric', 'easy', '4', 'text');
+      INSERT INTO question_translations (question_id, locale, prompt_mdx, resolution_mdx) VALUES (1, 'pt-BR', 'Quanto pt?', '4');
+    `);
+    return db;
+  }
+
+  it('adds the three hints, in every locale, to a question that is already stored and has no key', () => {
+    writeThreeLocales();
+    const db = dbWithOldQuestion();
+
+    db.exec(buildHintsSql(packDir).apply.join('\n'));
+
+    expect(
+      db
+        .prepare(`SELECT h.level, t.locale, t.text_mdx AS text FROM question_hints h JOIN question_hint_translations t ON t.hint_id = h.id ORDER BY h.level, t.locale`)
+        .all(),
+    ).toEqual([
+      { level: 1, locale: 'en-US', text: 'en1' },
+      { level: 1, locale: 'es', text: 'es1' },
+      { level: 1, locale: 'pt-BR', text: 'pt1' },
+      { level: 2, locale: 'en-US', text: 'en2' },
+      { level: 2, locale: 'es', text: 'es2' },
+      { level: 2, locale: 'pt-BR', text: 'pt2' },
+      { level: 3, locale: 'en-US', text: 'en3' },
+      { level: 3, locale: 'es', text: 'es3' },
+      { level: 3, locale: 'pt-BR', text: 'pt3' },
+    ]);
+  });
+
+  it('refuses to add the hints twice and rolls back to a question without hints', () => {
+    writeThreeLocales();
+    const db = dbWithOldQuestion();
+    const { apply, rollback } = buildHintsSql(packDir);
+
+    db.exec(apply.join('\n'));
+    expect(() => db.exec(apply.join('\n'))).toThrow();
+    db.exec(rollback.join('\n'));
+
+    expect(count(db, 'question_hints')).toBe(0);
+    expect(count(db, 'question_hint_translations')).toBe(0);
+    expect(count(db, 'questions')).toBe(1);
+  });
+
+  it('fails the apply when the stored question cannot be found by its pt-BR prompt', () => {
+    writeThreeLocales();
+    const db = freshDb();
+
+    expect(() => db.exec(buildHintsSql(packDir).apply.join('\n'))).toThrow();
   });
 });

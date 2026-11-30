@@ -382,7 +382,6 @@ function validateHintsAndLessons(file: string, line: number, question: Question,
   if (hasHints && text.hints.length !== 3) {
     fail(file, `${where}: needs exactly 3 hints (light, moderate, strong), found ${text.hints.length}`);
   }
-  if (hasHints && !hasLessons) fail(file, `${where}: has hints but no lessons= header token`);
   if (hasLessons && !hasHints) fail(file, `${where}: has lessons= but no ---hints--- section`);
   for (const slug of question.lessons) {
     if (!knownLessons.has(slug)) fail(file, `${where}: lessons= points to unknown lesson "${slug}"`);
@@ -613,6 +612,37 @@ export function collectLessonSlugs(root: string): Set<string> {
   return slugs;
 }
 
+/**
+ * Adds hints (in every locale of the pack) to questions that are already stored and have no key.
+ * Each question is found by its pt-BR prompt, like in the translation-only mode.
+ */
+export function buildHintsSql(dir: string): { apply: string[]; rollback: string[] } {
+  activeLocales = LOCALES;
+  const structure = JSON.parse(fs.readFileSync(path.join(dir, 'structure.json'), 'utf8')) as Structure;
+  const questions = loadQuestions(dir, new Set(structure.tags.map((tag) => tag.slug)), collectLessonSlugs(path.dirname(dir)));
+  const apply: string[] = [];
+  const rollback: string[] = [];
+  for (const question of questions) {
+    const ptHints = question.text['pt-BR']!.hints;
+    if (ptHints.length === 0) continue;
+    const questionId = `(SELECT question_id FROM question_translations WHERE locale = 'pt-BR' AND prompt_mdx = ${q(question.text['pt-BR']!.prompt)})`;
+    apply.push(`-- ${question.id}`);
+    ptHints.forEach((_, index) => {
+      apply.push(`INSERT INTO question_hints (question_id, level) VALUES (${questionId}, ${index + 1});`);
+      for (const locale of LOCALES) {
+        apply.push(
+          `INSERT INTO question_hint_translations (hint_id, locale, text_mdx) VALUES ((SELECT max(id) FROM question_hints), ${q(locale)}, ${q(question.text[locale]!.hints[index])});`,
+        );
+      }
+    });
+    rollback.push(
+      `DELETE FROM question_hint_translations WHERE hint_id IN (SELECT id FROM question_hints WHERE question_id = ${questionId});`,
+      `DELETE FROM question_hints WHERE question_id = ${questionId};`,
+    );
+  }
+  return { apply, rollback };
+}
+
 export interface BuildOptions {
   /** Build pt-BR translations only; the site falls back to pt-BR for the other locales. */
   onlyPtBR?: boolean;
@@ -685,6 +715,22 @@ function main() {
   const structure = JSON.parse(fs.readFileSync(path.join(dir, 'structure.json'), 'utf8')) as Structure;
   const out: string[] = [];
   const rollback: string[] = [];
+  if (flags.includes('--add-hints')) {
+    try {
+      const built = buildHintsSql(dir);
+      fs.mkdirSync(outDir, { recursive: true });
+      fs.writeFileSync(path.join(outDir, 'apply-hints.sql'), built.apply.join('\n') + '\n');
+      fs.writeFileSync(path.join(outDir, 'rollback-hints.sql'), built.rollback.join('\n') + '\n');
+      console.log(`wrote ${built.apply.length} statements to ${path.join(outDir, 'apply-hints.sql')}`);
+    } catch (error) {
+      if (error instanceof SourceError) {
+        console.error(error.message);
+        process.exit(1);
+      }
+      throw error;
+    }
+    return;
+  }
   const addQuestionLocalesFlag = flags.find((flag) => flag.startsWith('--add-question-locales='));
   if (addQuestionLocalesFlag) {
     // Translation-only run for questions inserted earlier with --only-pt-BR.
