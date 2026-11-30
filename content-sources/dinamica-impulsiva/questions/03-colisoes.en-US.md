@@ -158,7 +158,7 @@ In an inelastic collision between two bodies of an isolated system, which of the
 - The total energy, counting all forms of energy.
 ---hints---
 - In an inelastic collision, the bodies deform, heat up and make noise.
-- Those transformations consume kinetic energy. But the system remains isolated.
+- Think about where the energy that leaves the motion goes. But the system remains isolated.
 - In an isolated system, momentum, mass and total energy are conserved. One quantity is left that "turns into" heat and deformation.
 ---resolution---
 The system is isolated, so the total momentum is conserved (and so are the mass and the total energy). But part of the kinetic energy is turned into heat, sound and deformation: **the total kinetic energy decreases**.

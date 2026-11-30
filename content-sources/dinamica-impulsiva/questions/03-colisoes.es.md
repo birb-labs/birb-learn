@@ -158,7 +158,7 @@ En una colisión inelástica entre dos cuerpos de un sistema aislado, ¿cuál de
 - La energía total, contando todas las formas de energía.
 ---hints---
 - En una colisión inelástica, los cuerpos se deforman, se calientan y hacen ruido.
-- Esas transformaciones consumen energía cinética. Pero el sistema sigue aislado.
+- Piensa en adónde va la energía que deja de estar en el movimiento. Pero el sistema sigue aislado.
 - En un sistema aislado se conservan la cantidad de movimiento, la masa y la energía total. Queda una magnitud que "se convierte" en calor y deformación.
 ---resolution---
 El sistema es aislado, así que la cantidad de movimiento total se conserva (y también la masa y la energía total). Pero parte de la energía cinética se transforma en calor, sonido y deformación: **la energía cinética total disminuye**.
