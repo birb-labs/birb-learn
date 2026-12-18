@@ -1,0 +1,14 @@
+DELETE FROM topic_translations WHERE topic_id = (SELECT id FROM topics WHERE slug = 'avancado');
+DELETE FROM topics WHERE slug = 'avancado';
+DELETE FROM topic_translations WHERE topic_id = (SELECT id FROM topics WHERE slug = 'abstracoes');
+DELETE FROM topics WHERE slug = 'abstracoes';
+DELETE FROM topic_translations WHERE topic_id = (SELECT id FROM topics WHERE slug = 'posse-e-memoria');
+DELETE FROM topics WHERE slug = 'posse-e-memoria';
+DELETE FROM topic_translations WHERE topic_id = (SELECT id FROM topics WHERE slug = 'fundamentos');
+DELETE FROM topics WHERE slug = 'fundamentos';
+DELETE FROM topic_translations WHERE topic_id = (SELECT id FROM topics WHERE slug = 'primeiros-passos');
+DELETE FROM topics WHERE slug = 'primeiros-passos';
+DELETE FROM subject_translations WHERE subject_id = (SELECT id FROM subjects WHERE slug = 'rust');
+DELETE FROM subjects WHERE slug = 'rust';
+DELETE FROM discipline_translations WHERE discipline_id = (SELECT id FROM disciplines WHERE slug = 'programacao');
+DELETE FROM disciplines WHERE slug = 'programacao';

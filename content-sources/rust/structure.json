@@ -1,0 +1,285 @@
+{
+  "subject": "rust",
+  "topic": "primeiros-passos",
+  "sections": [
+    {
+      "slug": "rust-ambiente",
+      "order": 1,
+      "topic": "primeiros-passos",
+      "names": {
+        "pt-BR": "Ambiente e primeiro projeto",
+        "en-US": "Setup and first project",
+        "es": "Entorno y primer proyecto"
+      },
+      "lessons": [
+        "o-que-e-rust",
+        "instalando-rust-e-hello-world",
+        "anatomia-de-um-projeto-cargo",
+        "cargo-no-dia-a-dia"
+      ]
+    },
+    {
+      "slug": "rust-variaveis-e-tipos",
+      "order": 1,
+      "topic": "fundamentos",
+      "names": {
+        "pt-BR": "Variáveis, tipos e controle",
+        "en-US": "Variables, types and control flow",
+        "es": "Variables, tipos y control de flujo"
+      },
+      "lessons": [
+        "variaveis-e-mutabilidade",
+        "tipos-escalares",
+        "funcoes-e-expressoes",
+        "controle-de-fluxo"
+      ]
+    },
+    {
+      "slug": "rust-dados-compostos",
+      "order": 2,
+      "topic": "fundamentos",
+      "names": {
+        "pt-BR": "Dados compostos",
+        "en-US": "Compound data",
+        "es": "Datos compuestos"
+      },
+      "lessons": [
+        "tuplas-e-arrays",
+        "structs-e-metodos",
+        "enums-e-match",
+        "option-e-result"
+      ]
+    },
+    {
+      "slug": "rust-colecoes",
+      "order": 3,
+      "topic": "fundamentos",
+      "names": {
+        "pt-BR": "Coleções e texto",
+        "en-US": "Collections and text",
+        "es": "Colecciones y texto"
+      },
+      "lessons": [
+        "vec-e-slices",
+        "strings",
+        "hashmap-e-hashset"
+      ]
+    },
+    {
+      "slug": "rust-organizacao",
+      "order": 4,
+      "topic": "fundamentos",
+      "names": {
+        "pt-BR": "Organização do código",
+        "en-US": "Code organization",
+        "es": "Organización del código"
+      },
+      "lessons": [
+        "modulos-e-visibilidade",
+        "crates-e-dependencias"
+      ]
+    },
+    {
+      "slug": "rust-posse",
+      "order": 1,
+      "topic": "posse-e-memoria",
+      "names": {
+        "pt-BR": "Posse e memória",
+        "en-US": "Ownership and memory",
+        "es": "Propiedad y memoria"
+      },
+      "lessons": [
+        "pilha-e-heap",
+        "posse-ownership",
+        "referencias-e-emprestimos",
+        "lifetimes",
+        "ponteiros-inteligentes"
+      ]
+    },
+    {
+      "slug": "rust-genericos-e-traits",
+      "order": 1,
+      "topic": "abstracoes",
+      "names": {
+        "pt-BR": "Genéricos e traits",
+        "en-US": "Generics and traits",
+        "es": "Genéricos y traits"
+      },
+      "lessons": [
+        "genericos",
+        "traits",
+        "trait-objects",
+        "traits-da-biblioteca-padrao"
+      ]
+    },
+    {
+      "slug": "rust-funcional",
+      "order": 2,
+      "topic": "abstracoes",
+      "names": {
+        "pt-BR": "Closures e iteradores",
+        "en-US": "Closures and iterators",
+        "es": "Closures e iteradores"
+      },
+      "lessons": [
+        "closures",
+        "iteradores"
+      ]
+    },
+    {
+      "slug": "rust-erros",
+      "order": 3,
+      "topic": "abstracoes",
+      "names": {
+        "pt-BR": "Tratamento de erros",
+        "en-US": "Error handling",
+        "es": "Manejo de errores"
+      },
+      "lessons": [
+        "tratamento-de-erros"
+      ]
+    },
+    {
+      "slug": "rust-concorrencia",
+      "order": 1,
+      "topic": "avancado",
+      "names": {
+        "pt-BR": "Concorrência e assíncrono",
+        "en-US": "Concurrency and async",
+        "es": "Concurrencia y asincronía"
+      },
+      "lessons": [
+        "threads-e-canais",
+        "arc-e-mutex",
+        "async-await"
+      ]
+    },
+    {
+      "slug": "rust-metaprogramacao",
+      "order": 2,
+      "topic": "avancado",
+      "names": {
+        "pt-BR": "Macros e código inseguro",
+        "en-US": "Macros and unsafe code",
+        "es": "Macros y código inseguro"
+      },
+      "lessons": [
+        "macros",
+        "unsafe-e-ffi"
+      ]
+    },
+    {
+      "slug": "rust-qualidade",
+      "order": 3,
+      "topic": "avancado",
+      "names": {
+        "pt-BR": "Qualidade e desempenho",
+        "en-US": "Quality and performance",
+        "es": "Calidad y rendimiento"
+      },
+      "lessons": [
+        "testes-e-documentacao",
+        "desempenho-e-ferramentas"
+      ]
+    }
+  ],
+  "reorder": [],
+  "tags": [
+    {
+      "slug": "rust-ambiente",
+      "names": {
+        "pt-BR": "Ambiente e Cargo",
+        "en-US": "Setup and Cargo",
+        "es": "Entorno y Cargo"
+      }
+    },
+    {
+      "slug": "rust-fundamentos",
+      "names": {
+        "pt-BR": "Fundamentos",
+        "en-US": "Fundamentals",
+        "es": "Fundamentos"
+      }
+    },
+    {
+      "slug": "rust-dados",
+      "names": {
+        "pt-BR": "Dados compostos",
+        "en-US": "Compound data",
+        "es": "Datos compuestos"
+      }
+    },
+    {
+      "slug": "rust-colecoes",
+      "names": {
+        "pt-BR": "Coleções e texto",
+        "en-US": "Collections and text",
+        "es": "Colecciones y texto"
+      }
+    },
+    {
+      "slug": "rust-organizacao",
+      "names": {
+        "pt-BR": "Módulos e crates",
+        "en-US": "Modules and crates",
+        "es": "Módulos y crates"
+      }
+    },
+    {
+      "slug": "rust-posse",
+      "names": {
+        "pt-BR": "Posse e empréstimos",
+        "en-US": "Ownership and borrowing",
+        "es": "Propiedad y préstamos"
+      }
+    },
+    {
+      "slug": "rust-lifetimes",
+      "names": {
+        "pt-BR": "Lifetimes e ponteiros inteligentes",
+        "en-US": "Lifetimes and smart pointers",
+        "es": "Lifetimes y punteros inteligentes"
+      }
+    },
+    {
+      "slug": "rust-traits",
+      "names": {
+        "pt-BR": "Genéricos e traits",
+        "en-US": "Generics and traits",
+        "es": "Genéricos y traits"
+      }
+    },
+    {
+      "slug": "rust-funcional",
+      "names": {
+        "pt-BR": "Closures e iteradores",
+        "en-US": "Closures and iterators",
+        "es": "Closures e iteradores"
+      }
+    },
+    {
+      "slug": "rust-erros",
+      "names": {
+        "pt-BR": "Tratamento de erros",
+        "en-US": "Error handling",
+        "es": "Manejo de errores"
+      }
+    },
+    {
+      "slug": "rust-concorrencia",
+      "names": {
+        "pt-BR": "Concorrência e async",
+        "en-US": "Concurrency and async",
+        "es": "Concurrencia y async"
+      }
+    },
+    {
+      "slug": "rust-avancado",
+      "names": {
+        "pt-BR": "Macros, unsafe e qualidade",
+        "en-US": "Macros, unsafe and quality",
+        "es": "Macros, unsafe y calidad"
+      }
+    }
+  ]
+}
