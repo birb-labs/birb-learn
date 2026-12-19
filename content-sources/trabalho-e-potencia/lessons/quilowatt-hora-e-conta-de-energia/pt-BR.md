@@ -22,21 +22,21 @@ Um erro frequente é tratar o kWh como unidade de potência. Ele é uma unidade 
 1. Converta a potência para **quilowatts** (divida watts por $1000$).
 2. Converta o tempo para **horas**.
 3. Energia em kWh: $E = P_{\text{kW}}\cdot t_{\text{h}}$.
-4. Custo: $E\cdot(\text{tarifa em R\$/kWh})$.
+4. Custo: multiplique a energia $E$ pela tarifa, em reais por kWh.
 
 Se o aparelho funciona todos os dias, multiplique pelo número de dias do mês. Quando o aparelho tem rendimento $\eta$, a energia **consumida** da rede é a energia útil dividida por $\eta$.
 :::
 
 :::solved_exercise Exercício resolvido 1: chuveiro elétrico
-Um chuveiro de $5\,000\ \text{W}$ é usado por $20\ \text{min}$ por dia durante $30$ dias. A tarifa é de $\text{R\$}\ 0{,}80$ por kWh. Qual é o custo mensal do chuveiro?
+Um chuveiro de $5\,000\ \text{W}$ é usado por $20\ \text{min}$ por dia durante $30$ dias. A tarifa é de $0{,}80$ reais por kWh. Qual é o custo mensal do chuveiro?
 ---resolution---
 Tempo total: $20\cdot 30 = 600\ \text{min} = 10\ \text{h}$.
 
 Energia: $E = 5\ \text{kW}\cdot 10\ \text{h} = 50\ \text{kWh}$.
 
-Custo: $50\cdot 0{,}80 = \text{R\$}\ 40{,}00$.
+Custo: $50\cdot 0{,}80 = 40$ reais.
 
-**Resposta:** $\text{R\$}\ 40{,}00$.
+**Resposta:** $40$ reais.
 :::
 
 :::solved_exercise Exercício resolvido 2: bomba que enche uma caixa
