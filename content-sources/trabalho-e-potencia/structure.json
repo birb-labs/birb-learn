@@ -1,0 +1,32 @@
+{
+  "subject": "mecanica",
+  "topic": "trabalho-e-energia",
+  "sections": [
+    {
+      "slug": "trabalho-e-potencia",
+      "order": 3,
+      "topic": "trabalho-e-energia",
+      "names": {
+        "pt-BR": "Trabalho e potência na prática",
+        "en-US": "Work and power in practice",
+        "es": "Trabajo y potencia en la práctica"
+      },
+      "lessons": [
+        "trabalho-pelo-grafico-e-trabalho-resultante",
+        "potencia-na-elevacao-de-um-corpo",
+        "quilowatt-hora-e-conta-de-energia"
+      ]
+    }
+  ],
+  "reorder": [],
+  "tags": [
+    {
+      "slug": "trabalho-e-potencia",
+      "names": {
+        "pt-BR": "Trabalho e potência",
+        "en-US": "Work and power",
+        "es": "Trabajo y potencia"
+      }
+    }
+  ]
+}
