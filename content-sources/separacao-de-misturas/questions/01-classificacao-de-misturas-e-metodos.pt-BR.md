@@ -146,7 +146,7 @@ Uma mistura contém limalha de ferro, areia e sal totalmente dissolvido em água
 - Evaporação da água (obter o sal)
 ---hints---
 - Comece pelo método que não depende dos demais.
-- A filtração só funciona depois de retirar o ferro? Não, mas é mais simples retirar o ímã antes.
+- Retire primeiro o sólido que pode ser atraído por ímã, antes de misturar mais etapas.
 - Por último, trate a solução, que é a única fase restante.
 ---resolution---
 1. O ímã retira o ferro (sólido magnético).
