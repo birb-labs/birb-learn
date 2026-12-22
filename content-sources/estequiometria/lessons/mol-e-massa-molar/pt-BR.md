@@ -40,7 +40,7 @@ Nas **CNTP** (condições normais de temperatura e pressão: $0\,^\circ\text{C}$
 $$n = \frac{V}{V_m}$$
 :::
 
-:::solved_exercise Exercício resolvido 1: do gramas ao número de moléculas
+:::solved_exercise Exercício resolvido 1: de gramas ao número de moléculas
 Quantas moléculas existem em $36\ \text{g}$ de água? ($\text{H} = 1$; $\text{O} = 16$; $N_A = 6\cdot 10^{23}\ \text{mol}^{-1}$)
 ---resolution---
 $M(\text{H}_2\text{O}) = 18\ \text{g/mol}$, então
