@@ -88,7 +88,7 @@ Na hemodiálise, o rim artificial remove ureia e sais do sangue por meio de uma 
 ---hints---
 - A membrana deixa passar moléculas pequenas e retém as grandes.
 - O nome do exame é igual ao do método.
-- Hemo = sangue; ...
+- O tratamento tem o nome do próprio método, precedido de "hemo" (sangue).
 ---resolution---
 Moléculas pequenas (ureia e íons) atravessam a membrana, e as células e proteínas ficam retidas. O método é a **diálise**.
 
