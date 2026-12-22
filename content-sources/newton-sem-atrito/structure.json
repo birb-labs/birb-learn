@@ -1,0 +1,37 @@
+{
+  "subject": "mecanica",
+  "topic": "dinamica",
+  "sections": [
+    {
+      "slug": "leis-de-newton-sem-atrito",
+      "order": 3,
+      "topic": "dinamica",
+      "names": {
+        "pt-BR": "Leis de Newton sem atrito",
+        "en-US": "Newton's laws without friction",
+        "es": "Leyes de Newton sin rozamiento"
+      },
+      "lessons": [
+        "forca-e-primeira-lei-de-newton",
+        "segunda-lei-de-newton",
+        "terceira-lei-de-newton",
+        "forcas-peso-normal-e-tracao",
+        "blocos-em-contato-e-ligados-por-fios",
+        "maquina-de-atwood-e-polias-ideais",
+        "plano-inclinado-sem-atrito",
+        "elevadores-e-peso-aparente"
+      ]
+    }
+  ],
+  "reorder": [],
+  "tags": [
+    {
+      "slug": "newton-sem-atrito",
+      "names": {
+        "pt-BR": "Leis de Newton sem atrito",
+        "en-US": "Newton's laws without friction",
+        "es": "Leyes de Newton sin rozamiento"
+      }
+    }
+  ]
+}
