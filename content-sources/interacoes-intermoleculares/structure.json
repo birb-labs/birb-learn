@@ -1,0 +1,35 @@
+{
+  "subject": "quimica-geral",
+  "topic": "interacoes-intermoleculares",
+  "sections": [
+    {
+      "slug": "interacoes-intermoleculares",
+      "order": 1,
+      "topic": "interacoes-intermoleculares",
+      "names": {
+        "pt-BR": "Interações intermoleculares",
+        "en-US": "Intermolecular interactions",
+        "es": "Interacciones intermoleculares"
+      },
+      "lessons": [
+        "polaridade-das-ligacoes-e-das-moleculas",
+        "forcas-de-london",
+        "interacao-dipolo-dipolo",
+        "ligacao-de-hidrogenio",
+        "interacoes-intermoleculares-e-propriedades-fisicas",
+        "solubilidade-e-polaridade"
+      ]
+    }
+  ],
+  "reorder": [],
+  "tags": [
+    {
+      "slug": "interacoes-intermoleculares",
+      "names": {
+        "pt-BR": "Interações intermoleculares",
+        "en-US": "Intermolecular interactions",
+        "es": "Interacciones intermoleculares"
+      }
+    }
+  ]
+}
