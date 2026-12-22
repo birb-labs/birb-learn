@@ -57,15 +57,17 @@ Calor sensível: $Q = m\,c\,\Delta T$. Calor latente: $Q = m\,L$.
 :::
 
 :::solved_exercise Exercício resolvido 1: lendo uma curva de aquecimento
-Uma amostra é aquecida por uma fonte constante e a temperatura é registrada: $t = 0$: $-10\ {}^\circ\text{C}$; $t = 2\ \text{min}$: $0\ {}^\circ\text{C}$; $t = 8\ \text{min}$: $0\ {}^\circ\text{C}$; $t = 12\ \text{min}$: $60\ {}^\circ\text{C}$; $t = 18\ \text{min}$: $120\ {}^\circ\text{C}$ (sem patamar até aí); o experimento termina. Identifique o estado em cada intervalo e o ponto de fusão.
+Uma amostra é aquecida por uma fonte constante e a temperatura é registrada: $t = 0$: $-10\ {}^\circ\text{C}$; $t = 2\ \text{min}$: $0\ {}^\circ\text{C}$; $t = 8\ \text{min}$: $0\ {}^\circ\text{C}$; $t = 12\ \text{min}$: $40\ {}^\circ\text{C}$; $t = 16\ \text{min}$: $80\ {}^\circ\text{C}$; $t = 18\ \text{min}$: $100\ {}^\circ\text{C}$; $t = 24\ \text{min}$: $100\ {}^\circ\text{C}$; $t = 26\ \text{min}$: $120\ {}^\circ\text{C}$. A amostra é substância pura? Identifique os pontos de fusão e de ebulição e o estado em cada intervalo.
 ---resolution---
-- De $0$ a $2\ \text{min}$: temperatura sobe de $-10$ a $0\ {}^\circ\text{C}$, a amostra está **sólida**.
-- De $2$ a $8\ \text{min}$: temperatura constante em $0\ {}^\circ\text{C}$, **fusão** (sólido + líquido). O ponto de fusão é $0\ {}^\circ\text{C}$.
-- De $8$ a $18\ \text{min}$: temperatura sobe de $0$ a $120\ {}^\circ\text{C}$ sem patamar. Em uma amostra de água, ela teria um patamar em $100\ {}^\circ\text{C}$ ao ferver; como o enunciado diz que não houve patamar, o material não é água pura nessa faixa (ou o gráfico não registra a ebulição). Em todo caso, a parte líquida é de $8$ a $12\ \text{min}$ (até a temperatura de ebulição, que o enunciado não fornece).
+Há dois patamares: de $2$ a $8\ \text{min}$ em $0\ {}^\circ\text{C}$ e de $18$ a $24\ \text{min}$ em $100\ {}^\circ\text{C}$. Patamares na fusão **e** na ebulição indicam **substância pura** (os valores são os da água).
 
-O ponto central: o patamar em $0\ {}^\circ\text{C}$ indica fusão a $0\ {}^\circ\text{C}$.
+- $0$ a $2\ \text{min}$: sólido;
+- $2$ a $8\ \text{min}$: fusão, sólido + líquido, $\text{PF} = 0\ {}^\circ\text{C}$;
+- $8$ a $18\ \text{min}$: líquido;
+- $18$ a $24\ \text{min}$: ebulição, líquido + gás, $\text{PE} = 100\ {}^\circ\text{C}$;
+- $24$ a $26\ \text{min}$: gás.
 
-**Resposta:** sólido de $0$ a $2\ \text{min}$; fusão de $2$ a $8\ \text{min}$ ($\text{PF} = 0\ {}^\circ\text{C}$); depois, material já líquido.
+**Resposta:** substância pura, $\text{PF} = 0\ {}^\circ\text{C}$ e $\text{PE} = 100\ {}^\circ\text{C}$.
 :::
 
 :::solved_exercise Exercício resolvido 2: energia para derreter gelo
@@ -85,5 +87,5 @@ $$Q = 210 + 3340 = 3550\ \text{J}$$
 :::
 
 :::curiosity Solda e fusíveis
-A solda de estanho e chumbo foi escolhida perto da composição eutética: ela passa de sólido a líquido em uma temperatura única e baixa, o que facilita o trabalho com ferro de solda. As ligas de cada metal puro ou de composição diferente passam por uma faixa pastosa, em que há sólido e líquido ao mesmo tempo.
+A solda de estanho e chumbo foi escolhida perto da composição eutética: ela passa de sólido a líquido em uma temperatura única e baixa, o que facilita o trabalho com ferro de solda. Ligas de outras composições passam por uma faixa pastosa, em que há sólido e líquido ao mesmo tempo.
 :::
