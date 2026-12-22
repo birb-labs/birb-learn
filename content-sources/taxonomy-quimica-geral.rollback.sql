@@ -1,0 +1,10 @@
+DELETE FROM topic_translations WHERE topic_id = (SELECT id FROM topics WHERE slug = 'interacoes-intermoleculares');
+DELETE FROM topics WHERE slug = 'interacoes-intermoleculares';
+DELETE FROM topic_translations WHERE topic_id = (SELECT id FROM topics WHERE slug = 'substancias-e-misturas');
+DELETE FROM topics WHERE slug = 'substancias-e-misturas';
+DELETE FROM topic_translations WHERE topic_id = (SELECT id FROM topics WHERE slug = 'estequiometria');
+DELETE FROM topics WHERE slug = 'estequiometria';
+DELETE FROM topic_translations WHERE topic_id = (SELECT id FROM topics WHERE slug = 'separacao-de-misturas');
+DELETE FROM topics WHERE slug = 'separacao-de-misturas';
+DELETE FROM subject_translations WHERE subject_id = (SELECT id FROM subjects WHERE slug = 'quimica-geral');
+DELETE FROM subjects WHERE slug = 'quimica-geral';
