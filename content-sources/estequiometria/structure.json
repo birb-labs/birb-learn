@@ -1,0 +1,36 @@
+{
+  "subject": "quimica-geral",
+  "topic": "estequiometria",
+  "sections": [
+    {
+      "slug": "estequiometria",
+      "order": 1,
+      "topic": "estequiometria",
+      "names": {
+        "pt-BR": "Estequiometria",
+        "en-US": "Stoichiometry",
+        "es": "Estequiometría"
+      },
+      "lessons": [
+        "mol-e-massa-molar",
+        "leis-ponderais",
+        "calculo-estequiometrico",
+        "reagente-limitante-e-em-excesso",
+        "pureza-dos-reagentes",
+        "rendimento-de-uma-reacao",
+        "estequiometria-com-solucoes"
+      ]
+    }
+  ],
+  "reorder": [],
+  "tags": [
+    {
+      "slug": "estequiometria",
+      "names": {
+        "pt-BR": "Estequiometria",
+        "en-US": "Stoichiometry",
+        "es": "Estequiometría"
+      }
+    }
+  ]
+}
