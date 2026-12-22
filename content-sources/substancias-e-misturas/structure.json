@@ -1,0 +1,36 @@
+{
+  "subject": "quimica-geral",
+  "topic": "substancias-e-misturas",
+  "sections": [
+    {
+      "slug": "substancias-e-misturas",
+      "order": 1,
+      "topic": "substancias-e-misturas",
+      "names": {
+        "pt-BR": "Substâncias e misturas",
+        "en-US": "Substances and mixtures",
+        "es": "Sustancias y mezclas"
+      },
+      "lessons": [
+        "substancias-puras-e-misturas",
+        "classificacao-das-misturas",
+        "propriedades-da-materia",
+        "estados-fisicos-e-mudancas-de-estado",
+        "curvas-de-aquecimento-e-resfriamento",
+        "densidade-e-graficos",
+        "solubilidade-e-curvas-de-solubilidade"
+      ]
+    }
+  ],
+  "reorder": [],
+  "tags": [
+    {
+      "slug": "substancias-e-misturas",
+      "names": {
+        "pt-BR": "Substâncias e misturas",
+        "en-US": "Substances and mixtures",
+        "es": "Sustancias y mezclas"
+      }
+    }
+  ]
+}
