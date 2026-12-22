@@ -1,0 +1,39 @@
+{
+  "subject": "mecanica",
+  "topic": "cinematica",
+  "sections": [
+    {
+      "slug": "muv",
+      "order": 0,
+      "topic": "cinematica",
+      "names": {
+        "pt-BR": "Movimento uniformemente variado",
+        "en-US": "Uniformly accelerated motion",
+        "es": "Movimiento uniformemente variado"
+      },
+      "lessons": [
+        "velocidade-media-e-aceleracao",
+        "movimento-uniformemente-variado",
+        "funcao-horaria-da-velocidade",
+        "funcao-horaria-da-posicao",
+        "grafico-velocidade-tempo",
+        "grafico-posicao-tempo",
+        "equacao-de-torricelli",
+        "distancia-de-frenagem",
+        "queda-livre",
+        "encontro-de-moveis"
+      ]
+    }
+  ],
+  "reorder": [],
+  "tags": [
+    {
+      "slug": "muv",
+      "names": {
+        "pt-BR": "Movimento uniformemente variado",
+        "en-US": "Uniformly accelerated motion",
+        "es": "Movimiento uniformemente variado"
+      }
+    }
+  ]
+}
