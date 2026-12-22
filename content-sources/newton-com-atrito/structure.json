@@ -1,0 +1,34 @@
+{
+  "subject": "mecanica",
+  "topic": "dinamica",
+  "sections": [
+    {
+      "slug": "leis-de-newton-com-atrito",
+      "order": 4,
+      "topic": "dinamica",
+      "names": {
+        "pt-BR": "Leis de Newton com atrito",
+        "en-US": "Newton's laws with friction",
+        "es": "Leyes de Newton con rozamiento"
+      },
+      "lessons": [
+        "atrito-estatico-e-cinetico",
+        "sistemas-de-blocos-com-atrito",
+        "plano-inclinado-com-atrito",
+        "blocos-sobrepostos-e-atrito",
+        "atrito-em-curvas-e-frenagem"
+      ]
+    }
+  ],
+  "reorder": [],
+  "tags": [
+    {
+      "slug": "newton-com-atrito",
+      "names": {
+        "pt-BR": "Leis de Newton com atrito",
+        "en-US": "Newton's laws with friction",
+        "es": "Leyes de Newton con rozamiento"
+      }
+    }
+  ]
+}
