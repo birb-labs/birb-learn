@@ -1,0 +1,35 @@
+{
+  "subject": "quimica-geral",
+  "topic": "separacao-de-misturas",
+  "sections": [
+    {
+      "slug": "separacao-de-misturas",
+      "order": 1,
+      "topic": "separacao-de-misturas",
+      "names": {
+        "pt-BR": "Separação de misturas",
+        "en-US": "Mixture separation",
+        "es": "Separación de mezclas"
+      },
+      "lessons": [
+        "misturas-e-sistemas",
+        "separacao-de-misturas-heterogeneas",
+        "separacao-de-misturas-homogeneas",
+        "destilacao",
+        "cristalizacao-e-curvas-de-solubilidade",
+        "calculos-em-separacao-de-misturas"
+      ]
+    }
+  ],
+  "reorder": [],
+  "tags": [
+    {
+      "slug": "separacao-de-misturas",
+      "names": {
+        "pt-BR": "Separação de misturas",
+        "en-US": "Mixture separation",
+        "es": "Separación de mezclas"
+      }
+    }
+  ]
+}
