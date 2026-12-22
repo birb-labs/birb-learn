@@ -1,0 +1,35 @@
+{
+  "subject": "mecanica",
+  "topic": "cinematica",
+  "sections": [
+    {
+      "slug": "movimento-circular",
+      "order": 3,
+      "topic": "cinematica",
+      "names": {
+        "pt-BR": "Movimento circular",
+        "en-US": "Circular motion",
+        "es": "Movimiento circular"
+      },
+      "lessons": [
+        "movimento-circular-uniforme",
+        "periodo-e-frequencia",
+        "velocidade-angular",
+        "velocidade-tangencial",
+        "aceleracao-centripeta",
+        "transmissao-de-movimento-circular"
+      ]
+    }
+  ],
+  "reorder": [],
+  "tags": [
+    {
+      "slug": "movimento-circular",
+      "names": {
+        "pt-BR": "Movimento circular",
+        "en-US": "Circular motion",
+        "es": "Movimiento circular"
+      }
+    }
+  ]
+}
