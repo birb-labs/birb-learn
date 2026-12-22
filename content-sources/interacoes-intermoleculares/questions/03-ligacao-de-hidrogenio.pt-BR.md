@@ -285,7 +285,7 @@ A amônia ($\text{NH}_3$, P.E. $-33\,^\circ\text{C}$) e a água ($\text{H}_2\tex
 - O número efetivo de pontes é limitado pelo menor desses números.
 - O O é mais eletronegativo que o N, tornando o $\text{O}-\text{H}$ mais polar que o $\text{N}-\text{H}$.
 ---resolution---
-Água: 2 H e 2 pares livres, o equilíbrio perfeito de $2$ pontes por molécula em média (4 por molécula contando doadas e recebidas). Amônia: 3 H, mas só 1 par livre, o que limita as pontes; além disso, $\text{N}-\text{H}$ é menos polar que $\text{O}-\text{H}$.
+Água: 2 H doadores e 2 pares livres receptores, todos aproveitados, resultando em uma rede tridimensional de pontes. Amônia: 3 H, mas só 1 par livre, o que limita o número de pontes por molécula; além disso, $\text{N}-\text{H}$ é menos polar que $\text{O}-\text{H}$.
 
 **Resposta:** a água faz mais pontes por molécula, e mais fortes.
 :::
