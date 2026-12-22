@@ -200,8 +200,8 @@ Qual é o nome da unidade do Sistema Internacional que mede a atividade de uma a
 ---answers---
 - becquerel
 - Becquerel
-- becquerel
-- Becquerel
+- bequerel
+- Bequerel
 ---resolution---
 A atividade é medida em **becquerel** (Bq), em que $1\ \text{Bq} = 1$ decaimento por segundo. A unidade antiga é o curie ($1\ \text{Ci} = 3{,}7\cdot 10^{10}\ \text{Bq}$).
 
